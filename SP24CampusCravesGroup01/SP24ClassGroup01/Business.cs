@@ -21,7 +21,7 @@ namespace SP24ClassGroup01
         [NotMapped]
         public List<BusinessSchedule> BusinessSchedules { get; set; }
 
-        public Business(string businessName, )
+        public Business(string businessName)
         {
             this.BusinessName = businessName;
             this.Menus = new List<Menu>();
