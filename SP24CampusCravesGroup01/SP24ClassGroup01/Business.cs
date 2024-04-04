@@ -17,11 +17,11 @@ namespace SP24ClassGroup01
         public string BusinessName { get; set; }
 
         [NotMapped]
-        public List<Menu> Menus { get; set; }
+        public List<Menu> Menus { get; set; } = new List<Menu>();
         [NotMapped]
-        public List<BusinessSchedule> BusinessSchedules { get; set; }
+        public List<BusinessSchedule> BusinessSchedules { get; set; } = new List<BusinessSchedule> ();
         [NotMapped]
-        public List<BusinessAdmin> BusinessAdmins { get; set; }
+        public List<BusinessAdmin> BusinessAdmins { get; set; } = new List<BusinessAdmin> ();
 
         public Business(string businessName)
         {
