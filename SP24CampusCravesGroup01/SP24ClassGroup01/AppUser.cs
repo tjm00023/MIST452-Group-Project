@@ -22,9 +22,9 @@ namespace SP24ClassGroup01
                 return this.FirstName + " " + this.LastName;    
             }
         }
-        [Required]
-        [DataType(DataType.PhoneNumber)]
-        public string PhoneNumber { get; set; }
+        //[Required]
+        //[DataType(DataType.PhoneNumber)]
+        //public string PhoneNumber { get; set; }
         
 
 
@@ -36,6 +36,7 @@ namespace SP24ClassGroup01
 
             this.Email = emailAddress;
             this.UserName = emailAddress;
+            this.PhoneNumber = phoneNumber;
             PasswordHasher<AppUser> hasher = new PasswordHasher<AppUser>();
             this.PasswordHash = hasher.HashPassword(this, password);
             this.SecurityStamp = Guid.NewGuid().ToString();
