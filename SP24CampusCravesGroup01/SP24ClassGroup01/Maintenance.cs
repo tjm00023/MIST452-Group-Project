@@ -1,6 +1,7 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.ComponentModel.DataAnnotations;
+using System.ComponentModel.DataAnnotations.Schema;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
@@ -23,13 +24,14 @@ namespace SP24ClassGroup01
         [Required]
         public int Id { get; set; }
         [ForeignKey(nameof(Id))]
-        public AppUser AppUser { get; set; }
+        public AppAdmin AppAdmin { get; set; }
 
-        public Maintenance(int mID,  DateTime startDate, DateTime endDate)
+        public Maintenance(int mID,  DateTime startDate, DateTime endDate, int id)
         {
             this.MID = mID;
             this.StartDate = startDate;
             this.EndDate = endDate;
+            this.Id = id;
         }
     }
 }
