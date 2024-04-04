@@ -8,7 +8,7 @@ using Microsoft.AspNetCore.Identity;
 
 namespace SP24ClassGroup01
 {
-    public class AppUser : IdentityUser
+    public class AppUser : identityUser 
     {
         [Required]
         public string FirstName { get; set; }
