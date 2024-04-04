@@ -1,6 +1,7 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.ComponentModel.DataAnnotations;
+using System.ComponentModel.DataAnnotations.Schema;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
@@ -16,6 +17,11 @@ namespace SP24ClassGroup01
         public string MenuName { get; set; }
         [Required]
         public string MenuBytes { get; set; }
+
+
+        [ForeignKey(nameof(BusinessID))]
+        public Business Business { get; set; }
+
 
         public Menu(string menuName, string menuBytes)
         {
