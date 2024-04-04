@@ -7,12 +7,13 @@ using System.Threading.Tasks;
 
 namespace SP24ClassGroup01
 {
-    public class CollegeStudent
+    public class CollegeStudent : AppUser
     {
         [Required]
         public DateOnly DoB {  get; set; }
 
-        public CollegeStudent(DateOnly dob)
+        public CollegeStudent(DateOnly dob, string firstName, string lastName, string phoneNumber, string emailAddress, string password) :
+            base(firstName, lastName, phoneNumber, emailAddress, password)
         {
             this.DoB = dob;
         }

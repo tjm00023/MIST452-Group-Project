@@ -20,6 +20,8 @@ namespace SP24ClassGroup01
         public List<Menu> Menus { get; set; }
         [NotMapped]
         public List<BusinessSchedule> BusinessSchedules { get; set; }
+        [NotMapped]
+        public List<BusinessAdmin> BusinessAdmins { get; set; }
 
         public Business(string businessName)
         {

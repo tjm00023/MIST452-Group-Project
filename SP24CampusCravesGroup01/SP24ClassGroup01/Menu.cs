@@ -18,15 +18,17 @@ namespace SP24ClassGroup01
         [Required]
         public string MenuBytes { get; set; }
 
-
+        [Required]
+        public int BusinessID { get; set; }
         [ForeignKey(nameof(BusinessID))]
         public Business Business { get; set; }
 
 
-        public Menu(string menuName, string menuBytes)
+        public Menu(string menuName, string menuBytes, int businessID)
         {
             this.MenuName = menuName;
             this.MenuBytes = menuBytes;
+            this.BusinessID = businessID;
         }
 
         public Menu()

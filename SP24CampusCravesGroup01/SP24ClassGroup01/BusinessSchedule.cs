@@ -17,15 +17,18 @@ namespace SP24ClassGroup01
         [Required]
         public DateTime EndDate { get; set; }
 
+        [Required]
+        public int BusinessID { get; set; }
         [ForeignKey(nameof(BusinessID))]
-        public int Business {  get; set; }
+        public Business Business {  get; set; }
 
 
-        public BusinessSchedule( int bSID, DateTime startDate, DateTime endDate)
+        public BusinessSchedule( int bSID, DateTime startDate, DateTime endDate, int businessID)
         {
             this.BSID = bSID;  
             this.StartDate = startDate;
             this.EndDate = endDate;
+            this.BusinessID = businessID;
         }
 
         public BusinessSchedule()
