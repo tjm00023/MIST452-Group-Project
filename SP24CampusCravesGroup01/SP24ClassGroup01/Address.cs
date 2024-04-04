@@ -27,6 +27,7 @@ namespace SP24ClassGroup01
 		[Required]
 		public string Country { get; set; }
 
+		public List<CollegeStudent> CollegeStudents { get; set; } = new List<CollegeStudent>();
 		public Address(int aID, string street, string city, string state, string zip, string country)
 		{
 			this.AID = aID;
