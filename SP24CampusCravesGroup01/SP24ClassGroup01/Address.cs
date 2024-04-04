@@ -15,7 +15,7 @@ namespace SP24ClassGroup01
 		[Required]
 		public string Street { get; set; }
 
-        [Required]
+		[Required]
 		public string City { get; set; }
 
 		[Required]
@@ -27,7 +27,16 @@ namespace SP24ClassGroup01
 		[Required]
 		public string Country { get; set; }
 
-		public Address()
+		public Address(int aID, string street, string city, string state, string zip, string country)
+		{
+			this.AID = aID;
+			this.Street = street;
+			this.City = city;
+			this.State = state;
+			this.Zip = zip;
+			this.Country = country;
+		}
+		
 
     }
 }
