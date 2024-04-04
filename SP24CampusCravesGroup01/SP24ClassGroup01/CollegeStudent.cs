@@ -16,6 +16,7 @@ namespace SP24ClassGroup01
         {
             this.DoB = dob;
         }
+
         public CollegeStudent()
         {
             
