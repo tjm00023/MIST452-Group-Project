@@ -28,6 +28,7 @@ namespace SP24ClassGroup01
             this.BusinessName = businessName;
             this.Menus = new List<Menu>();
             this.BusinessSchedules = new List<BusinessSchedule>();
+            this.BusinessAdmins = new List<BusinessAdmin>();
         }
         public Business()
         {
