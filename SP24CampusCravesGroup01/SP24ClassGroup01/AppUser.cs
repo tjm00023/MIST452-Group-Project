@@ -4,6 +4,7 @@ using System.ComponentModel.DataAnnotations;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
+using Microsoft.AspNetCore.Identity;
 
 namespace SP24ClassGroup01
 {
@@ -21,10 +22,10 @@ namespace SP24ClassGroup01
                 return this.FirstName + " " + this.LastName;    
             }
         }
-        [Required
-        [Datatype(DataType.PhoneNumber)]
-        public string PhoneNumber { get; set }
         [Required]
+        [DataType(DataType.PhoneNumber)]
+        public string PhoneNumber { get; set; }
+        
 
 
         public AppUser(string firstName, string lastName, string phoneNumber, string emailAddress, string password)
@@ -33,11 +34,12 @@ namespace SP24ClassGroup01
             this.LastName = lastName;
             this.PhoneNumber = phoneNumber;
 
-            this.EmailAddress = emailAddress;
+            this.Email = emailAddress;
             this.UserName = emailAddress;
-            this.PasswordHash = hasher HashPassword(this.password) ;
-            this.SecurityStamp = Guid.NewGuid().ToString() ;    
-      
+            PasswordHasher<AppUser> hasher = new PasswordHasher<AppUser>();
+            this.PasswordHash = hasher.HashPassword(this, password);
+            this.SecurityStamp = Guid.NewGuid().ToString();
+
         }
         public AppUser()
         {
