@@ -22,6 +22,7 @@ namespace SP24ClassGroup01
             this.MenuName = menuName;
             this.MenuBytes = menuBytes;
         }
+
         public Menu()
         {
             
