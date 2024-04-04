@@ -20,7 +20,7 @@ namespace SP24ClassGroup01
         [Required]
         public int BusinessID { get; set; }
         [ForeignKey(nameof(BusinessID))]
-        public int Business {  get; set; }
+        public Business Business {  get; set; }
 
 
         public BusinessSchedule( int bSID, DateTime startDate, DateTime endDate, int businessID)
