@@ -19,9 +19,9 @@ namespace SP24ClassGroup01
 
 
 
-        public BusinessAdmin(string firstName, string lastName, string phoneNumber, string emailAddress, string password)
+        public BusinessAdmin(int businessID, string firstName, string lastName, string phoneNumber, string emailAddress, string password): base(firstName, lastName, phoneNumber, emailAddress, password)
         {
-
+            this.BusinessID = businessID;
         }
 
         public BusinessAdmin()
