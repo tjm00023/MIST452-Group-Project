@@ -24,8 +24,9 @@ namespace SP24ClassGroup01
         public Business Business { get; set; }
 
 
-        public Menu(string menuName, string menuBytes, int businessID)
+        public Menu(int menuID, string menuName, string menuBytes, int businessID)
         {
+            this.MenuID = menuID;
             this.MenuName = menuName;
             this.MenuBytes = menuBytes;
             this.BusinessID = businessID;
