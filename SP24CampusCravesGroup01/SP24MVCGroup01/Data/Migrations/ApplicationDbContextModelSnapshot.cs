@@ -17,7 +17,7 @@ namespace SP24MVCGroup01.Data.Migrations
         {
 #pragma warning disable 612, 618
             modelBuilder
-                .HasAnnotation("ProductVersion", "3.0.0")
+                .HasAnnotation("ProductVersion", "8.0.1")
                 .HasAnnotation("Relational:MaxIdentifierLength", 128);
 
             SqlServerModelBuilderExtensions.UseIdentityColumns(modelBuilder);
@@ -86,6 +86,11 @@ namespace SP24MVCGroup01.Data.Migrations
                         .IsConcurrencyToken()
                         .HasColumnType("nvarchar(max)");
 
+                    b.Property<string>("Discriminator")
+                        .IsRequired()
+                        .HasMaxLength(21)
+                        .HasColumnType("nvarchar(21)");
+
                     b.Property<string>("Email")
                         .HasMaxLength(256)
                         .HasColumnType("nvarchar(256)");
@@ -137,6 +142,10 @@ namespace SP24MVCGroup01.Data.Migrations
                         .HasFilter("[NormalizedUserName] IS NOT NULL");
 
                     b.ToTable("AspNetUsers", (string)null);
+
+                    b.HasDiscriminator<string>("Discriminator").HasValue("IdentityUser");
+
+                    b.UseTphMappingStrategy();
                 });
 
             modelBuilder.Entity("Microsoft.AspNetCore.Identity.IdentityUserClaim<string>", b =>
@@ -224,6 +233,180 @@ namespace SP24MVCGroup01.Data.Migrations
                     b.ToTable("AspNetUserTokens", (string)null);
                 });
 
+            modelBuilder.Entity("SP24ClassGroup01.Address", b =>
+                {
+                    b.Property<int>("AID")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("AID"));
+
+                    b.Property<string>("City")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("Country")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("State")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("Street")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("Zip")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.HasKey("AID");
+
+                    b.ToTable("Address");
+                });
+
+            modelBuilder.Entity("SP24ClassGroup01.Business", b =>
+                {
+                    b.Property<int>("BusinessID")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("BusinessID"));
+
+                    b.Property<string>("BusinessName")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.HasKey("BusinessID");
+
+                    b.ToTable("Business");
+                });
+
+            modelBuilder.Entity("SP24ClassGroup01.BusinessSchedule", b =>
+                {
+                    b.Property<int>("BSID")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("BSID"));
+
+                    b.Property<int>("BusinessID")
+                        .HasColumnType("int");
+
+                    b.Property<DateTime>("EndDate")
+                        .HasColumnType("datetime2");
+
+                    b.Property<DateTime>("StartDate")
+                        .HasColumnType("datetime2");
+
+                    b.HasKey("BSID");
+
+                    b.HasIndex("BusinessID");
+
+                    b.ToTable("BusinessSchedule");
+                });
+
+            modelBuilder.Entity("SP24ClassGroup01.Maintenance", b =>
+                {
+                    b.Property<int>("MID")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("MID"));
+
+                    b.Property<DateTime>("EndDate")
+                        .HasColumnType("datetime2");
+
+                    b.Property<string>("Id")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(450)");
+
+                    b.Property<DateTime>("StartDate")
+                        .HasColumnType("datetime2");
+
+                    b.HasKey("MID");
+
+                    b.HasIndex("Id");
+
+                    b.ToTable("Maintenance");
+                });
+
+            modelBuilder.Entity("SP24ClassGroup01.Menu", b =>
+                {
+                    b.Property<int>("MenuID")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("MenuID"));
+
+                    b.Property<int>("BusinessID")
+                        .HasColumnType("int");
+
+                    b.Property<string>("MenuBytes")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("MenuName")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.HasKey("MenuID");
+
+                    b.HasIndex("BusinessID");
+
+                    b.ToTable("Menu");
+                });
+
+            modelBuilder.Entity("SP24ClassGroup01.AppUser", b =>
+                {
+                    b.HasBaseType("Microsoft.AspNetCore.Identity.IdentityUser");
+
+                    b.Property<string>("FirstName")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("LastName")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.HasDiscriminator().HasValue("AppUser");
+                });
+
+            modelBuilder.Entity("SP24ClassGroup01.AppAdmin", b =>
+                {
+                    b.HasBaseType("SP24ClassGroup01.AppUser");
+
+                    b.HasDiscriminator().HasValue("AppAdmin");
+                });
+
+            modelBuilder.Entity("SP24ClassGroup01.BusinessAdmin", b =>
+                {
+                    b.HasBaseType("SP24ClassGroup01.AppUser");
+
+                    b.Property<int>("BusinessID")
+                        .HasColumnType("int");
+
+                    b.HasIndex("BusinessID");
+
+                    b.HasDiscriminator().HasValue("BusinessAdmin");
+                });
+
+            modelBuilder.Entity("SP24ClassGroup01.CollegeStudent", b =>
+                {
+                    b.HasBaseType("SP24ClassGroup01.AppUser");
+
+                    b.Property<int>("AID")
+                        .HasColumnType("int");
+
+                    b.Property<DateOnly>("DoB")
+                        .HasColumnType("date");
+
+                    b.HasIndex("AID");
+
+                    b.HasDiscriminator().HasValue("CollegeStudent");
+                });
+
             modelBuilder.Entity("Microsoft.AspNetCore.Identity.IdentityRoleClaim<string>", b =>
                 {
                     b.HasOne("Microsoft.AspNetCore.Identity.IdentityRole", null)
@@ -273,6 +456,71 @@ namespace SP24MVCGroup01.Data.Migrations
                         .HasForeignKey("UserId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
+                });
+
+            modelBuilder.Entity("SP24ClassGroup01.BusinessSchedule", b =>
+                {
+                    b.HasOne("SP24ClassGroup01.Business", "Business")
+                        .WithMany()
+                        .HasForeignKey("BusinessID")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("Business");
+                });
+
+            modelBuilder.Entity("SP24ClassGroup01.Maintenance", b =>
+                {
+                    b.HasOne("SP24ClassGroup01.AppAdmin", "AppAdmin")
+                        .WithMany("Maintenances")
+                        .HasForeignKey("Id")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("AppAdmin");
+                });
+
+            modelBuilder.Entity("SP24ClassGroup01.Menu", b =>
+                {
+                    b.HasOne("SP24ClassGroup01.Business", "Business")
+                        .WithMany()
+                        .HasForeignKey("BusinessID")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("Business");
+                });
+
+            modelBuilder.Entity("SP24ClassGroup01.BusinessAdmin", b =>
+                {
+                    b.HasOne("SP24ClassGroup01.Business", "Business")
+                        .WithMany()
+                        .HasForeignKey("BusinessID")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("Business");
+                });
+
+            modelBuilder.Entity("SP24ClassGroup01.CollegeStudent", b =>
+                {
+                    b.HasOne("SP24ClassGroup01.Address", "Address")
+                        .WithMany("CollegeStudents")
+                        .HasForeignKey("AID")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("Address");
+                });
+
+            modelBuilder.Entity("SP24ClassGroup01.Address", b =>
+                {
+                    b.Navigation("CollegeStudents");
+                });
+
+            modelBuilder.Entity("SP24ClassGroup01.AppAdmin", b =>
+                {
+                    b.Navigation("Maintenances");
                 });
 #pragma warning restore 612, 618
         }
