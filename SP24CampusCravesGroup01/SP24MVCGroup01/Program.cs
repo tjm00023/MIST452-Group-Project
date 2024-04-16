@@ -1,5 +1,6 @@
 using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
+using SP24ClassGroup01;
 using SP24MVCGroup01.Data;
 
 var builder = WebApplication.CreateBuilder(args);
@@ -16,6 +17,19 @@ builder.Services.AddControllersWithViews();
 
 var app = builder.Build();
 
+using (var scope = app.Services.CreateScope())
+{
+    var services = scope.ServiceProvider;
+    try
+    {
+        InitialDatabase.InitializeDatabase(services);
+    }
+    catch (Exception serviceException)
+    {
+        var logger = services.GetRequiredService<ILogger<Program>>();
+        logger.LogError(serviceException, "Error occured while populating database");
+    }
+}
 // Configure the HTTP request pipeline.
 if (app.Environment.IsDevelopment())
 {
