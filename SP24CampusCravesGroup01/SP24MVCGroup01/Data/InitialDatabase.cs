@@ -15,7 +15,7 @@ namespace SP24MVCGroup01.Data
             {
                 Address address = new Address("1002 Suncrest Town Centre Drive", "Morgantown", "WV", "26505", "USA");
                 database.Address.Add(address);
-                address = new Address("")
+                
 
                 database.SaveChanges();
             }
@@ -72,20 +72,27 @@ namespace SP24MVCGroup01.Data
 
             }
 
-            if (!database.AppUsers.Any())
+            if (!database.AppUser.Any())
             {
-                AppUser user = new AppUser("Test", "Administrator", new DateOnly(2000, 01, 01), "1234567890",
+                AppUser user = new AppUser("Test", "Administrator", "1234567890",
                     "Test.Administrator1@test.com", "Test.Administrator1");
                 userManager.CreateAsync(user).Wait();
                 userManager.AddToRoleAsync(user, "Administrator").Wait();
-                user = new AppUser("Test", "Employee", new DateOnly(2000, 01, 01), "1234567890",
-                    "Test.Employee1@test.com", "Test.Employee1");
+
+                user = new AppUser("Test", "BusinessAdmin", "1234567890",
+                    "Test.BusinessAdmin1@test.com", "Test.BusinessAdmin1");
                 userManager.CreateAsync(user).Wait();
-                userManager.AddToRoleAsync(user, "Employee").Wait();
-                user = new AppUser("Test", "Customer", new DateOnly(2000, 01, 01), "1234567890",
-                    "Test.Customer1@test.com", "Test.Customer1");
+                userManager.AddToRoleAsync(user, "BusinessAdmin").Wait();
+
+                user = new AppUser("Test", "Customer", "1234567890",
+                    "Test.CollegeStudent1@test.com", "Test.CollegeStudent1");
                 userManager.CreateAsync(user).Wait();
-                userManager.AddToRoleAsync(user, "Customer").Wait();
+                userManager.AddToRoleAsync(user, "CollegeStudent").Wait();
+
+                user = new AppUser("Test", "AppAdmin", "1234567890",
+                    "Test.AppAdmin1@test.com", "Test.AppAdmin1");
+                userManager.CreateAsync(user).Wait();
+                userManager.AddToRoleAsync(user, "AppAdmin").Wait();
             }
         }
     }
