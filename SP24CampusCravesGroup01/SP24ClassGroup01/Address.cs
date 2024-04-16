@@ -28,9 +28,8 @@ namespace SP24ClassGroup01
 		public string Country { get; set; }
 
 		public List<CollegeStudent> CollegeStudents { get; set; } = new List<CollegeStudent>();
-		public Address(int aID, string street, string city, string state, string zip, string country)
+		public Address(string street, string city, string state, string zip, string country)
 		{
-			this.AID = aID;
 			this.Street = street;
 			this.City = city;
 			this.State = state;
