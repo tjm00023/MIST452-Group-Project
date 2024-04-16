@@ -23,9 +23,8 @@ namespace SP24ClassGroup01
         public Business Business {  get; set; }
 
 
-        public BusinessSchedule( int bSID, DateTime startDate, DateTime endDate, int businessID)
+        public BusinessSchedule(DateTime startDate, DateTime endDate, int businessID)
         {
-            this.BSID = bSID;  
             this.StartDate = startDate;
             this.EndDate = endDate;
             this.BusinessID = businessID;

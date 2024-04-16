@@ -22,16 +22,14 @@ namespace SP24ClassGroup01
 
         //Foreign Key
         [Required]
-        public int Id { get; set; }
+        public string Id { get; set; }
         [ForeignKey(nameof(Id))]
         public AppAdmin AppAdmin { get; set; }
 
-        public Maintenance(int mID,  DateTime startDate, DateTime endDate, int id)
+        public Maintenance(DateTime startDate, DateTime endDate)
         {
-            this.MID = mID;
             this.StartDate = startDate;
             this.EndDate = endDate;
-            this.Id = id;
         }
     }
 }
