@@ -65,9 +65,24 @@ namespace SP24MVCGroup01.Data
             if (!database.Maintenance.Any())
             {
                 Maintenance maintenance = new Maintenance(new DateTime(2024, 05, 01, 05, 00, 00), new DateTime(2024, 05, 01, 10, 00, 00));
-
                 database.Maintenance.Add(maintenance);
-                database.SaveChanges();
+
+                maintenance = new Maintenance(new DateTime(2024, 05, 01, 05, 00, 00), new DateTime(2024, 05, 01, 10, 00, 00));
+                database.Maintenance.Add(maintenance);
+
+                maintenance = new Maintenance(new DateTime(2024, 05, 01, 05, 00, 00), new DateTime(2024, 05, 01, 10, 00, 00));
+                database.Maintenance.Add(maintenance);
+
+                maintenance = new Maintenance(new DateTime(2024, 05, 01, 05, 00, 00), new DateTime(2024, 05, 01, 10, 00, 00));
+                database.Maintenance.Add(maintenance);
+
+                maintenance = new Maintenance(new DateTime(2024, 05, 01, 05, 00, 00), new DateTime(2024, 05, 01, 10, 00, 00));
+                database.Maintenance.Add(maintenance);
+                    maintenance = new Maintenance(new DateTime(2024, 05, 01, 05, 00, 00), new DateTime(2024, 05, 01, 10, 00, 00));
+                    database.Maintenance.Add(maintenance);
+                    maintenance = new Maintenance(new DateTime(2024, 05, 01, 05, 00, 00), new DateTime(2024, 05, 01, 10, 00, 00));
+                    database.Maintenance.Add(maintenance);
+                    database.SaveChanges();
             }
 
             //Role Mangager and User Manager

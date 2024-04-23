@@ -22,6 +22,11 @@ namespace SP24ClassGroup01
         public List<BusinessSchedule> BusinessSchedules { get; set; } = new List<BusinessSchedule> ();
         [NotMapped]
         public List<BusinessAdmin> BusinessAdmins { get; set; } = new List<BusinessAdmin> ();
+        //Foreign Key
+        
+        public int AID { get; set; }
+        [ForeignKey(nameof(AID))]
+        public Address Address { get; set; }
 
         public Business(string businessName)
         {
