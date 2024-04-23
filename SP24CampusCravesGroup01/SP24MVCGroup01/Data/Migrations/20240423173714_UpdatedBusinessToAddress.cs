@@ -28,7 +28,7 @@ namespace SP24MVCGroup01.Data.Migrations
                 column: "AID",
                 principalTable: "Address",
                 principalColumn: "AID",
-                onDelete: ReferentialAction.Cascade);
+                onDelete: ReferentialAction.NoAction);
         }
 
         /// <inheritdoc />
