@@ -15,7 +15,14 @@ namespace SP24MVCGroup01.Data
             {
                 Address address = new Address("1002 Suncrest Town Centre Drive", "Morgantown", "WV", "26505", "USA");
                 database.Address.Add(address);
-                
+
+                address = new Address("1002 Suncrest Town Centre Drive", "Morgantown", "WV", "26505", "USA");
+                database.Address.Add(address);
+
+                address = new Address("Momo Snack's", "Morgantown", "WV", "26505", "USA");
+                database.Address.Add(address);
+
+
 
                 database.SaveChanges();
               
@@ -24,17 +31,31 @@ namespace SP24MVCGroup01.Data
             {
                 Business business = new Business("Pies & Pints");
                 database.Business.Add(business);
-                
+
+                business = new Business("Dirty Bird");
+                database.Business.Add(business);
+
+                business = new Business("Momo Snack's");
+                database.Business.Add(business);
+
                 database.SaveChanges();
             }
-
+            //fix times
             if (!database.BusinessSchedule.Any())
             {
                 Business piesandpints = database.Business.Where(a => a.BusinessName == "Pies & Pints").FirstOrDefault();
                 BusinessSchedule schedule = new BusinessSchedule(new DateTime(2024, 01, 01, 10, 00, 00), new DateTime(2024, 02, 01, 10, 00, 00), piesandpints.BusinessID);
                 database.BusinessSchedule.Add(schedule);
 
-                
+                Business dirtybird = database.Business.Where(a => a.BusinessName == "Dirty Bird").FirstOrDefault();
+                BusinessSchedule schedule = new BusinessSchedule(new DateTime(2024, 01, 01, 10, 00, 00), new DateTime(2024, 02, 01, 10, 00, 00), dirtybird.BusinessID);
+                database.BusinessSchedule.Add(schedule);
+
+                Business momossnacks = database.Business.Where(a => a.BusinessName == "Momo Snack's").FirstOrDefault();
+                BusinessSchedule schedule = new BusinessSchedule(new DateTime(2024, 01, 01, 10, 00, 00), new DateTime(2024, 02, 01, 10, 00, 00), momossnacks.BusinessID);
+                database.BusinessSchedule.Add(schedule);
+
+
 
                 database.SaveChanges();
             }
