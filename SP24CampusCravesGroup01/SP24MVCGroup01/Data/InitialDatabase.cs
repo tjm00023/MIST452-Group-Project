@@ -18,7 +18,7 @@ namespace SP24MVCGroup01.Data
                 
 
                 database.SaveChanges();
-            }
+              
 
             if (!database.Business.Any())
             {
