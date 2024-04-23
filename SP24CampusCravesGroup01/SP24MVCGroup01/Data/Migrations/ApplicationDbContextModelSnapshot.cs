@@ -274,11 +274,16 @@ namespace SP24MVCGroup01.Data.Migrations
 
                     SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("BusinessID"));
 
+                    b.Property<int>("AID")
+                        .HasColumnType("int");
+
                     b.Property<string>("BusinessName")
                         .IsRequired()
                         .HasColumnType("nvarchar(max)");
 
                     b.HasKey("BusinessID");
+
+                    b.HasIndex("AID");
 
                     b.ToTable("Business");
                 });
@@ -458,6 +463,17 @@ namespace SP24MVCGroup01.Data.Migrations
                         .IsRequired();
                 });
 
+            modelBuilder.Entity("SP24ClassGroup01.Business", b =>
+                {
+                    b.HasOne("SP24ClassGroup01.Address", "Address")
+                        .WithMany("Businesses")
+                        .HasForeignKey("AID")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("Address");
+                });
+
             modelBuilder.Entity("SP24ClassGroup01.BusinessSchedule", b =>
                 {
                     b.HasOne("SP24ClassGroup01.Business", "Business")
@@ -515,6 +531,8 @@ namespace SP24MVCGroup01.Data.Migrations
 
             modelBuilder.Entity("SP24ClassGroup01.Address", b =>
                 {
+                    b.Navigation("Businesses");
+
                     b.Navigation("CollegeStudents");
                 });
 
