@@ -1,7 +1,66 @@
-﻿
+﻿@model SearchBusinessViewModel
 @{
     ViewData["Title"] = "Search Businesses";
 }
 
 <h1>Search Businesses</h1>
 
+<form asp-controller="Business" asp-action="SearchBusiness" method="post">
+    <div class="row">
+        <div class="col-md-3">
+            <div class="form-group">
+                <label class="control-label">Business</label>
+                <select class="form-control" asp-for="BusinessID"
+                        asp-items="ViewBag.AllBusinesses">
+                    <option value="">None Selected</option>
+                </select>
+            </div>
+        </div>
+    </div>
+
+
+
+
+    <br />
+    <div>
+        <button type="submit" class="btn btn-primary">Search</button>
+    </div>
+
+
+</form>
+
+@if (Model.SearchResult != null)
+{
+
+@if (Model.SearchResult.Any())
+    {
+<br />
+<hr />
+<br />
+<table class="table table-bordered table-striped">
+    <thead>
+        <tr>
+            <th>Business ID</th>
+            <th>Business Name</th>
+        </tr>
+    </thead>
+    <tbody>
+   
+        @foreach (var business in Model.SearchResult)
+                {
+        <tr>
+          
+            <td>@business.BusinessID</td>
+            <td>@business.BusinessName</td>
+        </tr>
+                }
+    </tbody>
+</table>
+    }
+    else
+    {
+<p>The search returned no results!</p>
+
+    }
+
+    }
