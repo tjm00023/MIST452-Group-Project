@@ -1,5 +1,6 @@
 ﻿using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.Rendering;
+using SP24ClassGroup01;
 using SP24MVCGroup01.Models;
 using SP24MVCGroup01.ViewModel;
 using System.Diagnostics.CodeAnalysis;
@@ -17,10 +18,32 @@ namespace SP24MVCGroup01.Controllers
         public IActionResult SearchBusinesses()
         {
             SearchBusinessViewModel viewModel = new SearchBusinessViewModel();
-            //CreateDropDownLists();
-
+            CreateDropDownLists();
 
             return View(viewModel);
+        }
+        [HttpPost]
+        public IActionResult SearchBusinesses(SearchBusinessViewModel viewModel) //Search Inputes
+        {
+            CreateDropDownLists();
+
+            //Get all businesses
+            List<Business> businesses = this.iBusinessRepo.ListAllBusiness();
+            //if user searches by businessID, filter result
+            if (viewModel.BusinessID != null)
+            {
+                businesses = businesses.Where(b => b.BusinessID == viewModel.BusinessID).ToList();
+            }
+            //return result to user
+            viewModel.SearchResult = businesses;
+            return View(viewModel);
+        }
+
+        public void CreateDropDownLists()
+        {
+            List<Business> businesses = this.iBusinessRepo.ListAllBusiness();
+
+            ViewData["AllBusinesses"] = new SelectList(businesses, "BusinessID", "BusinessName");
         }
     }
 }

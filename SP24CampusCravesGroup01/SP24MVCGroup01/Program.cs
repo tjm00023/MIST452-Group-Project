@@ -2,6 +2,7 @@ using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
 using SP24ClassGroup01;
 using SP24MVCGroup01.Data;
+using SP24MVCGroup01.Models;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -15,6 +16,8 @@ builder.Services.AddDatabaseDeveloperPageExceptionFilter();
 builder.Services.AddDefaultIdentity<IdentityUser>(options => options.SignIn.RequireConfirmedAccount = true)
     .AddEntityFrameworkStores<ApplicationDbContext>();
 builder.Services.AddControllersWithViews();
+builder.Services.AddTransient<IMaintenanceRepo, MaintenanceRepo>();
+builder.Services.AddTransient<IBusinessRepo, BusinessRepo>();
 
 var app = builder.Build();
 
