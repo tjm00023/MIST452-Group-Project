@@ -21,7 +21,7 @@ namespace SP24TestGroup01
         }
 
         [Fact]
-        public void ShouldSearchBusinesses()
+        public void ShouldSearchBusinessesByBusinessID()
         {
             //AAA
             //Arrange
