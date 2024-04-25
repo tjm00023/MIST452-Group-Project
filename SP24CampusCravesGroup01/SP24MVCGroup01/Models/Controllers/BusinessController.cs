@@ -34,6 +34,10 @@ namespace SP24MVCGroup01.Controllers
             {
                 businesses = businesses.Where(b => b.BusinessID == viewModel.BusinessID).ToList();
             }
+            if (!String.IsNullOrEmpty(viewModel.Address))
+            {
+                businesses = businesses.Where(b => b.Address.AddressName.ToLower().Contains(viewModel.Address.Trim().ToLower())).ToList();
+            }
             //return result to user
             viewModel.SearchResult = businesses;
             return View(viewModel);

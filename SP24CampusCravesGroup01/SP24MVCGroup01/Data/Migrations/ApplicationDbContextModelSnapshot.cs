@@ -263,7 +263,7 @@ namespace SP24MVCGroup01.Data.Migrations
 
                     b.HasKey("AID");
 
-                    b.ToTable("Address");
+                    b.ToTable("Address", (string)null);
                 });
 
             modelBuilder.Entity("SP24ClassGroup01.Business", b =>
@@ -285,7 +285,7 @@ namespace SP24MVCGroup01.Data.Migrations
 
                     b.HasIndex("AID");
 
-                    b.ToTable("Business");
+                    b.ToTable("Business", (string)null);
                 });
 
             modelBuilder.Entity("SP24ClassGroup01.BusinessSchedule", b =>
@@ -309,7 +309,7 @@ namespace SP24MVCGroup01.Data.Migrations
 
                     b.HasIndex("BusinessID");
 
-                    b.ToTable("BusinessSchedule");
+                    b.ToTable("BusinessSchedule", (string)null);
                 });
 
             modelBuilder.Entity("SP24ClassGroup01.Maintenance", b =>
@@ -334,7 +334,7 @@ namespace SP24MVCGroup01.Data.Migrations
 
                     b.HasIndex("Id");
 
-                    b.ToTable("Maintenance");
+                    b.ToTable("Maintenance", (string)null);
                 });
 
             modelBuilder.Entity("SP24ClassGroup01.Menu", b =>
@@ -360,7 +360,7 @@ namespace SP24MVCGroup01.Data.Migrations
 
                     b.HasIndex("BusinessID");
 
-                    b.ToTable("Menu");
+                    b.ToTable("Menu", (string)null);
                 });
 
             modelBuilder.Entity("SP24ClassGroup01.AppUser", b =>

@@ -26,10 +26,11 @@ namespace SP24ClassGroup01
         [ForeignKey(nameof(Id))]
         public AppAdmin AppAdmin { get; set; }
 
-        public Maintenance(DateTime startDate, DateTime endDate)
+        public Maintenance(DateTime startDate, DateTime endDate, string id)
         {
             this.StartDate = startDate;
             this.EndDate = endDate;
+            this.Id = id;
         }
     }
 }

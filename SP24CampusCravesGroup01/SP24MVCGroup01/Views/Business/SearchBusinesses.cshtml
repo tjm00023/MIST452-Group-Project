@@ -16,6 +16,12 @@
                 </select>
             </div>
         </div>
+        <div class="col-md-3">
+            <div class="form-group">
+                <label class="control-label">Address</label>
+                <input class="form-control" asp-for="Address"/>
+            </div>
+        </div>
     </div>
 
 
@@ -42,6 +48,7 @@
         <tr>
             <th>Business ID</th>
             <th>Business Name</th>
+            <th>Address</th>
         </tr>
     </thead>
     <tbody>
@@ -52,6 +59,7 @@
           
             <td>@business.BusinessID</td>
             <td>@business.BusinessName</td>
+            <td>@business.Address.AddressName</td>
         </tr>
                 }
     </tbody>

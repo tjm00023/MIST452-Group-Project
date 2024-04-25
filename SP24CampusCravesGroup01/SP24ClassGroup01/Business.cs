@@ -23,14 +23,15 @@ namespace SP24ClassGroup01
         [NotMapped]
         public List<BusinessAdmin> BusinessAdmins { get; set; } = new List<BusinessAdmin> ();
         //Foreign Key
-        
+        [Required]
         public int AID { get; set; }
         [ForeignKey(nameof(AID))]
         public Address Address { get; set; }
 
-        public Business(string businessName)
+        public Business(string businessName, int aID)
         {
             this.BusinessName = businessName;
+            this.AID = aID;
             this.Menus = new List<Menu>();
             this.BusinessSchedules = new List<BusinessSchedule>();
             this.BusinessAdmins = new List<BusinessAdmin>();

@@ -1,4 +1,5 @@
-﻿using SP24ClassGroup01;
+﻿using Microsoft.EntityFrameworkCore;
+using SP24ClassGroup01;
 using SP24MVCGroup01.Data;
 
 namespace SP24MVCGroup01.Models

@@ -27,6 +27,11 @@ namespace SP24ClassGroup01
 		[Required]
 		public string Country { get; set; }
 
+		public string AddressName { get
+			{
+				return this.Street + ", " + this.City + ", " + this.State + " " + this.Zip + " " + this.Country;
+			} }
+
 		public List<CollegeStudent> CollegeStudents { get; set; } = new List<CollegeStudent>();
 		public List<Business> Businesses { get; set; } = new List<Business>();
 		public Address(string street, string city, string state, string zip, string country)

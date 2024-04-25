@@ -5,12 +5,13 @@
 
 <h1>List All Maintenance</h1>
 
-<table class="table table table-striped">
+<table class="table table-bordered table-striped">
     <thead>
         <tr>
-            <th> Maintenance ID</th>
+            <th>Maintenance ID</th>
             <th>Start Date </th>
             <th>End Date</th>
+            <th>App Admin</th>
         </tr>
     </thead>
     <tbody>
@@ -20,6 +21,7 @@
                 <td> @eachMaintenance.MID</td>
                 <td> @eachMaintenance.StartDate</td>
                 <td> @eachMaintenance.EndDate</td>
+                <td> @eachMaintenance.Id</td>
             </tr>
         }
     </tbody>
