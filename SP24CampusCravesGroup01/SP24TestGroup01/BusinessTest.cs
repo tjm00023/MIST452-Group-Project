@@ -1,4 +1,5 @@
-﻿using Moq;
+﻿using Microsoft.AspNetCore.Mvc;
+using Moq;
 using SP24ClassGroup01;
 using SP24MVCGroup01.Controllers;
 using SP24MVCGroup01.Models;
@@ -22,33 +23,37 @@ namespace SP24TestGroup01
              this.controller = new BusinessController(this.mockBusinessRepo.Object);
         }
 
+        //TDD - Test Driven Development 
         [Fact]
         public void ShouldSearchBusinessesByBusinessID()
         {
             //AAA
             //Arrange
-            SearchBusinessViewModel viewModel = new SearchBusinessViewModel();
-            viewModel.BusinessID = 1;
-            int expected = 1;
-            this.mockBusinessRepo.Setup(b => b.ListAllBusiness()).Returns(CreateMockBusiness());
+                SearchBusinessViewModel viewModel = new SearchBusinessViewModel();
+                viewModel.BusinessID = 1;
+                int expected = 1;
+                this.mockBusinessRepo.Setup(b => b.ListAllBusiness()).Returns(CreateMockBusiness());
             
             //Act
-            this.controller.SearchBusinesses(viewModel);
+
+                this.controller.SearchBusinesses(viewModel);
             //Assert
-            Assert.Equal(expected, viewModel.SearchResult.Count);
+
+                Assert.Equal(expected, viewModel.SearchResult.Count);
 
         }
 
         public List<Business> CreateMockBusiness()
         {
-            List<Business> businessList = new List<Business>();
+            List<Business> businessLists = new List<Business>();
 
-            Business business = new Business("TestBusiness1");
-            businessList.Add(business);
-            business = new Business("TestBusiness2");
-            businessList.Add(business);
+            Business businessList = new Business("TestBusiness1");
+            businessLists.Add(businessList);
 
-            return businessList;
+            businessList = new Business("TestBusiness2");
+            businessLists.Add(businessList);
+
+            return businessLists;
         }
     }
 }
