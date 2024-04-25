@@ -45,9 +45,8 @@ namespace SP24MVCGroup01.Data
 
 
                 database.SaveChanges();
-
-
-                if (!database.Business.Any())
+            }
+            if (!database.Business.Any())
                 {
                     Business business = new Business("Pies & Pints");
                     database.Business.Add(business);
@@ -80,9 +79,9 @@ namespace SP24MVCGroup01.Data
                     database.Business.Add(business);
 
                     database.SaveChanges();
-                }
+            }
                 //fix times
-                if (!database.BusinessSchedule.Any())
+            if (!database.BusinessSchedule.Any())
                 {
                     Business business = database.Business.Where(a => a.BusinessName == "Pies & Pints").FirstOrDefault();
                     BusinessSchedule schedule = new BusinessSchedule(new DateTime(2024, 01, 01, 10, 00, 00), new DateTime(2024, 02, 01, 10, 00, 00), business.BusinessID);
@@ -213,7 +212,6 @@ namespace SP24MVCGroup01.Data
                     userManager.CreateAsync(user).Wait();
                     userManager.AddToRoleAsync(user, "AppAdmin").Wait();
                 }
-            }
         }
     }
 }
