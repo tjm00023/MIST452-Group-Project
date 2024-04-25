@@ -49,10 +49,10 @@ namespace SP24TestGroup01
         {
             List<Maintenance> maintenances = new List<Maintenance>();
 
-            Maintenance maintenance = new Maintenance( new DateTime(2024, 10, 12, 6, 24, 0),new DateTime(2024, 11, 13, 5, 20, 0));
+            Maintenance maintenance = new Maintenance( new DateTime(2024, 10, 12, 6, 24, 0),new DateTime(2024, 11, 13, 5, 20, 0), "1");
             maintenances.Add(maintenance);
 
-            maintenance = new Maintenance(new DateTime(2024, 9, 7, 6, 25, 0), new DateTime(2024, 5, 29, 8, 30, 0));
+            maintenance = new Maintenance(new DateTime(2024, 9, 7, 6, 25, 0), new DateTime(2024, 5, 29, 8, 30, 0), "1");
 
             maintenances.Add(maintenance);
 

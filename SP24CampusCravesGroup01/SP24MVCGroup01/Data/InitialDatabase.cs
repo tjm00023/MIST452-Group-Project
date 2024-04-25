@@ -52,33 +52,50 @@ namespace SP24MVCGroup01.Data
 
                     Business business = new Business("Pies & Pints", address.AID);
                     database.Business.Add(business);
-                
 
-                    business = new Business("Dirty Bird", address.AID);
+                address = database.Address.Where(a => a.Street == "301 High St").FirstOrDefault();
+
+                business = new Business("Dirty Bird", address.AID);
                     database.Business.Add(business);
 
-                    business = new Business("Momo Snack's", address.AID);
+                address = database.Address.Where(a => a.Street == "350 High St").FirstOrDefault();
+
+                business = new Business("Momo Snack's", address.AID);
                     database.Business.Add(business);
 
-                    business = new Business("Monarca Taqueria", address.AID);
+                address = database.Address.Where(a => a.Street == "236 Walnut St").FirstOrDefault();
+
+                business = new Business("Monarca Taqueria", address.AID);
                     database.Business.Add(business);
 
-                    business = new Business("The Grind", address.AID);
+                address = database.Address.Where(a => a.Street == "168 Willey St").FirstOrDefault();
+
+                business = new Business("The Grind", address.AID);
                     database.Business.Add(business);
 
-                    business = new Business("Iron Horse Tavern", address.AID);
+                address = database.Address.Where(a => a.Street == "140 High St").FirstOrDefault();
+
+                business = new Business("Iron Horse Tavern", address.AID);
                     database.Business.Add(business);
 
-                    business = new Business("Bubble Fish", address.AID);
+                address = database.Address.Where(a => a.Street == "376 High St").FirstOrDefault();
+
+                business = new Business("Bubble Fish", address.AID);
                     database.Business.Add(business);
 
-                    business = new Business("Fresh Mint", address.AID);
+                address = database.Address.Where(a => a.Street == "40 High St").FirstOrDefault();
+
+                business = new Business("Fresh Mint", address.AID);
                     database.Business.Add(business);
 
-                    business = new Business("Mountain State Brewing", address.AID);
+                address = database.Address.Where(a => a.Street == "54 Clay St").FirstOrDefault();
+
+                business = new Business("Mountain State Brewing", address.AID);
                     database.Business.Add(business);
 
-                    business = new Business("Von Blaze", address.AID);
+                address = database.Address.Where(a => a.Street == "1 Wall St").FirstOrDefault();
+
+                business = new Business("Von Blaze", address.AID);
                     database.Business.Add(business);
 
                     database.SaveChanges();
