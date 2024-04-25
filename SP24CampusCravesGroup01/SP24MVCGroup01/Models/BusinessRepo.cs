@@ -15,7 +15,7 @@ namespace SP24MVCGroup01.Models
 
         public List<Business> ListAllBusiness()
         {
-            return this.database.Business.Include(b => b.BusinessID).ToList();
+            return this.database.Business.ToList();
         }
     }
 }
