@@ -19,6 +19,7 @@ builder.Services.AddDefaultIdentity<AppUser>(options => options.SignIn.RequireCo
 builder.Services.AddControllersWithViews();
 builder.Services.AddTransient<IMaintenanceRepo, MaintenanceRepo>();
 builder.Services.AddTransient<IBusinessRepo, BusinessRepo>();
+builder.Services.AddTransient<IAddressRepo, AddressRepo>();
 
 var app = builder.Build();
 

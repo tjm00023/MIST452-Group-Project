@@ -22,7 +22,7 @@ namespace SP24TestGroup01
         {
             this.mockBusinessRepo = new Mock<IBusinessRepo>();
             this.mockAddressRepo = new Mock<IAddressRepo>();
-            this.controller = new BusinessController(this.mockBusinessRepo.Object);
+             this.controller = new BusinessController(this.mockBusinessRepo.Object, this.mockAddressRepo.Object);
         }
 
         //TDD - Test Driven Development 

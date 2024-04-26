@@ -10,9 +10,12 @@ namespace SP24MVCGroup01.Controllers
     public class BusinessController : Controller
     {
         private IBusinessRepo iBusinessRepo;
-        public BusinessController(IBusinessRepo businessRepo)
+        private IAddressRepo iAddressRepo;
+
+        public BusinessController(IBusinessRepo businessRepo, IAddressRepo addressRepo)
         {
             this.iBusinessRepo = businessRepo;
+            this.iAddressRepo = addressRepo;
         }
         [HttpGet]
         public IActionResult SearchBusinesses()
