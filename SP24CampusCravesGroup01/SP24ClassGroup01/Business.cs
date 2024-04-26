@@ -28,8 +28,9 @@ namespace SP24ClassGroup01
         [ForeignKey(nameof(AID))]
         public Address Address { get; set; }
 
-        public Business(string businessName, int aID)
+        public Business(int businessID,string businessName, int aID)
         {
+            this.BusinessID = businessID;
             this.BusinessName = businessName;
             this.AID = aID;
             this.Menus = new List<Menu>();
