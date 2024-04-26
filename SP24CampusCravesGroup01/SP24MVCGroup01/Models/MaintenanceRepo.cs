@@ -15,7 +15,7 @@ namespace SP24MVCGroup01.Models
 
         public List<Maintenance> ListAllMaintenance()
         {
-            return this.database.Maintenance.ToList();
+            return this.database.Maintenance.Include(m => m.AppAdmin).ToList();
         }
     }
 }
