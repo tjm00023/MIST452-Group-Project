@@ -6,6 +6,7 @@ namespace SP24MVCGroup01.ViewModel
     {
         public int? BusinessID { get; set; }
         public string Address { get; set; }
+        public string AddressName { get; set; }
 
         public List<Business> SearchResult { get; set; }
 

@@ -49,7 +49,7 @@ namespace SP24TestGroup01
             //AAA
             //Arrange
             SearchBusinessViewModel viewModel = new SearchBusinessViewModel();
-            viewModel.Address = 1.ToString();
+            viewModel.AddressName = " wAl ";
             int expected = 1;
             this.mockBusinessRepo.Setup(b => b.ListAllBusiness()).Returns(CreateMockBusiness());
 
