@@ -65,10 +65,10 @@ namespace SP24TestGroup01
         {
             List<Business> businessLists = new List<Business>();
 
-            Business businessList = new Business(1,"TestBusiness1", 1);
+            Business businessList = new Business("TestBusiness1", 1);
             businessLists.Add(businessList);
 
-            businessList = new Business(2,"TestBusiness2", 2);
+            businessList = new Business("TestBusiness2", 2);
             businessLists.Add(businessList);
 
             return businessLists;
