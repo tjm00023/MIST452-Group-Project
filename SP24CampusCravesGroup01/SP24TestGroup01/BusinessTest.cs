@@ -51,9 +51,9 @@ namespace SP24TestGroup01
             //AAA
             //Arrange
             SearchBusinessViewModel viewModel = new SearchBusinessViewModel();
-            viewModel.AddressName = " wAl ";
+            viewModel.AddressName = " TeSt ";
             int expected = 1;
-            this.mockAddressRepo.Setup(b => b.ListAllAddress()).Returns(new List<Address>());
+            this.mockBusinessRepo.Setup(b => b.ListAllBusiness()).Returns(CreateMockBusiness());
             //Act
             this.controller.SearchBusinesses(viewModel);
             //Assert
@@ -65,9 +65,15 @@ namespace SP24TestGroup01
             List<Business> businessLists = new List<Business>();
 
             Business businessList = new Business("TestBusiness1", 1);
+            businessList.BusinessID = 1;
+            Address address = new Address("123", "Test", "test", "12345", "TEST");
+            businessList.Address = address;
             businessLists.Add(businessList);
 
             businessList = new Business("TestBusiness2", 2);
+            businessList.BusinessID = 2;
+            address = new Address("123", "unit", "unit", "12345", "UNIT");
+            businessList.Address = address;
             businessLists.Add(businessList);
 
             return businessLists;
