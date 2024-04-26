@@ -20,9 +20,9 @@ namespace SP24TestGroup01
 
         public BusinessTest()
         {
-             this.mockBusinessRepo = new Mock<IBusinessRepo>();
+            this.mockBusinessRepo = new Mock<IBusinessRepo>();
             this.mockAddressRepo = new Mock<IAddressRepo>();
-             this.controller = new BusinessController(this.mockBusinessRepo.Object);
+            this.controller = new BusinessController(this.mockBusinessRepo.Object);
         }
 
         //TDD - Test Driven Development 
@@ -53,13 +53,10 @@ namespace SP24TestGroup01
             SearchBusinessViewModel viewModel = new SearchBusinessViewModel();
             viewModel.AddressName = " wAl ";
             int expected = 1;
-            this.mockBusinessRepo.Setup(b => b.ListAllBusiness()).Returns(CreateMockBusiness());
-
+            this.mockAddressRepo.Setup(b => b.ListAllAddress()).Returns(new List<Address>());
             //Act
-
             this.controller.SearchBusinesses(viewModel);
             //Assert
-
             Assert.Equal(expected, viewModel.SearchResult.Count);
 
         }
