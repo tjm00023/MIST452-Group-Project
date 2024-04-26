@@ -43,6 +43,24 @@ namespace SP24TestGroup01
 
         }
 
+        [Fact]
+        public void ShouldSearchBusinessesByAdressID()
+        {
+            //AAA
+            //Arrange
+            SearchBusinessViewModel viewModel = new SearchBusinessViewModel();
+            viewModel.Address = 1.ToString();
+            int expected = 1;
+            this.mockBusinessRepo.Setup(b => b.ListAllBusiness()).Returns(CreateMockBusiness());
+
+            //Act
+
+            this.controller.SearchBusinesses(viewModel);
+            //Assert
+
+            Assert.Equal(expected, viewModel.SearchResult.Count);
+
+        }
         public List<Business> CreateMockBusiness()
         {
             List<Business> businessLists = new List<Business>();

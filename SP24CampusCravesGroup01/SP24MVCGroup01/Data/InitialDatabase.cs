@@ -13,34 +13,34 @@ namespace SP24MVCGroup01.Data
 
             if (!database.Address.Any())
             {
-                Address address = new Address("1002 Suncrest Town Centre Drive", "Morgantown", "WV", "26505", "USA");
+                Address address = new Address(1,"1002 Suncrest Town Centre Drive", "Morgantown", "WV", "26505", "USA");
                 database.Address.Add(address);
 
-                address = new Address("301 High St", "Morgantown", "WV", "26505", "USA");
+                address = new Address(2,"301 High St", "Morgantown", "WV", "26505", "USA");
                 database.Address.Add(address);
 
-                address = new Address("350 High St", "Morgantown", "WV", "26505", "USA");
+                address = new Address(3, "350 High St", "Morgantown", "WV", "26505", "USA");
                 database.Address.Add(address);
 
-                address = new Address("236 Walnut St", "Morgantown", "WV", "26505", "USA");
+                address = new Address(4, "236 Walnut St", "Morgantown", "WV", "26505", "USA");
                 database.Address.Add(address);
 
-                address = new Address("168 Willey St", "Morgantown", "WV", "26505", "USA");
+                address = new Address(5, "168 Willey St", "Morgantown", "WV", "26505", "USA");
                 database.Address.Add(address);
 
-                address = new Address("140 High St", "Morgantown", "WV", "26505", "USA");
+                address = new Address(6, "140 High St", "Morgantown", "WV", "26505", "USA");
                 database.Address.Add(address);
 
-                address = new Address("376 High St", "Morgantown", "WV", "26505", "USA");
+                address = new Address(7, "376 High St", "Morgantown", "WV", "26505", "USA");
                 database.Address.Add(address);
 
-                address = new Address("40 High St", "Morgantown", "WV", "26505", "USA");
+                address = new Address(8, "40 High St", "Morgantown", "WV", "26505", "USA");
                 database.Address.Add(address);
 
-                address = new Address("54 Clay St", "Morgantown", "WV", "26505", "USA");
+                address = new Address(9, "54 Clay St", "Morgantown", "WV", "26505", "USA");
                 database.Address.Add(address);
 
-                address = new Address("1 Wall St", "Morgantown", "WV", "26505", "USA");
+                address = new Address(10, "1 Wall St", "Morgantown", "WV", "26505", "USA");
                 database.Address.Add(address);
 
 
