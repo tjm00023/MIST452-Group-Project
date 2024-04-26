@@ -15,11 +15,13 @@ namespace SP24TestGroup01
     public class BusinessTest
     {
         private Mock<IBusinessRepo> mockBusinessRepo;
+        private Mock<IAddressRepo> mockAddressRepo;
         private BusinessController controller;
 
         public BusinessTest()
         {
              this.mockBusinessRepo = new Mock<IBusinessRepo>();
+            this.mockAddressRepo = new Mock<IAddressRepo>();
              this.controller = new BusinessController(this.mockBusinessRepo.Object);
         }
 
