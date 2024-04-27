@@ -1,0 +1,28 @@
+﻿@model IEnumerable<Maintenance>
+@{
+    ViewData["Title"] = "List All Maintenance";
+}
+
+<h1>List All Maintenance</h1>
+
+<table class="table table-bordered table-striped">
+    <thead>
+        <tr>
+            <th>Maintenance ID</th>
+            <th>Start Date </th>
+            <th>End Date</th>
+            <th>App Admin</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (Maintenance eachMaintenance in Model)
+        {
+            <tr>
+                <td> @eachMaintenance.MID</td>
+                <td> @eachMaintenance.StartDate</td>
+                <td> @eachMaintenance.EndDate</td>
+                <td> @eachMaintenance.AppAdmin.FullName</td>
+            </tr>
+        }
+    </tbody>
+</table>
