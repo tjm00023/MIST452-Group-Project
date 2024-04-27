@@ -33,9 +33,9 @@ namespace SP24MVCGroup01.Controllers
             //Get all businesses
             List<Business> businesses = this.iBusinessRepo.ListAllBusiness();
             //if user searches by businessID, filter result
-            if (viewModel.BusinessID != null)
+            if (!String.IsNullOrEmpty(viewModel.BusinessName))
             {
-                businesses = businesses.Where(b => b.BusinessID == viewModel.BusinessID).ToList();
+                businesses = businesses.Where(b => b.BusinessName.ToLower().Contains(viewModel.BusinessName.Trim().ToLower())).ToList();
             }
             if (!String.IsNullOrEmpty(viewModel.AddressName))
             {

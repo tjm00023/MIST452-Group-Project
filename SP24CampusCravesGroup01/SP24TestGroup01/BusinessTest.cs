@@ -27,12 +27,12 @@ namespace SP24TestGroup01
 
         //TDD - Test Driven Development 
         [Fact]
-        public void ShouldSearchBusinessesByBusinessID()
+        public void ShouldSearchBusinessesByBusinessName()
         {
             //AAA
             //Arrange
                 SearchBusinessViewModel viewModel = new SearchBusinessViewModel();
-                viewModel.BusinessID = 1;
+                viewModel.BusinessName = " TestBusiness1 ";
                 int expected = 1;
                 this.mockBusinessRepo.Setup(b => b.ListAllBusiness()).Returns(CreateMockBusiness());
             
