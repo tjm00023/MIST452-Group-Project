@@ -89,6 +89,7 @@ namespace SP24TestGroup01
 
         }
 
+        [Fact]
         public void ShouldNotAddMaintenance()
         {
             //Arrange
@@ -96,17 +97,17 @@ namespace SP24TestGroup01
             viewModel.StartDate = new DateTime(2024, 10, 10);
             viewModel.Id = "5fd30bbd-2954-4256-81d6-4b8d3b820b19";
             viewModel.UpcomingMaintenance = true;
+            string expectedError = "The EndDate field is required.";
 
             //Act
-
+            //this.controller.AddFlight(viewModel);
             List<ValidationResult> result = new List<ValidationResult>();
             bool valid = Validator.TryValidateObject(viewModel, new ValidationContext(viewModel), result);
-            //Assert
-            // this.mockFlightRepo.Verify(m => m.AddFlight(It.IsAny<Flight>()), Times.Never);
-            Assert.False(valid);
 
-          //Getting an ERROR  here
-          //  Assert.Equal(expectedError, result[0].ErrorMessage);
+            //Assert
+            //this.mockFlightRepo.Verify(m => m.AddFlight(It.IsAny<Flight>()), Times.Never());
+            Assert.False(valid);
+            Assert.Equal(expectedError, result[0].ErrorMessage);
 
         }
 
