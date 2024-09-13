@@ -33,5 +33,10 @@ namespace SP24ClassGroup01
             this.EndDate = endDate;
             this.Id = id;
         }
+        //Default
+        public Maintenance()
+        {
+            
+        }
     }
 }
