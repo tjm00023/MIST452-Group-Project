@@ -9,9 +9,15 @@
     <div class="row">
         <div class="col-md-3">
             <div class="form-group">
-                <label class="control-label">Business</label>
-                <input class="form-control" asp-for="BusinessName"/>
+                <label class="control-label">Search Businesses</label>
+                <select class="form-control" asp-for="BusinessName"
+                        asp-items="ViewBag.SearchResult">
+                    <option value="null">None Selected</option>
+                </select>
             </div>
+        </div>
+
+
         </div>
         <div class="col-md-3">
             <div class="form-group">
@@ -19,7 +25,7 @@
                 <input class="form-control" asp-for="AddressName"/>
             </div>
         </div>
-    </div>
+    
 
 
 
