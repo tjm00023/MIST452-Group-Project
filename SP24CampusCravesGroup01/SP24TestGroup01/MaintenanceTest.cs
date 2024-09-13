@@ -30,8 +30,8 @@ namespace SP24TestGroup01
         [Fact]
         public void ShouldListAllMaintenances()
         {
-            //AAA Aproach
-            //Arange - Setup 
+            //AAA Approach
+            //Arrange - Setup 
 
             List<Maintenance> maintenances = CreateMockMaintenances();
             this.mockMaintenanceRepo.Setup(m => m.ListAllMaintenance()).Returns(maintenances);
@@ -46,6 +46,12 @@ namespace SP24TestGroup01
             Assert.Equal(maintenances.Count, resultMaintenances.Count);
 
         }
+
+        public void ShouldNotListAllMaintenances()
+        {
+
+        }
+
 
         public List<Maintenance> CreateMockMaintenances()
         {
