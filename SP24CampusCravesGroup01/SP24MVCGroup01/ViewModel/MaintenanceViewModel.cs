@@ -13,5 +13,8 @@ namespace SP24MVCGroup01.ViewModel
         [Required]
         public string? Id { get; set; }
 
+        [Required]
+        public bool UpcomingMaintenance { get; set; }
+
     }
 }
