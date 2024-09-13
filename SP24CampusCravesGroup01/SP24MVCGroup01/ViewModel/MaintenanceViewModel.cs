@@ -1,0 +1,17 @@
+﻿using System.ComponentModel.DataAnnotations;
+
+namespace SP24MVCGroup01.ViewModel
+{
+    public class MaintenanceViewModel
+    {
+        [Required]
+        public DateTime? StartDate { get; set; }
+
+        [Required]
+        public DateTime? EndDate { get;}
+
+        [Required]
+        public string? Id { get; set; }
+
+    }
+}
