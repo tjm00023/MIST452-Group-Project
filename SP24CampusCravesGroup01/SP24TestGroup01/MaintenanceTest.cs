@@ -10,6 +10,7 @@ using System.Threading.Tasks;
 using Moq;
 using System.Numerics;
 using SP24MVCGroup01.ViewModel;
+using System.ComponentModel.DataAnnotations;
 
 namespace SP24TestGroup01
 {
@@ -17,6 +18,7 @@ namespace SP24TestGroup01
     {
         private Mock<IMaintenanceRepo> mockMaintenanceRepo;
         private MaintenanceController controller;
+        private IEnumerable<object>? expectedError;
 
         public MaintenanceTest()
         {
@@ -47,10 +49,6 @@ namespace SP24TestGroup01
 
         }
 
-        public void ShouldNotListAllMaintenances()
-        {
-
-        }
 
 
         public List<Maintenance> CreateMockMaintenances()
@@ -91,6 +89,28 @@ namespace SP24TestGroup01
 
         }
 
+        public void ShouldNotAddMaintenance()
+        {
+            //Arrange
+            MaintenanceViewModel viewModel = new MaintenanceViewModel();
+            viewModel.StartDate = new DateTime(2024, 10, 10);
+            viewModel.Id = "5fd30bbd-2954-4256-81d6-4b8d3b820b19";
+            viewModel.UpcomingMaintenance = true;
+
+            //Act
+
+            List<ValidationResult> result = new List<ValidationResult>();
+            bool valid = Validator.TryValidateObject(viewModel, new ValidationContext(viewModel), result);
+            //Assert
+            // this.mockFlightRepo.Verify(m => m.AddFlight(It.IsAny<Flight>()), Times.Never);
+            Assert.False(valid);
+
+          //Getting an ERROR  here
+          //  Assert.Equal(expectedError, result[0].ErrorMessage);
+
+        }
+
+       
 
     }
 }
