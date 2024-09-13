@@ -46,7 +46,7 @@ namespace SP24MVCGroup01.Controllers
                 Maintenance maintenance = new Maintenance(viewModel.StartDate.Value, viewModel.EndDate.Value, viewModel.Id);
                 //Save in the database
                 int MID = this.iMaintenanceRepo.AddMaintenance(maintenance);
-                return RedirectToAction("Home");
+                return RedirectToAction("ListAllMaintenance");
             }
             else
             {

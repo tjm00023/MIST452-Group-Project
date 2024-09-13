@@ -24,10 +24,5 @@ namespace SP24MVCGroup01.Models
         {
             return this.database.Maintenance.Include(m => m.AppAdmin).ToList();
         }
-
-        int IMaintenanceRepo.AddMaintenance(Maintenance maintenance)
-        {
-            throw new NotImplementedException();
-        }
     }
 }
