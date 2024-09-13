@@ -20,21 +20,17 @@ namespace SP24ClassGroup01
         [Required]
         public DateTime EndDate { get; set; }
 
-        [Required]
-        public bool UpcomingMaintenance { get; set; }
-
         //Foreign Key
         [Required]
         public string Id { get; set; }
         [ForeignKey(nameof(Id))]
         public AppAdmin AppAdmin { get; set; }
 
-        public Maintenance(DateTime startDate, DateTime endDate, string id, bool upcomingMaintenance)
+        public Maintenance(DateTime startDate, DateTime endDate, string id)
         {
             this.StartDate = startDate;
             this.EndDate = endDate;
             this.Id = id;
-            this.UpcomingMaintenance = upcomingMaintenance;
         }
     }
 }
