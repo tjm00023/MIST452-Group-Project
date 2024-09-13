@@ -15,11 +15,12 @@ namespace SP24ClassGroup01
         public int MID { get; set; }
 
         [Required]
-        public DateTime StartDate { get; set; }
+        public DateTime? StartDate { get; set; }
 
         [Required]
-        public DateTime EndDate { get; set; }
+        public DateTime? EndDate { get; set; }
 
+       
         //Foreign Key
         [Required]
         public string Id { get; set; }
