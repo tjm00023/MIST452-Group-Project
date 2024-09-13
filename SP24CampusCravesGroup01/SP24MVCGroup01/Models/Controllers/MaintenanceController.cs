@@ -39,7 +39,7 @@ namespace SP24MVCGroup01.Controllers
             {
                 //ADD
                 //Create new object
-                Maintenance maintenance = new Maintenance(viewModel.StartDate.Value, viewModel.EndDate.Value, viewModel.Id.value);
+                Maintenance maintenance = new Maintenance(viewModel.StartDate.Value, viewModel.EndDate.Value, viewModel.Id);
                 //Save in the database
                 int MID = this.iMaintenanceRepo.AddMaintenance(maintenance);
                 return RedirectToAction("Home");

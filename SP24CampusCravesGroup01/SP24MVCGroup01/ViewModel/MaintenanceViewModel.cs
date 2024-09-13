@@ -8,7 +8,7 @@ namespace SP24MVCGroup01.ViewModel
         public DateTime? StartDate { get; set; }
 
         [Required]
-        public DateTime? EndDate { get;}
+        public DateTime? EndDate { get; set; }
 
         [Required]
         public string? Id { get; set; }
