@@ -8,6 +8,8 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 using Moq;
+using System.Numerics;
+using SP24MVCGroup01.ViewModel;
 
 namespace SP24TestGroup01
 {
@@ -49,15 +51,40 @@ namespace SP24TestGroup01
         {
             List<Maintenance> maintenances = new List<Maintenance>();
 
-            Maintenance maintenance = new Maintenance( new DateTime(2024, 10, 12, 6, 24, 0),new DateTime(2024, 11, 13, 5, 20, 0), "1");
+            Maintenance maintenance = new Maintenance( new DateTime(2024, 10, 12, 6, 24, 0),new DateTime(2024, 11, 13, 5, 20, 0), "1", true);
             maintenances.Add(maintenance);
 
-            maintenance = new Maintenance(new DateTime(2024, 9, 7, 6, 25, 0), new DateTime(2024, 5, 29, 8, 30, 0), "1");
+            maintenance = new Maintenance(new DateTime(2024, 9, 7, 6, 25, 0), new DateTime(2024, 5, 29, 8, 30, 0), "1", true);
 
             maintenances.Add(maintenance);
 
 
             return maintenances;
         }
+
+        [Fact]
+        public void ShouldAddMaintenances()
+        {
+            //AAA Aproach
+            //Arange - Setup 
+            MaintenanceViewModel viewModel = new MaintenanceViewModel();
+            viewModel.StartDate = new DateTime(2024, 10, 10);
+            viewModel.EndDate = new DateTime(2024, 5, 29);
+            viewModel.Id = "";
+            viewModel.UpcomingMaintenance = true;
+
+
+
+
+            //Act - Calling the functionality
+            this.controller.AddMaintenance(viewModel);
+
+            //Assert - Compare Expected vs Actual
+
+            this.mockMaintenanceRepo.Verify(m => m.AddMaintenance(It.IsAny<Maintenance>()), Times.Once);
+
+        }
+
+
     }
 }
