@@ -13,13 +13,13 @@ namespace SP24MVCGroup01.Controllers
         {
             this.iMaintenanceRepo = maintenanceRepo;
         }
-        public IActionResult ListAllMaintenance(MaintenanceViewModel viewModel)
+        public IActionResult ListAllMaintenance()
         {
             List<Maintenance> maintenances = this.iMaintenanceRepo.ListAllMaintenance();
-            if (viewModel.UpcomingMaintenance)
-            {
-                maintenances = maintenances.Where(m => m.StartDate  >= DateTime.Today).ToList();
-            }
+            //if (viewModel.UpcomingMaintenance)
+            //{
+            //    maintenances = maintenances.Where(m => m.StartDate  >= DateTime.Today).ToList();
+            //}
             return View(maintenances);
         }
 
