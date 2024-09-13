@@ -198,34 +198,34 @@ namespace SP24MVCGroup01.Data
             {
                 AppUser appUser = database.AppUser.Where(a => a.LastName == "AppAdmin").FirstOrDefault();
 
-                Maintenance maintenance = new Maintenance(new DateTime(2024, 05, 01, 05, 00, 00), new DateTime(2024, 05, 01, 10, 00, 00), appUser.Id);
+                Maintenance maintenance = new Maintenance(new DateTime(2024, 05, 01, 05, 00, 00), new DateTime(2024, 05, 01, 10, 00, 00), appUser.Id, true);
                 database.Maintenance.Add(maintenance);
 
-                maintenance = new Maintenance(new DateTime(2024, 06, 01, 05, 00, 00), new DateTime(2024, 06, 01, 10, 00, 00), appUser.Id);
+                maintenance = new Maintenance(new DateTime(2024, 06, 01, 05, 00, 00), new DateTime(2024, 06, 01, 10, 00, 00), appUser.Id, true);
                 database.Maintenance.Add(maintenance);
 
-                maintenance = new Maintenance(new DateTime(2024, 07, 01, 05, 00, 00), new DateTime(2024, 07, 01, 10, 00, 00), appUser.Id);
+                maintenance = new Maintenance(new DateTime(2024, 07, 01, 05, 00, 00), new DateTime(2024, 07, 01, 10, 00, 00), appUser.Id, true);
                 database.Maintenance.Add(maintenance);
 
-                maintenance = new Maintenance(new DateTime(2024, 08, 01, 05, 00, 00), new DateTime(2024, 08, 01, 10, 00, 00), appUser.Id);
+                maintenance = new Maintenance(new DateTime(2024, 08, 01, 05, 00, 00), new DateTime(2024, 08, 01, 10, 00, 00), appUser.Id, true);
                 database.Maintenance.Add(maintenance);
 
-                maintenance = new Maintenance(new DateTime(2024, 09, 01, 05, 00, 00), new DateTime(2024, 09, 01, 10, 00, 00), appUser.Id);
+                maintenance = new Maintenance(new DateTime(2024, 09, 01, 05, 00, 00), new DateTime(2024, 09, 01, 10, 00, 00), appUser.Id, true);
                 database.Maintenance.Add(maintenance);
 
-                maintenance = new Maintenance(new DateTime(2024, 10, 01, 05, 00, 00), new DateTime(2024, 10, 01, 10, 00, 00), appUser.Id);
+                maintenance = new Maintenance(new DateTime(2024, 10, 01, 05, 00, 00), new DateTime(2024, 10, 01, 10, 00, 00), appUser.Id, true);
                 database.Maintenance.Add(maintenance);
 
-                maintenance = new Maintenance(new DateTime(2024, 11, 01, 05, 00, 00), new DateTime(2024, 11, 01, 10, 00, 00), appUser.Id);
+                maintenance = new Maintenance(new DateTime(2024, 11, 01, 05, 00, 00), new DateTime(2024, 11, 01, 10, 00, 00), appUser.Id, true);
                 database.Maintenance.Add(maintenance);
 
-                maintenance = new Maintenance(new DateTime(2024, 12, 01, 05, 00, 00), new DateTime(2024, 12, 01, 10, 00, 00), appUser.Id);
+                maintenance = new Maintenance(new DateTime(2024, 12, 01, 05, 00, 00), new DateTime(2024, 12, 01, 10, 00, 00), appUser.Id, true);
                 database.Maintenance.Add(maintenance);
 
-                maintenance = new Maintenance(new DateTime(2024, 01, 01, 05, 00, 00), new DateTime(2024, 01, 01, 10, 00, 00), appUser.Id);
+                maintenance = new Maintenance(new DateTime(2024, 01, 01, 05, 00, 00), new DateTime(2024, 01, 01, 10, 00, 00), appUser.Id, true);
                 database.Maintenance.Add(maintenance);
 
-                maintenance = new Maintenance(new DateTime(2024, 02, 01, 05, 00, 00), new DateTime(2024, 02, 01, 10, 00, 00), appUser.Id);
+                maintenance = new Maintenance(new DateTime(2024, 02, 01, 05, 00, 00), new DateTime(2024, 02, 01, 10, 00, 00), appUser.Id, true);
                 database.Maintenance.Add(maintenance);
 
                 database.SaveChanges();
