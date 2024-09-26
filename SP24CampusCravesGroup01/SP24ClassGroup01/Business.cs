@@ -10,7 +10,7 @@ namespace SP24ClassGroup01
 {
     public class Business
     {
-        [Key] 
+        [Key]
         public int BusinessID { get; set; }
 
         [Required]
@@ -18,10 +18,11 @@ namespace SP24ClassGroup01
 
         [NotMapped]
         public List<Menu> Menus { get; set; } = new List<Menu>();
+
         [NotMapped]
-        public List<BusinessSchedule> BusinessSchedules { get; set; } = new List<BusinessSchedule> ();
+        public List<BusinessSchedule> BusinessSchedules { get; set; } = new List<BusinessSchedule>();
         [NotMapped]
-        public List<BusinessAdmin> BusinessAdmins { get; set; } = new List<BusinessAdmin> ();
+        public List<BusinessAdmin> BusinessAdmins { get; set; } = new List<BusinessAdmin>();
         //Foreign Key
         [Required]
         public int AID { get; set; }
@@ -38,7 +39,8 @@ namespace SP24ClassGroup01
         }
         public Business()
         {
-            
+
         }
+
     }
 }

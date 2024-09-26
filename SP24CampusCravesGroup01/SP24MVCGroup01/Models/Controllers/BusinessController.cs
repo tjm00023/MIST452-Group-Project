@@ -1,4 +1,5 @@
-﻿using Microsoft.AspNetCore.Mvc;
+﻿using Microsoft.AspNetCore.Authorization;
+using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.Rendering;
 using SP24ClassGroup01;
 using SP24MVCGroup01.Models;
@@ -51,6 +52,30 @@ namespace SP24MVCGroup01.Controllers
             List<Business> businesses = this.iBusinessRepo.ListAllBusiness();
 
             ViewData["AllBusinesses"] = new SelectList(businesses, "BusinessID", "BusinessName");
+        }
+        [HttpGet]
+        [Authorize(Roles = "Administrator")]
+        public IActionResult DeleteBusiness(int businessID)
+        {
+            Business business = this.iBusinessRepo.FindBusiness(businessID);
+            SearchBusinessViewModel viewModel = new SearchBusinessViewModel();
+            CreateDropDownLists();
+
+            viewModel.BusinessID = business.BusinessID;
+            viewModel.BusinessName = business.BusinessName;
+            viewModel.Menus = business.Menus;
+            viewModel.BusinessSchedules = business.BusinessSchedules;
+            viewModel.BusinessAdmins = business.BusinessAdmins; 
+            return View(viewModel);
+
+        }
+        [HttpPost]
+        [Authorize(Roles = "Administrator")]
+        public IActionResult ConfirmDeleteBusiness(int businessID)
+        {
+            Business business = this.iBusinessRepo.FindBusiness(businessID);
+            this.iBusinessRepo.DeleteBusiness(business);
+            return RedirectToAction("SearchBusiness");
         }
     }
 }
