@@ -1,6 +1,8 @@
-﻿using Microsoft.AspNetCore.Mvc;
+﻿using Microsoft.AspNetCore.Authorization;
+using Microsoft.AspNetCore.Mvc;
 using SP24ClassGroup01;
 using SP24MVCGroup01.Models;
+using SP24MVCGroup01.ViewModel;
 
 namespace SP24MVCGroup01.Controllers
 {
@@ -14,7 +16,50 @@ namespace SP24MVCGroup01.Controllers
         public IActionResult ListAllMaintenance()
         {
             List<Maintenance> maintenances = this.iMaintenanceRepo.ListAllMaintenance();
+            //if (viewModel.UpcomingMaintenance)
+            //{
+            //    maintenances = maintenances.Where(m => m.StartDate  >= DateTime.Today).ToList();
+            //}
             return View(maintenances);
         }
+
+
+        [HttpGet]
+        [Authorize(Roles = "Administrator")]
+        public IActionResult AddMaintenance()
+        {
+            MaintenanceViewModel viewModel = new MaintenanceViewModel();
+            viewModel.StartDate = DateTime.Today;
+            viewModel.EndDate = DateTime.Today;
+            return View(viewModel);
+        }
+
+        //BUTTON
+        [HttpPost]
+        [Authorize(Roles = "Administrator")]
+        public IActionResult AddMaintenance(MaintenanceViewModel viewModel)
+        {
+            if (ModelState.IsValid)
+            {
+                //ADD
+                //Create new object
+                Maintenance maintenance = new Maintenance(viewModel.StartDate.Value, viewModel.EndDate.Value, viewModel.Id);
+                //Save in the database
+                int MID = this.iMaintenanceRepo.AddMaintenance(maintenance);
+                return RedirectToAction("ListAllMaintenance");
+            }
+            else
+            {
+               
+                //NOT ADD
+                return View(viewModel);
+            }
+
+        }
+
+
+
+
+
     }
 }
