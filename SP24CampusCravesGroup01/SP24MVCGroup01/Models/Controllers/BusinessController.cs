@@ -71,7 +71,7 @@ namespace SP24MVCGroup01.Controllers
                 string appUserID = this.iAppUserRepo.GetAppUserID();
                 //ADD
                 //Create new object
-                Business business = new Business(viewModel.BusinessID.Value, viewModel.BusinessName.Value, viewModel.Menus.Value, 
+                Business business = new Business(viewModel.BusinessName.Value, viewModel.Menus.Value, 
                     viewModel.BusinessSchedules.Value, viewModel.BusinessAdmins.Value, viewModel.Address.Value);
                 //Save in the database
                 int businessID = this.iBusinessRepo.AddBusiness(business);
