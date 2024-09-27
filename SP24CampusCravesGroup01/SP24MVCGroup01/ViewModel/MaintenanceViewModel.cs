@@ -4,6 +4,9 @@ namespace SP24MVCGroup01.ViewModel
 {
     public class MaintenanceViewModel
     {
+      
+        public int? MID { get; set; }
+
         [Required]
         public DateTime? StartDate { get; set; }
 

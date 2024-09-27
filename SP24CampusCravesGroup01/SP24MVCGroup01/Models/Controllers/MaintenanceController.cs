@@ -1,8 +1,10 @@
 ﻿using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.AspNetCore.Mvc.Rendering;
 using SP24ClassGroup01;
 using SP24MVCGroup01.Models;
 using SP24MVCGroup01.ViewModel;
+using System.Numerics;
 
 namespace SP24MVCGroup01.Controllers
 {
@@ -57,9 +59,52 @@ namespace SP24MVCGroup01.Controllers
 
         }
 
+        public void CreateDropDownLists()
+        {
+            List<Maintenance> maintenance = this.iMaintenanceRepo.ListAllMaintenance();
 
+            //BAG - Data structure
+            ViewData["AllMaintenance"] = new SelectList(maintenance, "StartDate", "EndDate");
+        }
 
+        [HttpGet]
+        [Authorize(Roles = "Administrator")]
+        public IActionResult EditMaintenance(int maintenanceID)
+        {
+            Maintenance maintenance = this.iMaintenanceRepo.FindMaintenance(maintenanceID);
 
+            MaintenanceViewModel viewModel = new MaintenanceViewModel();
+            CreateDropDownLists();
+            viewModel.StartDate = maintenance.StartDate;
+            viewModel.EndDate = maintenance.EndDate;
+
+            return View(viewModel);
+        }
+
+        [HttpPost]
+        [Authorize(Roles = "Administrator")]
+        public IActionResult EditMaintenance(MaintenanceViewModel viewModel)
+        {
+            if (ModelState.IsValid)
+            {
+                //Gets Existing Record
+                Maintenance maintenance = this.iMaintenanceRepo.FindMaintenance(viewModel.MID.Value);
+
+                //Update Values
+                maintenance.StartDate = viewModel.StartDate.Value;
+                maintenance.EndDate = viewModel.EndDate.Value;
+
+                //Save Changes 
+                this.iMaintenanceRepo.EditMaintenance(maintenance);
+
+                return RedirectToAction("ListAllMaintenance");
+            }
+            else
+            {
+                CreateDropDownLists();
+                return View(viewModel);
+            }
+        }
 
     }
 }

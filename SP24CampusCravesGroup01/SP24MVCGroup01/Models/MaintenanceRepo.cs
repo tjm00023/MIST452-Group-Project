@@ -24,5 +24,18 @@ namespace SP24MVCGroup01.Models
         {
             return this.database.Maintenance.Include(m => m.AppAdmin).ToList();
         }
+
+        public void EditMaintenance(Maintenance maintenance)
+        {
+            this.database.Maintenance.Update(maintenance);
+            this.database.SaveChanges();
+        }
+
+        public Maintenance FindMaintenance(int maintenanceID)
+        {
+            return this.database.Maintenance.Include(m => m.MID == maintenanceID).FirstOrDefault();
+        }
+
+
     }
 }

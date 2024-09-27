@@ -1,0 +1,30 @@
+﻿@model MaintenanceViewModel
+@{
+    ViewData["Title"] = "EditMaintenacne";
+}
+
+<h1>EditMaintenance</h1>
+<div asp-validation-summary="All" class="text-danger"></div>
+
+
+<form asp-controller="Flight" asp-action="EditFlight" method="post">
+    <input asp-for="MID" type="hidden" />
+    <div class="row">
+        <div class="col-md-6">
+            <div class="form-group">
+                <label class="control-lable">Start Date Time</label>
+                <input class="form-control" asp-for="StartDate" />
+            </div>
+        </div>
+        <div class="col-md-6">
+            <div class="form-group">
+                <label class="control-lable">End Date Time</label>
+                <input class="form-control" asp-for="EndDate" />
+            </div>
+        </div>
+    <div/>
+    <br />
+    <div>
+        <button type="submit" class="btn btn-success">Edit Flight</button>
+    </div>
+</form>
