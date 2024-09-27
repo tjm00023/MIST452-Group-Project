@@ -1,4 +1,5 @@
-﻿using Microsoft.AspNetCore.Mvc;
+﻿using Microsoft.AspNetCore.Authorization;
+using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.Rendering;
 using SP24ClassGroup01;
 using SP24MVCGroup01.Models;
@@ -51,6 +52,37 @@ namespace SP24MVCGroup01.Controllers
             List<Business> businesses = this.iBusinessRepo.ListAllBusiness();
 
             ViewData["AllBusinesses"] = new SelectList(businesses, "BusinessID", "BusinessName");
+        }
+
+        [HttpGet]
+        [Authorize(Roles = "Administrator")]
+        public IActionResult AddBusiness()
+        {
+            BusinessViewModel viewModel = new BusinessViewModel();
+            return View(viewModel);
+        }
+        //BUTTON
+        [HttpPost]
+        [Authorize(Roles = "Administrator")]
+        public IActionResult AddBusiness(BusinessViewModel viewModel)
+        {
+            if (ModelState.IsValid)
+            {
+                string appUserID = this.iAppUserRepo.GetAppUserID();
+                //ADD
+                //Create new object
+                Business business = new Business(viewModel.BusinessID.Value, viewModel.BusinessName.Value, viewModel.Menus.Value, 
+                    viewModel.BusinessSchedules.Value, viewModel.BusinessAdmins.Value, viewModel.Address.Value);
+                //Save in the database
+                int businessID = this.iBusinessRepo.AddBusiness(business);
+                return RedirectToAction("SearchBusiness");
+            }
+            else
+            {
+                //NOT ADD
+                return View(viewModel);
+            }
+
         }
     }
 }
