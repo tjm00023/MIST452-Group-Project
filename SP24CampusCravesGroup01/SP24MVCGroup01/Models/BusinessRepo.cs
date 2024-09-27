@@ -15,12 +15,14 @@ namespace SP24MVCGroup01.Models
 
         public void DeleteBusiness(Business business)
         {
-            throw new NotImplementedException();
+            this.database.Business.Remove(business);
+            this.database.SaveChanges();
         }
 
         public Business FindBusiness(int businessID)
         {
-            throw new NotImplementedException();
+            return this.database.Business.Where(b =>
+           b.BusinessID == businessID).FirstOrDefault();
         }
 
         public List<Business> ListAllBusiness()

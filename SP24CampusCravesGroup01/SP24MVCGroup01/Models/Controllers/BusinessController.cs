@@ -60,7 +60,6 @@ namespace SP24MVCGroup01.Controllers
             Business business = this.iBusinessRepo.FindBusiness(businessID);
             SearchBusinessViewModel viewModel = new SearchBusinessViewModel();
             CreateDropDownLists();
-
             viewModel.BusinessID = business.BusinessID;
             viewModel.BusinessName = business.BusinessName;
             viewModel.Menus = business.Menus;
