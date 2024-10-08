@@ -76,17 +76,12 @@ namespace SP24TestGroup01
             viewModel.EndDate = new DateTime(2024, 5, 29);
             viewModel.Id = "";
             viewModel.UpcomingMaintenance = true;
-
-
-
-
             //Act - Calling the functionality
             this.controller.AddMaintenance(viewModel);
 
             //Assert - Compare Expected vs Actual
 
             this.mockMaintenanceRepo.Verify(m => m.AddMaintenance(It.IsAny<Maintenance>()), Times.Once);
-
         }
 
         [Fact]
@@ -110,7 +105,30 @@ namespace SP24TestGroup01
             Assert.Equal(expectedError, result[0].ErrorMessage);
 
         }
+        [Fact]
+        public void ShouldEditMaintenance()
+        {
+            //Arrange
+            MaintenanceViewModel viewModel = new MaintenanceViewModel();
+            viewModel.StartDate = new DateTime(2024, 10, 10, 9, 0, 0);
+            viewModel.EndDate = new DateTime(2024,10,10,10,0,0);
+            viewModel.Id = "1";
+            viewModel.MID = 1;
+            this.mockMaintenanceRepo.Setup(m => m.ListAllMaintenance()).Returns(CreateMockMaintenances());
 
+
+            Maintenance oldmaintenance = new Maintenance(new DateTime(2024, 10, 10, 8, 0, 0), new DateTime(2024, 10, 10, 10, 0, 0), "1");
+            oldmaintenance.MID = 1;
+            this.mockMaintenanceRepo.Setup(m => m.FindMaintenance(oldmaintenance.MID)).Returns(oldmaintenance);
+            //Act
+            this.controller.EditMaintenance(viewModel);
+
+            //Assert
+            this.mockMaintenanceRepo.Verify(m => m.EditMaintenance(It.IsAny<Maintenance>()), Times.Once);
+            Assert.Equal(viewModel.StartDate, oldmaintenance.StartDate);
+            Assert.Equal(viewModel.EndDate, oldmaintenance.EndDate);
+            Assert.Equal(viewModel.Id, oldmaintenance.Id);
+        }
        
 
     }

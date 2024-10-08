@@ -85,6 +85,14 @@ namespace SP24MVCGroup01.Controllers
         [Authorize(Roles = "Administrator")]
         public IActionResult EditMaintenance(MaintenanceViewModel viewModel)
         {
+            List<Maintenance> existingMaintenances = this.iMaintenanceRepo.ListAllMaintenance();
+            //Duplicate check based on startdate and Id
+            if (existingMaintenances.Where(m => m.Id.Equals(viewModel.Id) && m.StartDate ==
+            viewModel.StartDate.Value).Any())
+            {
+                ModelState.AddModelError("Duplicate", "This record appears to be a duplicate! There is already a maintenacne schedualed for this time");
+            }
+
             if (ModelState.IsValid)
             {
                 //Gets Existing Record
