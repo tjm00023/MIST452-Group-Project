@@ -43,7 +43,7 @@
                 @if (User.IsInRole("Administrator"))
                 {
                     <td>
-                        <a class="btn btn-warning" asp-controller="Maintenance" asp-action="EditMaintenance" asp-route-Maintenance="@eachMaintenance.MID">Edit Maintenance</a>
+                        <a class="btn btn-warning" asp-controller="Maintenance" asp-action="EditMaintenance" asp-route-Maintenance="@eachMaintenance.MID"><i class="bi bi-pencil-square"></i></a>
                         
                     </td>
                 }
