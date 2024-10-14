@@ -33,7 +33,7 @@ namespace SP24MVCGroup01.Models
 
         public Maintenance FindMaintenance(int maintenanceID)
         {
-            return this.database.Maintenance.Include(m => m.MID == maintenanceID).FirstOrDefault();
+            return this.database.Maintenance.Where(m => m.MID == maintenanceID).FirstOrDefault();
         }
 
 
