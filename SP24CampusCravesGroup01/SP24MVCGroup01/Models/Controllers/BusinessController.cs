@@ -89,6 +89,7 @@ namespace SP24MVCGroup01.Controllers
                 CreateDropDownLists();
                 return View(viewModel);
             }
+            }
 
             //EDIT BUSINESS
             [HttpGet]
@@ -99,24 +100,28 @@ namespace SP24MVCGroup01.Controllers
                 //Do I need a duplicate check based on businessID just like AddFlight???
 
                 //Find Existing Record
+
+                //I updated this to fix your errors (feel free to change it if needed) 
                 Business business = this.iBusinessRepo.FindBusiness(businessID);
-
-                BusinessViewModel viewModel = new BusinessViewModel();
+                SearchBusinessViewModel viewModel = new SearchBusinessViewModel();
                 CreateDropDownLists();
-
                 viewModel.BusinessID = business.BusinessID;
                 viewModel.BusinessName = business.BusinessName;
-                viewModel.Menu = business.Menu;
-                viewModel.BusinessSchedule = business.BusinessSchedule;
-                viewModel.BusinessAdmin = business.BusinessAdmin;
-                viewModel.Address = business.Address;
-                //Based on the BusinessViewModel, should the lists be singular or plural here???
-
+                viewModel.Menus = business.Menus;
+                viewModel.BusinessSchedules = business.BusinessSchedules;
+                viewModel.BusinessAdmins = business.BusinessAdmins;
+                viewModel.AddressName = business.Address.AddressName;
                 return View(viewModel);
+
+                ////Based on the BusinessViewModel, should the lists be singular or plural here???
+
+                //return View(viewModel);
             }
 
             [HttpPost]
             [Authorize(Roles = "Administrator")]
+
+            //Rename to fix error (not sure what this edit is trying to do so you can copy some of the code from above and modify!)
             public IActionResult EditBusiness(BusinessViewModel viewModel)
             {
                 List<Business> existingBusinesses = this.iBusinessRepo.ListAllBusiness();
