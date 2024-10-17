@@ -18,6 +18,7 @@ namespace SP24MVCGroup01.Controllers
             this.iBusinessRepo = businessRepo;
             this.iAddressRepo = addressRepo;
         }
+
         [HttpGet]
         public IActionResult SearchBusinesses()
         {
@@ -26,6 +27,7 @@ namespace SP24MVCGroup01.Controllers
 
             return View(viewModel);
         }
+
         [HttpPost]
         public IActionResult SearchBusinesses(SearchBusinessViewModel viewModel) //Search Inputes
         {
@@ -54,6 +56,7 @@ namespace SP24MVCGroup01.Controllers
             ViewData["AllBusinesses"] = new SelectList(businesses, "BusinessID", "BusinessName");
         }
 
+        //ADD BUSINESS
         [HttpGet]
         [Authorize(Roles = "Administrator")]
         public IActionResult AddBusiness()
@@ -61,11 +64,14 @@ namespace SP24MVCGroup01.Controllers
             BusinessViewModel viewModel = new BusinessViewModel();
             return View(viewModel);
         }
+
         //BUTTON
         [HttpPost]
         [Authorize(Roles = "Administrator")]
         public IActionResult AddBusiness(BusinessViewModel viewModel)
         {
+            List<Business> existingBusinesses = this.iBusinessRepo.ListAllBusiness();
+
             if (ModelState.IsValid)
             {
                 string appUserID = this.iAppUserRepo.GetAppUserID();
@@ -80,9 +86,64 @@ namespace SP24MVCGroup01.Controllers
             else
             {
                 //NOT ADD
+                CreateDropDownLists();
                 return View(viewModel);
             }
 
+            //EDIT BUSINESS
+            [HttpGet]
+            [Authorize(Roles = "Administrator")]
+            public IActionResult EditBusiness(int businessID)
+
+            {
+                //Do I need a duplicate check based on businessID just like AddFlight???
+
+                //Find Existing Record
+                Business business = this.iBusinessRepo.FindBusiness(businessID);
+
+                BusinessViewModel viewModel = new BusinessViewModel();
+                CreateDropDownLists();
+
+                viewModel.BusinessID = business.BusinessID;
+                viewModel.BusinessName = business.BusinessName;
+                viewModel.Menu = business.Menu;
+                viewModel.BusinessSchedule = business.BusinessSchedule;
+                viewModel.BusinessAdmin = business.BusinessAdmin;
+                viewModel.Address = business.Address;
+                //Based on the BusinessViewModel, should the lists be singular or plural here???
+
+                return View(viewModel);
+            }
+
+            [HttpPost]
+            [Authorize(Roles = "Administrator")]
+            public IActionResult EditBusiness(BusinessViewModel viewModel)
+            {
+                List<Business> existingBusinesses = this.iBusinessRepo.ListAllBusiness();
+                
+                if (ModelState.IsValid)
+                {
+                    //Find Existing Record
+                    Business business = this.iBusinessRepo.FindBusiness(viewModel.BusinessID.Value);
+
+                    //Update Values
+                    business.BusinessID = viewModel.BusinessID.Value;
+                    business.BusinessName = viewModel.BusinessName.Value;
+                    business.Menu = viewModel.Menu.Value;
+                    business.BusinessSchedule = viewModel.BusinessSchedule.Value;
+                    business.BusinessAdmin = viewModel.BusinessAdmin.Value;
+                    business.Address = viewModel.Address.Value;
+
+                    //Save Changes
+                    this.iBusinessRepo.EditBusiness(business);
+                    return RedirectToAction("SearchBusinesses");
+                }
+                else
+                {
+                    CreateDropDownLists();
+                    return View(viewModel);
+                }
+            }
         }
     }
 }
