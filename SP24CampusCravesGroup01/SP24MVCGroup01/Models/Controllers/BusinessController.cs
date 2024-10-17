@@ -55,7 +55,7 @@ namespace SP24MVCGroup01.Controllers
         }
         [HttpGet]
         [Authorize(Roles = "Administrator")]
-        public IActionResult DeleteBusiness(int businessID)
+        public IActionResult ConfirmDeleteBusiness(int businessID)
         {
             Business business = this.iBusinessRepo.FindBusiness(businessID);
             SearchBusinessViewModel viewModel = new SearchBusinessViewModel();
@@ -64,13 +64,14 @@ namespace SP24MVCGroup01.Controllers
             viewModel.BusinessName = business.BusinessName;
             viewModel.Menus = business.Menus;
             viewModel.BusinessSchedules = business.BusinessSchedules;
-            viewModel.BusinessAdmins = business.BusinessAdmins; 
+            viewModel.BusinessAdmins = business.BusinessAdmins;
+            viewModel.AddressName = business.Address.AddressName;
             return View(viewModel);
 
         }
         [HttpPost]
         [Authorize(Roles = "Administrator")]
-        public IActionResult ConfirmDeleteBusiness(int businessID)
+        public IActionResult DeleteBusiness(int businessID)
         {
             Business business = this.iBusinessRepo.FindBusiness(businessID);
             this.iBusinessRepo.DeleteBusiness(business);

@@ -47,17 +47,35 @@
             <th>Business ID</th>
             <th>Business Name</th>
             <th>Address</th>
+            @if (User.IsInRole("Administrator"))
+                    {
+                        <th>Actions</th>
+                    }
         </tr>
     </thead>
     <tbody>
    
         @foreach (var business in Model.SearchResult)
                 {
-        <tr>
+            <tr>
           
             <td>@business.BusinessID</td>
             <td>@business.BusinessName</td>
             <td>@business.Address.AddressName</td>
+           
+                        @if (User.IsInRole("Administrator"))
+                        {
+                            <td>
+                                <a class="btn btn-danger"
+                asp-controller="Business"
+                asp-action="ConfirmDeleteFlight"
+                asp-route-businessID="@business.BusinessID">
+                Delete Flight
+            </a>
+            </td>
+                        }
+                }
+
         </tr>
                 }
     </tbody>

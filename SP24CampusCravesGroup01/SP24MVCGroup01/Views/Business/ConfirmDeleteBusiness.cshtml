@@ -1,0 +1,64 @@
+﻿@model SearchBusinessViewModel 
+@{
+    ViewData["Title"] = "DeleteBusiness";
+}
+
+<h1>Delete Business</h1>
+
+<h3> Are you sure you want to delete the following flight?</h3>
+
+<div asp-validation-summary="All" class="text-danger"></div>
+
+<form asp-controller="Business" asp-action="DeleteBusiness" method="post">
+    <input asp-for="BusinessID" type="hidden" />
+    <div class="row">
+        <div class="form-group col-md-6">
+            <label class="control-label">Business</label>
+            <select class="form-control" asp-for="BusinessID"
+                    asp-items="ViewBag.AllBusiness" readonly style="pointer-events: none;">
+                <option value=null>Select Business</option>
+            </select>
+        </div>
+
+    </div>
+
+    <div class="row">
+
+        <div class="form-group col-md-6">
+            <label class="control-label">Business Address</label>
+            <input class="form-control" asp-for="AddressName" readonly />
+        </div>
+
+
+        <div class="form-group col-md-6">
+            <label class="control-label">Business Menu</label>
+            <input class="form-control" asp-for="Menus" readonly />
+        </div>
+
+        <div class="form-group col-md-6">
+            <label class="control-label">Business Schedule</label>
+            <input class="form-control" asp-for="BusinessSchedules" readonly />
+        </div>
+
+        <div class="form-group col-md-6">
+            <label class="control-label">Business Admins</label>
+            <input class="form-control" asp-for="BusinessAdmins" readonly />
+        </div>
+
+        <div class="form-group col-md-6">
+            <label class="control-label">Business Address</label>
+            <input class="form-control" asp-for="AddressName" readonly />
+        </div>
+
+    </div>
+
+    <br />
+    <div>
+        <button type="submit" class="btn btn-danger"> Delete Business</button>
+    </div>
+
+</form>
+
+
+
+
