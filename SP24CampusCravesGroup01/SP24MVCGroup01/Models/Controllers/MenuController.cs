@@ -31,33 +31,40 @@ namespace SP24MVCGroup01.Models.Controllers
         [HttpPost]
         public async Task<IActionResult> AddMenu(MenuViewModel viewModel)
         {
-            if (ModelState.IsValid)
+            try
             {
-                string menuBytes = null;
-
-                if (viewModel.MenuImage != null && viewModel.MenuImage.Length > 0)
+                if (ModelState.IsValid)
                 {
-                    using (var memoryStream = new MemoryStream())
+                    string menuBytes = null;
+
+                    if (viewModel.MenuImage != null && viewModel.MenuImage.Length > 0)
                     {
-                        await viewModel.MenuImage.CopyToAsync(memoryStream);
-                        byte[] imageBytes = memoryStream.ToArray();
-                        menuBytes = Convert.ToBase64String(imageBytes);
+                        using (var memoryStream = new MemoryStream())
+                        {
+                            await viewModel.MenuImage.CopyToAsync(memoryStream);
+                            byte[] imageBytes = memoryStream.ToArray();
+                            menuBytes = Convert.ToBase64String(imageBytes);
+                        }
                     }
+
+                    // Create new Menu object and set the properties
+                    Menu menu = new Menu
+                    {
+                        MenuName = viewModel.MenuName,
+                        MenuBytes = menuBytes,
+                        BusinessID = viewModel.BusinessID
+                    };
+
+                    // Save in the database
+                    int MenuID = this.iMenuRepo.AddMenu(menu);
+                    return RedirectToAction("Index");
                 }
-
-                // Create new Menu object and set the properties
-                Menu menu = new Menu
+                else
                 {
-                    MenuName = viewModel.MenuName,
-                    MenuBytes = menuBytes,
-                    BusinessID = viewModel.BusinessID
-                };
-
-                // Save in the database
-                int MenuID = this.iMenuRepo.AddMenu(menu);
-                return RedirectToAction("Index");
+                    return View(viewModel);
+                }
             }
-            else
+            catch (Exception ex)
             {
                 return View(viewModel);
             }
