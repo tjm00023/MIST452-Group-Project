@@ -38,6 +38,7 @@ namespace SP24MVCGroup01.Controllers
             {
                 businesses = businesses.Where(b => b.BusinessName.ToLower().Contains(viewModel.BusinessName.Trim().ToLower())).ToList();
             }
+            //if user searches by AddressName, filter result
             if (!String.IsNullOrEmpty(viewModel.AddressName))
             {
                 businesses = businesses.Where(b => b.Address.AddressName.ToLower().Contains(viewModel.AddressName.Trim().ToLower())).ToList();
