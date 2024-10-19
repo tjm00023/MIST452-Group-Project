@@ -8,7 +8,8 @@ namespace SP24MVCGroup01.Models
         public List<Business> ListAllBusiness();
 
         public void DeleteBusiness(Business business);
-        public void EditBusiness(Business business);    
+        public void EditBusiness(Business business);
+        public int AddBusiness(Business business);
 
     }
 }

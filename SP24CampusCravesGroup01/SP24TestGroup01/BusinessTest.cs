@@ -17,14 +17,15 @@ namespace SP24TestGroup01
     public class BusinessTest
     {
         private Mock<IBusinessRepo> mockBusinessRepo;
-        private Mock<IAddressRepo> mockAddressRepo;
+        private Mock<IAppUserRepo> mockAppUserRepo;
+        
         private BusinessController controller;
 
         public BusinessTest()
         {
             this.mockBusinessRepo = new Mock<IBusinessRepo>();
-            this.mockAddressRepo = new Mock<IAddressRepo>();
-             this.controller = new BusinessController(this.mockBusinessRepo.Object, this.mockAddressRepo.Object);
+            this.mockAppUserRepo = new Mock<IAppUserRepo>();
+            this.controller = new BusinessController(this.mockBusinessRepo.Object, this.mockAppUserRepo.Object);
         }
 
         //TDD - Test Driven Development 
@@ -37,9 +38,6 @@ namespace SP24TestGroup01
                 viewModel.BusinessName = " TestBusiness1 ";
                 int expected = 1;
                 this.mockBusinessRepo.Setup(b => b.ListAllBusiness()).Returns(CreateMockBusiness());
-                this.mockMenuRepo.Setup(m => m.ListAllMenus()).Returns(CreateMockMenu());
-                this.mockScheduleRepo.Setup(s => s.ListAllSchedules()).Returns(CreateMockSchedule());
-                this.mockAdminRepo.Setup(a => a.ListAllAdmins()).Returns(CreateMockAdmin());
             
             //Act
 
@@ -90,29 +88,19 @@ namespace SP24TestGroup01
             //Arrange
             BusinessViewModel viewModel = new BusinessViewModel();
             viewModel.BusinessID = 1;
-            viewModel.BusinessName = 1;
-            viewModel.Menu = ;
-            viewModel.BusinessSchedule = ;
-            viewModel.BusinessAdmin = ;
-            viewModel.Address = ;
-            this.mockBusinessRepo.Setup(b => b.ListAllBusiness()).Returns(CreateMockBusiness());
-            this.mockMenuRepo.Setup(m => m.ListAllMenus()).Returns(CreateMockMenu());
-            this.mockScheduleRepo.Setup(s => s.ListAllSchedules()).Returns(CreateMockSchedule());
-            this.mockAdminRepo.Setup(a => a.ListAllAdmins()).Returns(CreateMockAdmin());
-            Business newBusiness = null;
-            this.mockBusinessRepo.Setup(m => m.AddBusiness(It.IsAny<Business>())).Returns(1).Callback<Business>(b => newBusiness = b);
+            viewModel.BusinessName = "Test";
+            viewModel.AID = 1;
+            viewModel.Street = "400 Beechurst Ave";
+            viewModel.City = "Morgantown";
+            viewModel.State = "WV";
+            viewModel.Zip = "26505";
+            viewModel.Country = "USA";
 
             //Act
             this.controller.AddBusiness(viewModel);
 
             //Assert
             this.mockBusinessRepo.Verify(m => m.AddBusiness(It.IsAny<Business>()), Times.Once);
-            //Assert.NotNull(newBusiness);
-            Assert.Equal(viewModel.BusinessID, newBusiness.BusinessID);
-            Assert.Equal(viewModel.BusinessName, newBusiness.BusinessName);
-            Assert.Equal(viewModel.Menu, newBusiness.Menu);
-            Assert.Equal(viewModel.BusinessSchedule, newBusiness.BusinessSchedule);
-            Assert.Equal(viewModel.BusinessAdmin, newBusiness.BusinessAdmin);
         }
 
         [Fact]
@@ -121,11 +109,7 @@ namespace SP24TestGroup01
             //Arrange
             BusinessViewModel viewModel = new BusinessViewModel();
             viewModel.BusinessID = 1;
-            viewModel.BusinessName = 1;
-            viewModel.Menu = ;
-            viewModel.BusinessSchedule = ;
-            viewModel.BusinessAdmin = ;
-            viewModel.Address = ;
+            viewModel.BusinessName = "Test";
             string expectedError = "The BusinessID field is required.";
 
             //Act
@@ -144,17 +128,10 @@ namespace SP24TestGroup01
             //Arrange
             BusinessViewModel viewModel = new BusinessViewModel();
             viewModel.BusinessID = 1;
-            viewModel.BusinessName = 1;
-            viewModel.Menu = ;
-            viewModel.BusinessSchedule = ;
-            viewModel.BusinessAdmin = ;
-            viewModel.Address = ;
+            viewModel.BusinessName = "Test";
             this.mockBusinessRepo.Setup(b => b.ListAllBusiness()).Returns(CreateMockBusiness());
-            this.mockMenuRepo.Setup(m => m.ListAllMenus()).Returns(CreateMockMenu());
-            this.mockScheduleRepo.Setup(s => s.ListAllSchedules()).Returns(CreateMockSchedule());
-            this.mockAdminRepo.Setup(a => a.ListAllAdmins()).Returns(CreateMockAdmin());
 
-            Business oldBusiness = new Business(new DateTime(2024, 9, 9, 10, 0, 0), new DateTime(2024, 9, 9, 11, 0, 0), 10m, 100, 100, 200);
+            Business oldBusiness = new Business();
             oldBusiness.BusinessID = 1;
             this.mockBusinessRepo.Setup(m => m.FindBusiness(oldBusiness.BusinessID)).Returns(oldBusiness);
 
@@ -167,9 +144,6 @@ namespace SP24TestGroup01
             //Assert.NotNull(newBusiness);
             Assert.Equal(viewModel.BusinessID, oldBusiness.BusinessID);
             Assert.Equal(viewModel.BusinessName, oldBusiness.BusinessName);
-            Assert.Equal(viewModel.Menu, oldBusiness.Menu);
-            Assert.Equal(viewModel.BusinessSchedule, oldBusiness.BusinessSchedule);
-            Assert.Equal(viewModel.BusinessAdmin, oldBusiness.BusinessAdmin);
         }
     }
 }

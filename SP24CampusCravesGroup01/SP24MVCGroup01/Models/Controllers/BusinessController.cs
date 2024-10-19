@@ -11,12 +11,12 @@ namespace SP24MVCGroup01.Controllers
     public class BusinessController : Controller
     {
         private IBusinessRepo iBusinessRepo;
-        private IAddressRepo iAddressRepo;
+        private IAppUserRepo iAppUserRepo;
 
-        public BusinessController(IBusinessRepo businessRepo, IAddressRepo addressRepo)
+        public BusinessController(IBusinessRepo businessRepo, IAppUserRepo appUserRepo)
         {
             this.iBusinessRepo = businessRepo;
-            this.iAddressRepo = addressRepo;
+            this.iAppUserRepo = appUserRepo;
         }
 
         [HttpGet]
@@ -74,11 +74,10 @@ namespace SP24MVCGroup01.Controllers
 
             if (ModelState.IsValid)
             {
-                string appUserID = this.iAppUserRepo.GetAppUserID();
+                string appUserID = this.iAppUserRepo.GetAppUserId();
                 //ADD
                 //Create new object
-                Business business = new Business(viewModel.BusinessName.Value, viewModel.Menus.Value, 
-                    viewModel.BusinessSchedules.Value, viewModel.BusinessAdmins.Value, viewModel.Address.Value);
+                Business business = new Business(viewModel.BusinessName, viewModel.AID.Value);
                 //Save in the database
                 int businessID = this.iBusinessRepo.AddBusiness(business);
                 return RedirectToAction("SearchBusiness");
@@ -89,61 +88,57 @@ namespace SP24MVCGroup01.Controllers
                 CreateDropDownLists();
                 return View(viewModel);
             }
-            }
+        }
 
-            //EDIT BUSINESS
-            [HttpGet]
-            [Authorize(Roles = "Administrator")]
-            public IActionResult EditBusiness(int businessID)
+        //EDIT BUSINESS
+        [HttpGet]
+        [Authorize(Roles = "Administrator")]
+        public IActionResult EditBusiness(int businessID)
+        {
+            //Find Existing Record
+            Business business = this.iBusinessRepo.FindBusiness(businessID);
+            BusinessViewModel viewModel = new BusinessViewModel();
+            CreateDropDownLists();
+            viewModel.BusinessID = business.BusinessID;
+            viewModel.BusinessName = business.BusinessName;
+            viewModel.Street = business.Address.Street;
+            viewModel.City = business.Address.City;
+            viewModel.State = business.Address.State;
+            viewModel.Zip = business.Address.Zip;
+            viewModel.Country = business.Address.Country;
 
+            return View(viewModel);
+        }
+
+        [HttpPost]
+        [Authorize(Roles = "Administrator")]
+
+        public IActionResult EditBusiness(BusinessViewModel viewModel)
+        {
+            List<Business> existingBusinesses = this.iBusinessRepo.ListAllBusiness();
+                
+            if (ModelState.IsValid)
             {
-
                 //Find Existing Record
+                Business business = this.iBusinessRepo.FindBusiness(viewModel.BusinessID.Value);
 
-                //I updated this to fix your errors (feel free to change it if needed) 
-                Business business = this.iBusinessRepo.FindBusiness(businessID);
-                SearchBusinessViewModel viewModel = new SearchBusinessViewModel();
-                CreateDropDownLists();
+                //Update Values
                 viewModel.BusinessID = business.BusinessID;
                 viewModel.BusinessName = business.BusinessName;
-                viewModel.Menu = business.Menu;
-                viewModel.BusinessSchedule = business.BusinessSchedule;
-                viewModel.BusinessAdmin = business.BusinessAdmin;
-                viewModel.Address = business.Address;
+                viewModel.Street = business.Address.Street;
+                viewModel.City = business.Address.City;
+                viewModel.State = business.Address.State;
+                viewModel.Zip = business.Address.Zip;
+                viewModel.Country = business.Address.Country;
 
-                //return View(viewModel);
+                //Save Changes
+                this.iBusinessRepo.EditBusiness(business);
+                return RedirectToAction("SearchBusinesses");
             }
-
-            [HttpPost]
-            [Authorize(Roles = "Administrator")]
-
-            //Rename to fix error (not sure what this edit is trying to do so you can copy some of the code from above and modify!)
-            public IActionResult EditBusiness(BusinessViewModel viewModel)
+            else
             {
-                List<Business> existingBusinesses = this.iBusinessRepo.ListAllBusiness();
-                
-                if (ModelState.IsValid)
-                {
-                    //Find Existing Record
-                    Business business = this.iBusinessRepo.FindBusiness(viewModel.BusinessID.Value);
-
-                    //Update Values
-                    business.BusinessID = viewModel.BusinessID.Value;
-                    business.BusinessName = viewModel.BusinessName.Value;
-                    business.Menu = viewModel.Menu.Value;
-                    business.BusinessSchedule = viewModel.BusinessSchedule.Value;
-                    business.BusinessAdmin = viewModel.BusinessAdmin.Value;
-                    business.Address = viewModel.Address.Value;
-
-                    //Save Changes
-                    this.iBusinessRepo.EditBusiness(business);
-                    return RedirectToAction("SearchBusinesses");
-                }
-                else
-                {
-                    CreateDropDownLists();
-                    return View(viewModel);
-                }
+                CreateDropDownLists();
+                return View(viewModel);
             }
         }
     }
