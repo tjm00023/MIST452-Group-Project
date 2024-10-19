@@ -9,6 +9,9 @@ namespace SP24MVCGroup01.ViewModel
         public string? AddressName { get; set; }
 
         public List<Business> SearchResult { get; set; }
+        public List<Menu> Menus { get; set; }
+        public List<BusinessSchedule> BusinessSchedules { get; set; }
+        public List<BusinessAdmin> BusinessAdmins { get; set; }
 
     }
 }
