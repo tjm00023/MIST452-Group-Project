@@ -37,6 +37,9 @@ namespace SP24TestGroup01
                 viewModel.BusinessName = " TestBusiness1 ";
                 int expected = 1;
                 this.mockBusinessRepo.Setup(b => b.ListAllBusiness()).Returns(CreateMockBusiness());
+                this.mockMenuRepo.Setup(m => m.ListAllMenus()).Returns(CreateMockMenu());
+                this.mockScheduleRepo.Setup(s => s.ListAllSchedules()).Returns(CreateMockSchedule());
+                this.mockAdminRepo.Setup(a => a.ListAllAdmins()).Returns(CreateMockAdmin());
             
             //Act
 
@@ -68,13 +71,13 @@ namespace SP24TestGroup01
 
             Business businessList = new Business("TestBusiness1", 1);
             businessList.BusinessID = 1;
-            Address address = new Address("123", "Test", "test", "12345", "TEST");
+            Address address = new Address("Beechurst Ave", "Morgantown", "WV", "26505", "USA");
             businessList.Address = address;
             businessLists.Add(businessList);
 
             businessList = new Business("TestBusiness2", 2);
             businessList.BusinessID = 2;
-            address = new Address("123", "unit", "unit", "12345", "UNIT");
+            address = new Address("Chestnut St", "Pittsburgh", "PA", "15106", "USA");
             businessList.Address = address;
             businessLists.Add(businessList);
 
@@ -86,60 +89,87 @@ namespace SP24TestGroup01
         {
             //Arrange
             BusinessViewModel viewModel = new BusinessViewModel();
-            viewModel.DepartureAirportID = 1;
-            viewModel.ArrivalAirportID = 2;
-            viewModel.DepartureDateTime = new DateTime(2024, 10, 10, 9, 0, 0);
-            viewModel.ArrivalDateTime = new DateTime(2024, 10, 10, 10, 0, 0);
-            viewModel.Price = 100m;
-            viewModel.PlaneID = 3;
-            this.mockFlightRepo.Setup(m => m.ListAllFlights()).Returns
-                (CreateMockFlights());
-            this.mockAirportRepo.Setup(m => m.ListAllAirports()).Returns(new
-                List<Airport>());
-            this.mockAirlineRepo.Setup(m => m.ListAllAirlines()).Returns(new
-                List<Airline>());
-            this.mockPlaneRepo.Setup(m => m.ListAllPlanes()).Returns(new List<Plane>
-                ());
-            Flight newFlight = null;
-            this.mockFlightRepo.Setup(m => m.AddFlight(It.IsAny<Flight>())).Returns
-                (1).Callback<Flight>(f => newFlight = f);
+            viewModel.BusinessID = 1;
+            viewModel.BusinessName = 1;
+            viewModel.Menu = ;
+            viewModel.BusinessSchedule = ;
+            viewModel.BusinessAdmin = ;
+            viewModel.Address = ;
+            this.mockBusinessRepo.Setup(b => b.ListAllBusiness()).Returns(CreateMockBusiness());
+            this.mockMenuRepo.Setup(m => m.ListAllMenus()).Returns(CreateMockMenu());
+            this.mockScheduleRepo.Setup(s => s.ListAllSchedules()).Returns(CreateMockSchedule());
+            this.mockAdminRepo.Setup(a => a.ListAllAdmins()).Returns(CreateMockAdmin());
+            Business newBusiness = null;
+            this.mockBusinessRepo.Setup(m => m.AddBusiness(It.IsAny<Business>())).Returns(1).Callback<Business>(b => newBusiness = b);
 
             //Act
-            this.controller.AddFlight(viewModel);
+            this.controller.AddBusiness(viewModel);
 
             //Assert
-            this.mockFlightRepo.Verify(m => m.AddFlight(It.IsAny<Flight>()),
-                Times.Once);
-            //Assert.NotNull(newFlight);
-            Assert.Equal(viewModel.DepartureAirportID, newFlight.DepartureAirportID);
-            Assert.Equal(viewModel.ArrivalAirportID, newFlight.ArrivalAirportID);
-            Assert.Equal(viewModel.PlaneID, newFlight.PlaneID);
-            Assert.Equal(viewModel.DepartureDateTime, newFlight.DepartureDateTime);
-            Assert.Equal(viewModel.ArrivalDateTime, newFlight.EstimatedArrivalDateTime);
-            Assert.Equal(viewModel.Price, newFlight.Price);
+            this.mockBusinessRepo.Verify(m => m.AddBusiness(It.IsAny<Business>()), Times.Once);
+            //Assert.NotNull(newBusiness);
+            Assert.Equal(viewModel.BusinessID, newBusiness.BusinessID);
+            Assert.Equal(viewModel.BusinessName, newBusiness.BusinessName);
+            Assert.Equal(viewModel.Menu, newBusiness.Menu);
+            Assert.Equal(viewModel.BusinessSchedule, newBusiness.BusinessSchedule);
+            Assert.Equal(viewModel.BusinessAdmin, newBusiness.BusinessAdmin);
         }
 
         [Fact]
-        public void ShouldNotAddEditFlight()
+        public void ShouldNotAddEditBusiness()
         {
             //Arrange
             BusinessViewModel viewModel = new BusinessViewModel();
-            viewModel.ArrivalAirportID = 2;
-            viewModel.DepartureDateTime = new DateTime(2024, 10, 10, 9, 0, 0);
-            viewModel.ArrivalDateTime = new DateTime(2024, 10, 10, 10, 0, 0);
-            viewModel.Price = 100m;
-            viewModel.PlaneID = 3;
-            string expectedError = "The DepartureAirportID field is required.";
+            viewModel.BusinessID = 1;
+            viewModel.BusinessName = 1;
+            viewModel.Menu = ;
+            viewModel.BusinessSchedule = ;
+            viewModel.BusinessAdmin = ;
+            viewModel.Address = ;
+            string expectedError = "The BusinessID field is required.";
 
             //Act
-            //this.controller.AddFlight(viewModel);
+            //this.controller.AddBusiness(viewModel);
             List<ValidationResult> result = new List<ValidationResult>();
-            bool valid = Validator.TryValidateObject(viewModel, new ValidationContext(viewModel),
-                result);
+            bool valid = Validator.TryValidateObject(viewModel, new ValidationContext(viewModel), result);
 
             //Assert
             Assert.False(valid);
             Assert.Equal(expectedError, result[0].ErrorMessage);
+        }
+
+        [Fact]
+        public void ShouldEditBusiness()
+        {
+            //Arrange
+            BusinessViewModel viewModel = new BusinessViewModel();
+            viewModel.BusinessID = 1;
+            viewModel.BusinessName = 1;
+            viewModel.Menu = ;
+            viewModel.BusinessSchedule = ;
+            viewModel.BusinessAdmin = ;
+            viewModel.Address = ;
+            this.mockBusinessRepo.Setup(b => b.ListAllBusiness()).Returns(CreateMockBusiness());
+            this.mockMenuRepo.Setup(m => m.ListAllMenus()).Returns(CreateMockMenu());
+            this.mockScheduleRepo.Setup(s => s.ListAllSchedules()).Returns(CreateMockSchedule());
+            this.mockAdminRepo.Setup(a => a.ListAllAdmins()).Returns(CreateMockAdmin());
+
+            Business oldBusiness = new Business(new DateTime(2024, 9, 9, 10, 0, 0), new DateTime(2024, 9, 9, 11, 0, 0), 10m, 100, 100, 200);
+            oldBusiness.BusinessID = 1;
+            this.mockBusinessRepo.Setup(m => m.FindBusiness(oldBusiness.BusinessID)).Returns(oldBusiness);
+
+            //Act
+            this.controller.EditBusiness(viewModel);
+
+            //Assert
+            this.mockBusinessRepo.Verify(m => m.EditBusiness(It.IsAny<Business>()), Times.Once);
+
+            //Assert.NotNull(newBusiness);
+            Assert.Equal(viewModel.BusinessID, oldBusiness.BusinessID);
+            Assert.Equal(viewModel.BusinessName, oldBusiness.BusinessName);
+            Assert.Equal(viewModel.Menu, oldBusiness.Menu);
+            Assert.Equal(viewModel.BusinessSchedule, oldBusiness.BusinessSchedule);
+            Assert.Equal(viewModel.BusinessAdmin, oldBusiness.BusinessAdmin);
         }
     }
 }

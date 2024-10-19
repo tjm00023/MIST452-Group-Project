@@ -96,7 +96,6 @@ namespace SP24MVCGroup01.Controllers
             public IActionResult EditBusiness(int businessID)
 
             {
-                //Do I need a duplicate check based on businessID just like AddFlight???
 
                 //Find Existing Record
                 Business business = this.iBusinessRepo.FindBusiness(businessID);
@@ -110,7 +109,6 @@ namespace SP24MVCGroup01.Controllers
                 viewModel.BusinessSchedule = business.BusinessSchedule;
                 viewModel.BusinessAdmin = business.BusinessAdmin;
                 viewModel.Address = business.Address;
-                //Based on the BusinessViewModel, should the lists be singular or plural here???
 
                 return View(viewModel);
             }
