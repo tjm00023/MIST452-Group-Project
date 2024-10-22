@@ -11,9 +11,11 @@ namespace SP24MVCGroup01.Controllers
     public class MaintenanceController : Controller
     {
         private IMaintenanceRepo iMaintenanceRepo;
-        public MaintenanceController(IMaintenanceRepo maintenanceRepo)
+        private IAppUserRepo iAppUserRepo;
+        public MaintenanceController(IMaintenanceRepo maintenanceRepo, IAppUserRepo appUserRepo)
         {
             this.iMaintenanceRepo = maintenanceRepo;
+            this.iAppUserRepo = appUserRepo;
         }
         public IActionResult ListAllMaintenance()
         {
@@ -43,6 +45,7 @@ namespace SP24MVCGroup01.Controllers
         {
             if (ModelState.IsValid)
             {
+                string appUserID = this.iAppUserRepo.GetAppUserID();
                 //ADD
                 //Create new object
                 Maintenance maintenance = new Maintenance(viewModel.StartDate.Value, viewModel.EndDate.Value, viewModel.Id);
@@ -85,6 +88,9 @@ namespace SP24MVCGroup01.Controllers
         [Authorize(Roles = "Administrator")]
         public IActionResult EditMaintenance(MaintenanceViewModel viewModel)
         {
+
+            //one in class doesnt ask for User ID in this only in add
+
             List<Maintenance> existingMaintenances = this.iMaintenanceRepo.ListAllMaintenance();
             //Duplicate check based on startdate and Id
             if (existingMaintenances.Where(m => m.Id.Equals(viewModel.Id) && m.StartDate ==
