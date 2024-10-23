@@ -78,5 +78,21 @@ namespace SP24TestGroup01
 
             return businessLists;
         }
+
+        [Fact]
+        public void ShouldDeleteBusiness()
+        {
+            //Arrange
+            int businessID = 1;
+            Business business = new Business("TestBusiness1", 2);
+            business.BusinessID = 1;
+            this.mockBusinessRepo.Setup(m => m.FindBusiness(business.BusinessID)).Returns(business);
+            //Act
+            this.controller.DeleteBusiness(business.BusinessID);
+
+
+            //Assert
+            this.mockBusinessRepo.Verify(m=> m.DeleteBusiness(business), Times.Once); 
+        }
     }
 }
