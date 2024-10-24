@@ -45,10 +45,10 @@ namespace SP24MVCGroup01.Controllers
         {
             if (ModelState.IsValid)
             {
-                string appUserID = this.iAppUserRepo.GetAppUserID();
+                string appUserId = this.iAppUserRepo.GetAppUserId();
                 //ADD
                 //Create new object
-                Maintenance maintenance = new Maintenance(viewModel.StartDate.Value, viewModel.EndDate.Value, viewModel.Id);
+                Maintenance maintenance = new Maintenance(viewModel.StartDate.Value, viewModel.EndDate.Value, appUserId);
                 //Save in the database
                 int MID = this.iMaintenanceRepo.AddMaintenance(maintenance);
                 return RedirectToAction("ListAllMaintenance");
@@ -88,12 +88,10 @@ namespace SP24MVCGroup01.Controllers
         [Authorize(Roles = "Administrator")]
         public IActionResult EditMaintenance(MaintenanceViewModel viewModel)
         {
-
-            //one in class doesnt ask for User ID in this only in add
-
+            string appUserId = this.iAppUserRepo.GetAppUserId();
             List<Maintenance> existingMaintenances = this.iMaintenanceRepo.ListAllMaintenance();
             //Duplicate check based on startdate and Id
-            if (existingMaintenances.Where(m => m.Id.Equals(viewModel.Id) && m.StartDate ==
+            if (existingMaintenances.Where(m => m.Id.Equals(appUserId) && m.StartDate ==
             viewModel.StartDate.Value).Any())
             {
                 ModelState.AddModelError("Duplicate", "This record appears to be a duplicate! There is already a maintenacne schedualed for this time");

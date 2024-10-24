@@ -14,9 +14,6 @@ namespace SP24MVCGroup01.ViewModel
         public DateTime? EndDate { get; set; }
 
         [Required]
-        public string? Id { get; set; }
-
-        [Required]
         public bool UpcomingMaintenance { get; set; }
 
     }

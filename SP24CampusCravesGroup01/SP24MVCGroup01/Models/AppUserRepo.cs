@@ -10,8 +10,7 @@ namespace SP24MVCGroup01.Models
         {
             this.httpContextAccessor = accessor;
         }
-
-        public string GetAppUserID()
+        public string GetAppUserId()
         {
             return this.httpContextAccessor.HttpContext.User.FindFirst(ClaimTypes.NameIdentifier).Value;
         }

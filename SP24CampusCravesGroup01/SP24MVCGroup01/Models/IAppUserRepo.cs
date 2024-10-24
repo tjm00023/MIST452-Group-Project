@@ -2,6 +2,6 @@
 {
     public interface IAppUserRepo
     {
-        public string GetAppUserID();
+        public string GetAppUserId();
     }
 }
