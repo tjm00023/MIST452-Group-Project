@@ -17,7 +17,7 @@ namespace SP24MVCGroup01.Data.Migrations
         {
 #pragma warning disable 612, 618
             modelBuilder
-                .HasAnnotation("ProductVersion", "8.0.1")
+                .HasAnnotation("ProductVersion", "8.0.8")
                 .HasAnnotation("Relational:MaxIdentifierLength", 128);
 
             SqlServerModelBuilderExtensions.UseIdentityColumns(modelBuilder);
@@ -263,7 +263,7 @@ namespace SP24MVCGroup01.Data.Migrations
 
                     b.HasKey("AID");
 
-                    b.ToTable("Address", (string)null);
+                    b.ToTable("Address");
                 });
 
             modelBuilder.Entity("SP24ClassGroup01.Business", b =>
@@ -285,7 +285,7 @@ namespace SP24MVCGroup01.Data.Migrations
 
                     b.HasIndex("AID");
 
-                    b.ToTable("Business", (string)null);
+                    b.ToTable("Business");
                 });
 
             modelBuilder.Entity("SP24ClassGroup01.BusinessSchedule", b =>
@@ -299,17 +299,25 @@ namespace SP24MVCGroup01.Data.Migrations
                     b.Property<int>("BusinessID")
                         .HasColumnType("int");
 
-                    b.Property<DateTime>("EndDate")
-                        .HasColumnType("datetime2");
+                    b.Property<TimeOnly?>("CloseTime")
+                        .IsRequired()
+                        .HasColumnType("time");
 
-                    b.Property<DateTime>("StartDate")
-                        .HasColumnType("datetime2");
+                    b.Property<int>("DayOfWeek")
+                        .HasColumnType("int");
+
+                    b.Property<bool>("IsClosed")
+                        .HasColumnType("bit");
+
+                    b.Property<TimeOnly?>("OpenTime")
+                        .IsRequired()
+                        .HasColumnType("time");
 
                     b.HasKey("BSID");
 
                     b.HasIndex("BusinessID");
 
-                    b.ToTable("BusinessSchedule", (string)null);
+                    b.ToTable("BusinessSchedule");
                 });
 
             modelBuilder.Entity("SP24ClassGroup01.Maintenance", b =>
@@ -320,21 +328,23 @@ namespace SP24MVCGroup01.Data.Migrations
 
                     SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("MID"));
 
-                    b.Property<DateTime>("EndDate")
+                    b.Property<DateTime?>("EndDate")
+                        .IsRequired()
                         .HasColumnType("datetime2");
 
                     b.Property<string>("Id")
                         .IsRequired()
                         .HasColumnType("nvarchar(450)");
 
-                    b.Property<DateTime>("StartDate")
+                    b.Property<DateTime?>("StartDate")
+                        .IsRequired()
                         .HasColumnType("datetime2");
 
                     b.HasKey("MID");
 
                     b.HasIndex("Id");
 
-                    b.ToTable("Maintenance", (string)null);
+                    b.ToTable("Maintenance");
                 });
 
             modelBuilder.Entity("SP24ClassGroup01.Menu", b =>
@@ -360,7 +370,7 @@ namespace SP24MVCGroup01.Data.Migrations
 
                     b.HasIndex("BusinessID");
 
-                    b.ToTable("Menu", (string)null);
+                    b.ToTable("Menu");
                 });
 
             modelBuilder.Entity("SP24ClassGroup01.AppUser", b =>
