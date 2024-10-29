@@ -17,13 +17,15 @@ namespace SP24TestGroup01
     public class MaintenanceTest
     {
         private Mock<IMaintenanceRepo> mockMaintenanceRepo;
+        private Mock<IAppUserRepo> mockAppUserRepo;
         private MaintenanceController controller;
         private IEnumerable<object>? expectedError;
 
         public MaintenanceTest()
         {
+            this.mockAppUserRepo = new Mock<IAppUserRepo>();
             this.mockMaintenanceRepo = new Mock<IMaintenanceRepo>();
-            this.controller = new MaintenanceController(this.mockMaintenanceRepo.Object);
+            this.controller = new MaintenanceController(this.mockMaintenanceRepo.Object, this.mockAppUserRepo.Object);
         }
 
 
@@ -74,7 +76,6 @@ namespace SP24TestGroup01
             MaintenanceViewModel viewModel = new MaintenanceViewModel();
             viewModel.StartDate = new DateTime(2024, 10, 10);
             viewModel.EndDate = new DateTime(2024, 5, 29);
-            viewModel.Id = "";
             viewModel.UpcomingMaintenance = true;
             //Act - Calling the functionality
             this.controller.AddMaintenance(viewModel);
@@ -90,7 +91,7 @@ namespace SP24TestGroup01
             //Arrange
             MaintenanceViewModel viewModel = new MaintenanceViewModel();
             viewModel.StartDate = new DateTime(2024, 10, 10);
-            viewModel.Id = "5fd30bbd-2954-4256-81d6-4b8d3b820b19";
+            //viewModel.Id = "5fd30bbd-2954-4256-81d6-4b8d3b820b19";
             viewModel.UpcomingMaintenance = true;
             string expectedError = "The EndDate field is required.";
 
@@ -112,7 +113,7 @@ namespace SP24TestGroup01
             MaintenanceViewModel viewModel = new MaintenanceViewModel();
             viewModel.StartDate = new DateTime(2024, 10, 10, 9, 0, 0);
             viewModel.EndDate = new DateTime(2024,10,10,10,0,0);
-            viewModel.Id = "1";
+            //viewModel.Id = "1";
             viewModel.MID = 1;
             this.mockMaintenanceRepo.Setup(m => m.ListAllMaintenance()).Returns(CreateMockMaintenances());
 
@@ -127,7 +128,7 @@ namespace SP24TestGroup01
             this.mockMaintenanceRepo.Verify(m => m.EditMaintenance(It.IsAny<Maintenance>()), Times.Once);
             Assert.Equal(viewModel.StartDate, oldmaintenance.StartDate);
             Assert.Equal(viewModel.EndDate, oldmaintenance.EndDate);
-            Assert.Equal(viewModel.Id, oldmaintenance.Id);
+            //Assert.Equal(viewModel.Id, oldmaintenance.Id);
         }
        
 
