@@ -101,6 +101,7 @@ namespace SP24MVCGroup01.Controllers
                 //Update Values
                 maintenance.StartDate = viewModel.StartDate.Value;
                 maintenance.EndDate = viewModel.EndDate.Value;
+                
 
                 //Save Changes 
                 this.iMaintenanceRepo.EditMaintenance(maintenance);
