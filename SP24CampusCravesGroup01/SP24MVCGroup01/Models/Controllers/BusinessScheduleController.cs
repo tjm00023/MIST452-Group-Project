@@ -27,17 +27,18 @@ namespace SP24MVCGroup01.Models.Controllers
         {
             try
             {
-                // Precheck: Ensure the model state is valid
-                if (!ModelState.IsValid)
+                // If the schedule is marked as closed, remove validation errors for OpenTime and CloseTime
+                if (viewModel.IsClosed)
                 {
-                    return View(viewModel);
+                    ModelState.Remove("OpenTime");
+                    ModelState.Remove("CloseTime");
                 }
 
                 // Precheck: Check if a schedule already exists for this day and business
                 if (iBusinessScheduleRepo.ScheduleExists(viewModel.BusinessID, viewModel.DayOfWeek))
                 {
                     ModelState.AddModelError("", "A schedule for this day already exists. Please edit the existing schedule instead.");
-                    return View(viewModel); // Returns view with error message
+                    return View(viewModel);
                 }
 
                 // Precheck: Ensure that CloseTime is after OpenTime if not closed
@@ -47,22 +48,20 @@ namespace SP24MVCGroup01.Models.Controllers
                     return View(viewModel);
                 }
 
-                // Map ViewModel to BusinessSchedule entity
-                var businessSchedule = new BusinessSchedule
+                // Precheck: Ensure the model state is valid
+                if (!ModelState.IsValid)
                 {
-                    DayOfWeek = viewModel.DayOfWeek,
-                    OpenTime = viewModel.IsClosed ? null : viewModel.OpenTime, // Set to null if closed
-                    CloseTime = viewModel.IsClosed ? null : viewModel.CloseTime, // Set to null if closed
-                    IsClosed = viewModel.IsClosed,
-                    BusinessID = viewModel.BusinessID
-                };
+                    // Map ViewModel to BusinessSchedule entity
+                    var businessSchedule = new BusinessSchedule(viewModel.DayOfWeek, viewModel.OpenTime.Value, viewModel.CloseTime.Value, viewModel.BusinessID);                 
+                    
+                    iBusinessScheduleRepo.AddBusinessSchedule(businessSchedule);
 
-                // Add to the repository
-                iBusinessScheduleRepo.AddBusinessSchedule(businessSchedule);
-                
-
-                // Redirect to a confirmation page or another action after success
-                return RedirectToAction("Success"); // Replace "Success" with the actual success action/view name
+                    return RedirectToAction("Index");//Change to BusinessDetailsPage when it gets completed
+                }
+                else
+                {
+                    return View(viewModel);
+                }
             }
             catch (Exception ex)
             {
