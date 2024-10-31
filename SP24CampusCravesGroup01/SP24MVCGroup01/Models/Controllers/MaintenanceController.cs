@@ -80,6 +80,7 @@ namespace SP24MVCGroup01.Controllers
             CreateDropDownLists();
             viewModel.StartDate = maintenance.StartDate;
             viewModel.EndDate = maintenance.EndDate;
+            viewModel.MID = maintenance.MID;
 
             return View(viewModel);
         }
