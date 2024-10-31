@@ -20,7 +20,11 @@ builder.Services.AddControllersWithViews();
 builder.Services.AddTransient<IMaintenanceRepo, MaintenanceRepo>();
 builder.Services.AddTransient<IBusinessRepo, BusinessRepo>();
 builder.Services.AddTransient<IAddressRepo, AddressRepo>();
+
 builder.Services.AddTransient<IMenuRepo, MenuRepo>();
+
+builder.Services.AddTransient<IAppUserRepo, AppUserRepo>();
+
 
 
 var app = builder.Build();
