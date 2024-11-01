@@ -1,4 +1,5 @@
-﻿using Moq;
+﻿using Microsoft.AspNetCore.Http;
+using Moq;
 using SP24ClassGroup01;
 using SP24MVCGroup01.Models;
 using SP24MVCGroup01.Models.Controllers;
@@ -31,8 +32,19 @@ namespace SP24TestGroup01
             //Arrange
             MenuViewModel viewModel = new MenuViewModel();
             viewModel.MenuName = "Test";
-            viewModel.MenuBytes = "";
+            
             viewModel.BusinessID = 1;
+
+            //This is 100% ChatGPT helping here
+            var fileMock = new Mock<IFormFile>();
+            var content = "Fake image content";
+            var fileName = "test.png";
+            var ms = new MemoryStream(Encoding.UTF8.GetBytes(content));
+            fileMock.Setup(_ => _.OpenReadStream()).Returns(ms);
+            fileMock.Setup(_ => _.FileName).Returns(fileName);
+            fileMock.Setup(_ => _.Length).Returns(ms.Length);
+            viewModel.MenuImage = fileMock.Object;
+
             Menu newMenu = null;
             this.mockMenuRepo.Setup(m => m.AddMenu(It.IsAny<Menu>())).Returns(1).Callback<Menu>(m => newMenu = m);
 
@@ -47,12 +59,12 @@ namespace SP24TestGroup01
         {
             //Arrange
             MenuViewModel viewModel = new MenuViewModel();
+            viewModel.MenuName= "Test";
             
-            viewModel.MenuBytes = "";
             viewModel.BusinessID = 1;
             Menu newMenu = null;
             this.mockMenuRepo.Setup(m => m.AddMenu(It.IsAny<Menu>())).Returns(1).Callback<Menu>(m => newMenu = m);
-            string expectedError = "Menu Name is required";
+            string expectedError = "Menu Picture is required";
 
             //Act
             //this.controller.AddMenu(viewModel);

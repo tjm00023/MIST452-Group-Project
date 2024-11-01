@@ -15,9 +15,9 @@ namespace SP24ClassGroup01
         [Required]
         public DayOfWeek DayOfWeek { get; set; }
         [Required]
-        public TimeOnly? OpenTime { get; set; }
+        public TimeSpan? OpenTime { get; set; }
         [Required]
-        public TimeOnly? CloseTime { get; set; }
+        public TimeSpan? CloseTime { get; set; }
         [Required]
         public bool IsClosed { get; set; } = false;
 
@@ -27,7 +27,7 @@ namespace SP24ClassGroup01
         public Business Business {  get; set; }
 
 
-        public BusinessSchedule(DayOfWeek day, TimeOnly openTime, TimeOnly closeTime, int businessID)
+        public BusinessSchedule(DayOfWeek day, TimeSpan openTime, TimeSpan closeTime, int businessID)
         {
             this.DayOfWeek = day;
             this.OpenTime = openTime;

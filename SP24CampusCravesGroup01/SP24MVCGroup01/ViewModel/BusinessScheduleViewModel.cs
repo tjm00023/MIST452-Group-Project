@@ -7,9 +7,9 @@ namespace SP24MVCGroup01.ViewModel
         [Required]
         public DayOfWeek DayOfWeek { get; set; }
         [Required]
-        public TimeOnly? OpenTime { get; set; }
+        public TimeSpan? OpenTime { get; set; }
         [Required]
-        public TimeOnly? CloseTime { get; set; }
+        public TimeSpan? CloseTime { get; set; }
         [Required]
         public bool IsClosed { get; set; }
         [Required]

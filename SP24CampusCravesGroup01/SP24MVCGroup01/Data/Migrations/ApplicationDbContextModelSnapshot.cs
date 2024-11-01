@@ -17,7 +17,7 @@ namespace SP24MVCGroup01.Data.Migrations
         {
 #pragma warning disable 612, 618
             modelBuilder
-                .HasAnnotation("ProductVersion", "8.0.8")
+                .HasAnnotation("ProductVersion", "8.0.10")
                 .HasAnnotation("Relational:MaxIdentifierLength", 128);
 
             SqlServerModelBuilderExtensions.UseIdentityColumns(modelBuilder);
@@ -299,7 +299,7 @@ namespace SP24MVCGroup01.Data.Migrations
                     b.Property<int>("BusinessID")
                         .HasColumnType("int");
 
-                    b.Property<TimeOnly?>("CloseTime")
+                    b.Property<TimeSpan?>("CloseTime")
                         .IsRequired()
                         .HasColumnType("time");
 
@@ -309,7 +309,7 @@ namespace SP24MVCGroup01.Data.Migrations
                     b.Property<bool>("IsClosed")
                         .HasColumnType("bit");
 
-                    b.Property<TimeOnly?>("OpenTime")
+                    b.Property<TimeSpan?>("OpenTime")
                         .IsRequired()
                         .HasColumnType("time");
 
@@ -358,9 +358,8 @@ namespace SP24MVCGroup01.Data.Migrations
                     b.Property<int>("BusinessID")
                         .HasColumnType("int");
 
-                    b.Property<string>("MenuBytes")
-                        .IsRequired()
-                        .HasColumnType("nvarchar(max)");
+                    b.Property<byte[]>("MenuBytes")
+                        .HasColumnType("varbinary(max)");
 
                     b.Property<string>("MenuName")
                         .IsRequired()
