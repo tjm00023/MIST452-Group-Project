@@ -1,0 +1,30 @@
+﻿@model BusinessScheduleViewModel
+@{
+    ViewData["Title"] = "Edit Business Schedule";
+}
+
+<h2>Edit Business Schedule For @Model.DayOfWeek</h2>
+
+<form asp-controller="BusinessSchedule" asp-action="EditBusinessSchedule" method="post">
+    <input asp-for="BSID" type="hidden" />
+    <div class="row">
+        <div class="col-md-6">
+            <div class="form-group">
+                <label class="control-lable">Open Time Time</label>
+                <input class="form-control" type="time" asp-for="OpenTime" />
+            </div>
+        </div>
+        <div class="col-md-6">
+            <div class="form-group">
+                <label class="control-lable">End Date Time</label>
+                <input class="form-control" type="time" asp-for="CloseTime" />
+            </div>
+        </div>
+        <div class="form-check">
+            <input asp-for="IsClosed" type="checkbox" class="form-check-input" />
+            <label asp-for="IsClosed" class="form-check-label">Closed</label>
+            <span asp-validation-for="IsClosed" class="text-danger"></span>
+        </div>
+    </div>
+    <button type="submit" class="btn btn-primary">Save Schedule</button>
+</form>

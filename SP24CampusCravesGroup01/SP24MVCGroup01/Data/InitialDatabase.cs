@@ -11,6 +11,54 @@ namespace SP24MVCGroup01.Data
             ApplicationDbContext database =
                 services.GetRequiredService<ApplicationDbContext>();
 
+            //Role Mangager and User Manager
+            RoleManager<IdentityRole> roleManager =
+                services.GetRequiredService<RoleManager<IdentityRole>>();
+            UserManager<AppUser> userManager =
+                services.GetRequiredService<UserManager<AppUser>>();
+
+            if (!database.Roles.Any())
+            {
+                IdentityRole role = new IdentityRole("Administrator");
+                roleManager.CreateAsync(role).Wait();
+
+                role = new IdentityRole("BusinessAdmin");
+                roleManager.CreateAsync(role).Wait();
+
+                role = new IdentityRole("CollegeStudent");
+                roleManager.CreateAsync(role).Wait();
+
+                role = new IdentityRole("AppAdmin");
+                roleManager.CreateAsync(role).Wait();
+
+                database.SaveChanges();
+            }
+
+            if (!database.AppUser.Any())
+            {
+                AppUser user = new AppUser("Test", "Administrator", "1234567890",
+                    "Test.Administrator1@test.com", "Test.Administrator1");
+                userManager.CreateAsync(user).Wait();
+                userManager.AddToRoleAsync(user, "Administrator").Wait();
+
+                user = new AppUser("Test", "BusinessAdmin", "1234567890",
+                    "Test.BusinessAdmin1@test.com", "Test.BusinessAdmin1");
+                userManager.CreateAsync(user).Wait();
+                userManager.AddToRoleAsync(user, "BusinessAdmin").Wait();
+
+                user = new AppUser("Test", "Customer", "1234567890",
+                    "Test.CollegeStudent1@test.com", "Test.CollegeStudent1");
+                userManager.CreateAsync(user).Wait();
+                userManager.AddToRoleAsync(user, "CollegeStudent").Wait();
+
+                user = new AppAdmin("Test", "AppAdmin", "1234567890",
+                    "Test.AppAdmin1@test.com", "Test.AppAdmin1");
+                userManager.CreateAsync(user).Wait();
+                userManager.AddToRoleAsync(user, "AppAdmin").Wait();
+
+                database.SaveChanges();
+            }
+
             if (!database.Address.Any())
             {
                 Address address = new Address("1002 Suncrest Town Centre Drive", "Morgantown", "WV", "26505", "USA");
@@ -100,99 +148,6 @@ namespace SP24MVCGroup01.Data
 
                 database.SaveChanges();
             }
-                //fix times
-            if (!database.BusinessSchedule.Any())
-            {
-                Business business = database.Business.Where(a => a.BusinessName == "Pies & Pints").FirstOrDefault();
-                BusinessSchedule schedule = new BusinessSchedule(new DateTime(2024, 01, 01, 10, 00, 00), new DateTime(2024, 02, 01, 10, 00, 00), business.BusinessID);
-                database.BusinessSchedule.Add(schedule);
-
-                business = database.Business.Where(a => a.BusinessName == "Dirty Bird").FirstOrDefault();
-                schedule = new BusinessSchedule(new DateTime(2024, 01, 01, 10, 00, 00), new DateTime(2024, 02, 01, 10, 00, 00), business.BusinessID);
-                database.BusinessSchedule.Add(schedule);
-
-                business = database.Business.Where(a => a.BusinessName == "Momo Snack's").FirstOrDefault();
-                schedule = new BusinessSchedule(new DateTime(2024, 01, 01, 10, 00, 00), new DateTime(2024, 02, 01, 10, 00, 00), business.BusinessID);
-                database.BusinessSchedule.Add(schedule);
-
-                business = database.Business.Where(a => a.BusinessName == "Monarca Taqueria").FirstOrDefault();
-                schedule = new BusinessSchedule(new DateTime(2024, 01, 01, 10, 00, 00), new DateTime(2024, 02, 01, 10, 00, 00), business.BusinessID);
-                database.BusinessSchedule.Add(schedule);
-
-                business = database.Business.Where(a => a.BusinessName == "The Grind").FirstOrDefault();
-                schedule = new BusinessSchedule(new DateTime(2024, 01, 01, 10, 00, 00), new DateTime(2024, 02, 01, 10, 00, 00), business.BusinessID);
-                database.BusinessSchedule.Add(schedule);
-
-                business = database.Business.Where(a => a.BusinessName == "Iron Horse Tavern").FirstOrDefault();
-                schedule = new BusinessSchedule(new DateTime(2024, 01, 01, 10, 00, 00), new DateTime(2024, 02, 01, 10, 00, 00), business.BusinessID);
-                database.BusinessSchedule.Add(schedule);
-
-                business = database.Business.Where(a => a.BusinessName == "Bubble Fish").FirstOrDefault();
-                schedule = new BusinessSchedule(new DateTime(2024, 01, 01, 10, 00, 00), new DateTime(2024, 02, 01, 10, 00, 00), business.BusinessID);
-                database.BusinessSchedule.Add(schedule);
-
-                business = database.Business.Where(a => a.BusinessName == "Fresh Mint").FirstOrDefault();
-                schedule = new BusinessSchedule(new DateTime(2024, 01, 01, 10, 00, 00), new DateTime(2024, 02, 01, 10, 00, 00), business.BusinessID);
-                database.BusinessSchedule.Add(schedule);
-
-                business = database.Business.Where(a => a.BusinessName == "Mountain State Brewing").FirstOrDefault();
-                schedule = new BusinessSchedule(new DateTime(2024, 01, 01, 10, 00, 00), new DateTime(2024, 02, 01, 10, 00, 00), business.BusinessID);
-                database.BusinessSchedule.Add(schedule);
-
-                business = database.Business.Where(a => a.BusinessName == "Von Blaze").FirstOrDefault();
-                schedule = new BusinessSchedule(new DateTime(2024, 01, 01, 10, 00, 00), new DateTime(2024, 02, 01, 10, 00, 00), business.BusinessID);
-                database.BusinessSchedule.Add(schedule);
-
-                database.SaveChanges();
-            }
-            //Role Mangager and User Manager
-            RoleManager<IdentityRole> roleManager =
-                services.GetRequiredService<RoleManager<IdentityRole>>();
-            UserManager<AppUser> userManager =
-                services.GetRequiredService<UserManager<AppUser>>();
-
-            if (!database.Roles.Any())
-            {
-                IdentityRole role = new IdentityRole("Administrator");
-                roleManager.CreateAsync(role).Wait();
-
-                role = new IdentityRole("BusinessAdmin");
-                roleManager.CreateAsync(role).Wait();
-
-                role = new IdentityRole("CollegeStudent");
-                roleManager.CreateAsync(role).Wait();
-
-                role = new IdentityRole("AppAdmin");
-                roleManager.CreateAsync(role).Wait();
-
-                database.SaveChanges();
-            }
-
-            if (!database.AppUser.Any())
-            {
-                AppUser user = new AppUser("Test", "Administrator", "1234567890",
-                    "Test.Administrator1@test.com", "Test.Administrator1");
-                userManager.CreateAsync(user).Wait();
-                userManager.AddToRoleAsync(user, "Administrator").Wait();
-
-                user = new AppUser("Test", "BusinessAdmin", "1234567890",
-                    "Test.BusinessAdmin1@test.com", "Test.BusinessAdmin1");
-                userManager.CreateAsync(user).Wait();
-                userManager.AddToRoleAsync(user, "BusinessAdmin").Wait();
-
-                user = new AppUser("Test", "Customer", "1234567890",
-                    "Test.CollegeStudent1@test.com", "Test.CollegeStudent1");
-                userManager.CreateAsync(user).Wait();
-                userManager.AddToRoleAsync(user, "CollegeStudent").Wait();
-
-                user = new AppAdmin("Test", "AppAdmin", "1234567890",
-                    "Test.AppAdmin1@test.com", "Test.AppAdmin1");
-                userManager.CreateAsync(user).Wait();
-                userManager.AddToRoleAsync(user, "AppAdmin").Wait();
-
-                database.SaveChanges();
-            }
-
 
             if (!database.Maintenance.Any())
             {
@@ -229,6 +184,52 @@ namespace SP24MVCGroup01.Data
                 database.Maintenance.Add(maintenance);
 
                 database.SaveChanges();
+
+                //fix times
+            if (!database.BusinessSchedule.Any())
+            {
+                Business business = database.Business.Where(a => a.BusinessName == "Pies & Pints").FirstOrDefault();
+                BusinessSchedule schedule = new BusinessSchedule(DayOfWeek.Monday, new TimeSpan(10, 00, 00), new TimeSpan(23, 00, 00), business.BusinessID);
+                database.BusinessSchedule.Add(schedule);
+
+                business = database.Business.Where(a => a.BusinessName == "Dirty Bird").FirstOrDefault();
+                schedule = new BusinessSchedule(DayOfWeek.Monday, new TimeSpan(10, 00, 00), new TimeSpan(23, 00, 00), business.BusinessID);
+                database.BusinessSchedule.Add(schedule);
+
+                business = database.Business.Where(a => a.BusinessName == "Momo Snack's").FirstOrDefault();
+                schedule = new BusinessSchedule(DayOfWeek.Monday, new TimeSpan(10, 00, 00), new TimeSpan(23, 00, 00), business.BusinessID);
+                database.BusinessSchedule.Add(schedule);
+
+                business = database.Business.Where(a => a.BusinessName == "Monarca Taqueria").FirstOrDefault();
+                schedule = new BusinessSchedule(DayOfWeek.Monday, new TimeSpan(10, 00, 00), new TimeSpan(23, 00, 00), business.BusinessID);
+                database.BusinessSchedule.Add(schedule);
+
+                business = database.Business.Where(a => a.BusinessName == "The Grind").FirstOrDefault();
+                schedule = new BusinessSchedule(DayOfWeek.Monday, new TimeSpan(10, 00, 00), new TimeSpan(23, 00, 00), business.BusinessID);
+                database.BusinessSchedule.Add(schedule);
+
+                business = database.Business.Where(a => a.BusinessName == "Iron Horse Tavern").FirstOrDefault();
+                schedule = new BusinessSchedule(DayOfWeek.Monday, new TimeSpan(10, 00, 00), new TimeSpan(23, 00, 00), business.BusinessID);
+                database.BusinessSchedule.Add(schedule);
+
+                business = database.Business.Where(a => a.BusinessName == "Bubble Fish").FirstOrDefault();
+                schedule = new BusinessSchedule(DayOfWeek.Monday, new TimeSpan(10, 00, 00), new TimeSpan(23, 00, 00), business.BusinessID);
+                database.BusinessSchedule.Add(schedule);
+
+                business = database.Business.Where(a => a.BusinessName == "Fresh Mint").FirstOrDefault();
+                schedule = new BusinessSchedule(DayOfWeek.Monday, new TimeSpan(10, 00, 00), new TimeSpan(23, 00, 00), business.BusinessID);
+                database.BusinessSchedule.Add(schedule);
+
+                business = database.Business.Where(a => a.BusinessName == "Mountain State Brewing").FirstOrDefault();
+                schedule = new BusinessSchedule(DayOfWeek.Monday, new TimeSpan(10, 00, 00), new TimeSpan(23, 00, 00), business.BusinessID);
+                database.BusinessSchedule.Add(schedule);
+
+                business = database.Business.Where(a => a.BusinessName == "Von Blaze").FirstOrDefault();
+                schedule = new BusinessSchedule(DayOfWeek.Monday, new TimeSpan(10, 00, 00), new TimeSpan(23, 00, 00), business.BusinessID);
+                database.BusinessSchedule.Add(schedule);
+
+                database.SaveChanges();
+            }
             }   
         }
     }

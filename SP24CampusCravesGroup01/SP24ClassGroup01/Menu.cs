@@ -15,8 +15,24 @@ namespace SP24ClassGroup01
 
         [Required]
         public string MenuName { get; set; }
-        [Required]
-        public string MenuBytes { get; set; }
+        
+        public byte[]? MenuBytes { get; set; }
+
+        public string MenuBase64
+        {
+            get
+            {
+                if (MenuBytes != null)
+                {
+                    string base64String = Convert.ToBase64String(this.MenuBytes);
+                    return $"data:image/png;base64,{base64String}";
+                }
+                else
+                {
+                    return null;
+                }
+            }
+        }
 
         [Required]
         public int BusinessID { get; set; }
@@ -24,11 +40,9 @@ namespace SP24ClassGroup01
         public Business Business { get; set; }
 
 
-        public Menu(int menuID, string menuName, string menuBytes, int businessID)
+        public Menu(string menuName, int businessID)
         {
-            this.MenuID = menuID;
             this.MenuName = menuName;
-            this.MenuBytes = menuBytes;
             this.BusinessID = businessID;
         }
 

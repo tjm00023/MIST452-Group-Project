@@ -13,9 +13,13 @@ namespace SP24ClassGroup01
         [Key]
         public int BSID { get; set; }
         [Required]
-        public DateTime StartDate { get; set; }
+        public DayOfWeek DayOfWeek { get; set; }
         [Required]
-        public DateTime EndDate { get; set; }
+        public TimeSpan? OpenTime { get; set; }
+        [Required]
+        public TimeSpan? CloseTime { get; set; }
+        [Required]
+        public bool IsClosed { get; set; } = false;
 
         [Required]
         public int BusinessID { get; set; }
@@ -23,10 +27,11 @@ namespace SP24ClassGroup01
         public Business Business {  get; set; }
 
 
-        public BusinessSchedule(DateTime startDate, DateTime endDate, int businessID)
+        public BusinessSchedule(DayOfWeek day, TimeSpan openTime, TimeSpan closeTime, int businessID)
         {
-            this.StartDate = startDate;
-            this.EndDate = endDate;
+            this.DayOfWeek = day;
+            this.OpenTime = openTime;
+            this.CloseTime = closeTime;
             this.BusinessID = businessID;
         }
 
