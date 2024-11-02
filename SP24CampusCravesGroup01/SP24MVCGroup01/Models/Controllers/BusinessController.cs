@@ -11,12 +11,10 @@ namespace SP24MVCGroup01.Controllers
     public class BusinessController : Controller
     {
         private IBusinessRepo iBusinessRepo;
-        private IAppUserRepo iAppUserRepo;
 
-        public BusinessController(IBusinessRepo businessRepo, IAppUserRepo appUserRepo)
+        public BusinessController(IBusinessRepo businessRepo)
         {
             this.iBusinessRepo = businessRepo;
-            this.iAppUserRepo = appUserRepo;
         }
 
         [HttpGet]
@@ -29,7 +27,7 @@ namespace SP24MVCGroup01.Controllers
         }
 
         [HttpPost]
-        public IActionResult SearchBusinesses(SearchBusinessViewModel viewModel) //Search Inputes
+        public IActionResult SearchBusinesses(SearchBusinessViewModel viewModel) //Search Inputs
         {
             CreateDropDownLists();
 
@@ -74,13 +72,12 @@ namespace SP24MVCGroup01.Controllers
 
             if (ModelState.IsValid)
             {
-                string appUserID = this.iAppUserRepo.GetAppUserId();
                 //ADD
                 //Create new object
                 Business business = new Business(viewModel.BusinessName, viewModel.AID.Value);
                 //Save in the database
                 int businessID = this.iBusinessRepo.AddBusiness(business);
-                return RedirectToAction("SearchBusiness");
+                return RedirectToAction("SearchBusinesses");
             }
             else
             {
@@ -97,8 +94,9 @@ namespace SP24MVCGroup01.Controllers
         {
             //Find Existing Record
             Business business = this.iBusinessRepo.FindBusiness(businessID);
+
             BusinessViewModel viewModel = new BusinessViewModel();
-            CreateDropDownLists();
+
             viewModel.BusinessID = business.BusinessID;
             viewModel.BusinessName = business.BusinessName;
             viewModel.Street = business.Address.Street;
@@ -115,7 +113,6 @@ namespace SP24MVCGroup01.Controllers
 
         public IActionResult EditBusiness(BusinessViewModel viewModel)
         {
-            List<Business> existingBusinesses = this.iBusinessRepo.ListAllBusiness();
                 
             if (ModelState.IsValid)
             {
