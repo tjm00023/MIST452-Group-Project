@@ -18,7 +18,7 @@ namespace SP24ClassGroup01
         
         public byte[]? MenuBytes { get; set; }
 
-        public string MenuBase64
+        public string? MenuBase64
         {
             get
             {

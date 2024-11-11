@@ -67,19 +67,6 @@ namespace SP24MVCGroup01.Data.Migrations
                 });
 
             migrationBuilder.CreateTable(
-                name: "Business",
-                columns: table => new
-                {
-                    BusinessID = table.Column<int>(type: "int", nullable: false)
-                        .Annotation("SqlServer:Identity", "1, 1"),
-                    BusinessName = table.Column<string>(type: "nvarchar(max)", nullable: false)
-                },
-                constraints: table =>
-                {
-                    table.PrimaryKey("PK_Business", x => x.BusinessID);
-                });
-
-            migrationBuilder.CreateTable(
                 name: "Maintenance",
                 columns: table => new
                 {
@@ -101,13 +88,35 @@ namespace SP24MVCGroup01.Data.Migrations
                 });
 
             migrationBuilder.CreateTable(
+                name: "Business",
+                columns: table => new
+                {
+                    BusinessID = table.Column<int>(type: "int", nullable: false)
+                        .Annotation("SqlServer:Identity", "1, 1"),
+                    BusinessName = table.Column<string>(type: "nvarchar(max)", nullable: false),
+                    AID = table.Column<int>(type: "int", nullable: false)
+                },
+                constraints: table =>
+                {
+                    table.PrimaryKey("PK_Business", x => x.BusinessID);
+                    table.ForeignKey(
+                        name: "FK_Business_Address_AID",
+                        column: x => x.AID,
+                        principalTable: "Address",
+                        principalColumn: "AID",
+                        onDelete: ReferentialAction.Cascade);
+                });
+
+            migrationBuilder.CreateTable(
                 name: "BusinessSchedule",
                 columns: table => new
                 {
                     BSID = table.Column<int>(type: "int", nullable: false)
                         .Annotation("SqlServer:Identity", "1, 1"),
-                    StartDate = table.Column<DateTime>(type: "datetime2", nullable: false),
-                    EndDate = table.Column<DateTime>(type: "datetime2", nullable: false),
+                    DayOfWeek = table.Column<int>(type: "int", nullable: false),
+                    OpenTime = table.Column<TimeSpan>(type: "time", nullable: false),
+                    CloseTime = table.Column<TimeSpan>(type: "time", nullable: false),
+                    IsClosed = table.Column<bool>(type: "bit", nullable: false),
                     BusinessID = table.Column<int>(type: "int", nullable: false)
                 },
                 constraints: table =>
@@ -128,7 +137,7 @@ namespace SP24MVCGroup01.Data.Migrations
                     MenuID = table.Column<int>(type: "int", nullable: false)
                         .Annotation("SqlServer:Identity", "1, 1"),
                     MenuName = table.Column<string>(type: "nvarchar(max)", nullable: false),
-                    MenuBytes = table.Column<string>(type: "nvarchar(max)", nullable: false),
+                    MenuBytes = table.Column<byte[]>(type: "varbinary(max)", nullable: true),
                     BusinessID = table.Column<int>(type: "int", nullable: false)
                 },
                 constraints: table =>
@@ -151,6 +160,11 @@ namespace SP24MVCGroup01.Data.Migrations
                 name: "IX_AspNetUsers_BusinessID",
                 table: "AspNetUsers",
                 column: "BusinessID");
+
+            migrationBuilder.CreateIndex(
+                name: "IX_Business_AID",
+                table: "Business",
+                column: "AID");
 
             migrationBuilder.CreateIndex(
                 name: "IX_BusinessSchedule_BusinessID",
@@ -181,7 +195,7 @@ namespace SP24MVCGroup01.Data.Migrations
                 column: "BusinessID",
                 principalTable: "Business",
                 principalColumn: "BusinessID",
-                onDelete: ReferentialAction.Cascade);
+                onDelete: ReferentialAction.NoAction);
         }
 
         /// <inheritdoc />
@@ -196,9 +210,6 @@ namespace SP24MVCGroup01.Data.Migrations
                 table: "AspNetUsers");
 
             migrationBuilder.DropTable(
-                name: "Address");
-
-            migrationBuilder.DropTable(
                 name: "BusinessSchedule");
 
             migrationBuilder.DropTable(
@@ -209,6 +220,9 @@ namespace SP24MVCGroup01.Data.Migrations
 
             migrationBuilder.DropTable(
                 name: "Business");
+
+            migrationBuilder.DropTable(
+                name: "Address");
 
             migrationBuilder.DropIndex(
                 name: "IX_AspNetUsers_AID",
