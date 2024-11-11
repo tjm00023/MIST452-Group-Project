@@ -132,6 +132,7 @@ namespace SP24MVCGroup01.Controllers
             viewModel.State = business.Address.State;
             viewModel.Zip = business.Address.Zip;
             viewModel.Country = business.Address.Country;
+            viewModel.PhoneNumber = business.PhoneNumber;
 
             return View(viewModel);
         }
@@ -155,6 +156,7 @@ namespace SP24MVCGroup01.Controllers
                 viewModel.State = business.Address.State;
                 viewModel.Zip = business.Address.Zip;
                 viewModel.Country = business.Address.Country;
+                viewModel.PhoneNumber = business.PhoneNumber;
 
                 //Save Changes
                 this.iBusinessRepo.EditBusiness(business);
