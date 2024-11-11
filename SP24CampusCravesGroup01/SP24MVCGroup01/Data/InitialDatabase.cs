@@ -98,52 +98,52 @@ namespace SP24MVCGroup01.Data
                 {
                 Address address = database.Address.Where(a => a.Street == "1002 Suncrest Town Centre Drive").FirstOrDefault();
 
-                Business business = new Business("Pies & Pints", address.AID);
+                Business business = new Business("Pies & Pints", address.AID, "123-123-1234");
                 database.Business.Add(business);
 
                 address = database.Address.Where(a => a.Street == "301 High St").FirstOrDefault();
 
-                business = new Business("Dirty Bird", address.AID);
+                business = new Business("Dirty Bird", address.AID, "123-123-1234");
                 database.Business.Add(business);
 
                 address = database.Address.Where(a => a.Street == "350 High St").FirstOrDefault();
 
-                business = new Business("Momo Snack's", address.AID);
+                business = new Business("Momo Snack's", address.AID, "123-123-1234");
                 database.Business.Add(business);
 
                 address = database.Address.Where(a => a.Street == "236 Walnut St").FirstOrDefault();
 
-                business = new Business("Monarca Taqueria", address.AID);
+                business = new Business("Monarca Taqueria", address.AID, "123-123-1234");
                 database.Business.Add(business);
 
                 address = database.Address.Where(a => a.Street == "168 Willey St").FirstOrDefault();
 
-                business = new Business("The Grind", address.AID);
+                business = new Business("The Grind", address.AID, "123-123-1234");
                 database.Business.Add(business);
 
                 address = database.Address.Where(a => a.Street == "140 High St").FirstOrDefault();
 
-                business = new Business("Iron Horse Tavern", address.AID);
+                business = new Business("Iron Horse Tavern", address.AID, "123-123-1234");
                 database.Business.Add(business);
 
                 address = database.Address.Where(a => a.Street == "376 High St").FirstOrDefault();
 
-                business = new Business("Bubble Fish", address.AID);
+                business = new Business("Bubble Fish", address.AID, "123-123-1234");
                 database.Business.Add(business);
 
                 address = database.Address.Where(a => a.Street == "40 High St").FirstOrDefault();
 
-                business = new Business("Fresh Mint", address.AID);
+                business = new Business("Fresh Mint", address.AID, "123-123-1234");
                 database.Business.Add(business);
 
                 address = database.Address.Where(a => a.Street == "54 Clay St").FirstOrDefault();
 
-                business = new Business("Mountain State Brewing", address.AID);
+                business = new Business("Mountain State Brewing", address.AID, "123-123-1234");
                 database.Business.Add(business);
 
                 address = database.Address.Where(a => a.Street == "1 Wall St").FirstOrDefault();
 
-                business = new Business("Von Blaze", address.AID);
+                business = new Business("Von Blaze", address.AID, "123-123-1234");
                 database.Business.Add(business);
 
                 database.SaveChanges();
