@@ -22,7 +22,7 @@ namespace SP24MVCGroup01.Models
 
         public Business FindBusiness(int businessID)
         {
-            var business = this.database.Business.Include(b => b.Address).Where(b => b.BusinessID == businessID).FirstOrDefault();
+            var business = this.database.Business.Include(b => b.Address).Include(b => b.BusinessSchedules).Where(b => b.BusinessID == businessID).FirstOrDefault();
 
             if (business != null)
             {

@@ -14,11 +14,13 @@ namespace SP24MVCGroup01.Controllers
     {
         private IBusinessRepo iBusinessRepo;
         private IAddressRepo iAddressRepo;
+        private IBusinessScheduleRepo iBusinessScheduleRepo;
 
-        public BusinessController(IBusinessRepo businessRepo, IAddressRepo addressRepo)
+        public BusinessController(IBusinessRepo businessRepo, IAddressRepo addressRepo, IBusinessScheduleRepo businessScheduleRepo)
         {
             this.iBusinessRepo = businessRepo;
             this.iAddressRepo = addressRepo;
+            this.iBusinessScheduleRepo = businessScheduleRepo;
         }
 
         [HttpGet]
@@ -107,22 +109,24 @@ namespace SP24MVCGroup01.Controllers
                 Address address = new Address(viewModel.Street, viewModel.City, viewModel.State, viewModel.Zip, viewModel.Country);
                 this.iAddressRepo.AddAddress(address);
                 Business business = new Business(viewModel.BusinessName, /*viewModel.PhoneNumber,*/ address.AID);
-                
-                
+
+                //Save in the database
+                int businessID = this.iBusinessRepo.AddBusiness(business);
+
                 foreach (DayOfWeek dayOfWeek in Enum.GetValues(typeof(DayOfWeek)))
                 {
                     BusinessSchedule schedule = new BusinessSchedule
                     {
+                        BusinessID = businessID,
                         DayOfWeek = dayOfWeek,
-                        OpenTime = null,
-                        CloseTime = null,
+                        OpenTime = new TimeSpan(0,0,0),
+                        CloseTime = new TimeSpan(0,0,0),
                         IsClosed = true
                     };
-                    business.BusinessSchedules.Add(schedule);
+                    this.iBusinessScheduleRepo.AddBusinessSchedule(schedule);
                 }
 
-                //Save in the database
-                int businessID = this.iBusinessRepo.AddBusiness(business);
+               
                 return RedirectToAction("SearchBusinesses");
             }
             else
