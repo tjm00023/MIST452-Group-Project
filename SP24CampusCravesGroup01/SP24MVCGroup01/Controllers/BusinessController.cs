@@ -102,6 +102,9 @@ namespace SP24MVCGroup01.Controllers
         {
             List<Business> existingBusinesses = this.iBusinessRepo.ListAllBusiness();
 
+            //PRECHECKS
+            
+
             if (ModelState.IsValid)
             {
                 //ADD
