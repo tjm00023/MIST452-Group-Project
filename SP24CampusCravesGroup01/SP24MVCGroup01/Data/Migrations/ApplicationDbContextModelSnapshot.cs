@@ -263,7 +263,7 @@ namespace SP24MVCGroup01.Data.Migrations
 
                     b.HasKey("AID");
 
-                    b.ToTable("Address", (string)null);
+                    b.ToTable("Address");
                 });
 
             modelBuilder.Entity("SP24ClassGroup01.Business", b =>
@@ -285,7 +285,7 @@ namespace SP24MVCGroup01.Data.Migrations
 
                     b.HasIndex("AID");
 
-                    b.ToTable("Business", (string)null);
+                    b.ToTable("Business");
                 });
 
             modelBuilder.Entity("SP24ClassGroup01.BusinessSchedule", b =>
@@ -317,7 +317,7 @@ namespace SP24MVCGroup01.Data.Migrations
 
                     b.HasIndex("BusinessID");
 
-                    b.ToTable("BusinessSchedule", (string)null);
+                    b.ToTable("BusinessSchedule");
                 });
 
             modelBuilder.Entity("SP24ClassGroup01.Maintenance", b =>
@@ -344,7 +344,7 @@ namespace SP24MVCGroup01.Data.Migrations
 
                     b.HasIndex("Id");
 
-                    b.ToTable("Maintenance", (string)null);
+                    b.ToTable("Maintenance");
                 });
 
             modelBuilder.Entity("SP24ClassGroup01.Menu", b =>
@@ -369,7 +369,7 @@ namespace SP24MVCGroup01.Data.Migrations
 
                     b.HasIndex("BusinessID");
 
-                    b.ToTable("Menu", (string)null);
+                    b.ToTable("Menu");
                 });
 
             modelBuilder.Entity("SP24ClassGroup01.AppUser", b =>
@@ -486,7 +486,7 @@ namespace SP24MVCGroup01.Data.Migrations
             modelBuilder.Entity("SP24ClassGroup01.BusinessSchedule", b =>
                 {
                     b.HasOne("SP24ClassGroup01.Business", "Business")
-                        .WithMany()
+                        .WithMany("BusinessSchedules")
                         .HasForeignKey("BusinessID")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
@@ -508,7 +508,7 @@ namespace SP24MVCGroup01.Data.Migrations
             modelBuilder.Entity("SP24ClassGroup01.Menu", b =>
                 {
                     b.HasOne("SP24ClassGroup01.Business", "Business")
-                        .WithMany()
+                        .WithMany("Menus")
                         .HasForeignKey("BusinessID")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
@@ -519,7 +519,7 @@ namespace SP24MVCGroup01.Data.Migrations
             modelBuilder.Entity("SP24ClassGroup01.BusinessAdmin", b =>
                 {
                     b.HasOne("SP24ClassGroup01.Business", "Business")
-                        .WithMany()
+                        .WithMany("BusinessAdmins")
                         .HasForeignKey("BusinessID")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
@@ -543,6 +543,15 @@ namespace SP24MVCGroup01.Data.Migrations
                     b.Navigation("Businesses");
 
                     b.Navigation("CollegeStudents");
+                });
+
+            modelBuilder.Entity("SP24ClassGroup01.Business", b =>
+                {
+                    b.Navigation("BusinessAdmins");
+
+                    b.Navigation("BusinessSchedules");
+
+                    b.Navigation("Menus");
                 });
 
             modelBuilder.Entity("SP24ClassGroup01.AppAdmin", b =>
