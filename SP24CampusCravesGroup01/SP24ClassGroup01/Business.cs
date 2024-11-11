@@ -15,8 +15,8 @@ namespace SP24ClassGroup01
 
         [Required]
         public string BusinessName { get; set; }
-        [Required]
-        public string PhoneNumber { get; set; }
+        //[Required]
+        //public string PNumber { get; set; }
 
         [NotMapped]
         public List<Menu> Menus { get; set; } = new List<Menu>();
@@ -31,15 +31,14 @@ namespace SP24ClassGroup01
         [ForeignKey(nameof(AID))]
         public Address Address { get; set; }
 
-        public Business(string businessName, int aID, string phoneNumber)
+        public Business(string businessName, /*string phoneNumber,*/ int aID)
         {
             this.BusinessName = businessName;
+            //this.PNumber = phoneNumber;
             this.AID = aID;
-            this.PhoneNumber = phoneNumber;
             this.Menus = new List<Menu>();
             this.BusinessSchedules = new List<BusinessSchedule>();
             this.BusinessAdmins = new List<BusinessAdmin>();
-            PhoneNumber = phoneNumber;
         }
         public Business()
         {

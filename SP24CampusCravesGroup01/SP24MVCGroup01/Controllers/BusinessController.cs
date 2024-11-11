@@ -102,7 +102,7 @@ namespace SP24MVCGroup01.Controllers
             {
                 //ADD
                 //Create new object
-                Business business = new Business(viewModel.BusinessName, viewModel.AID.Value, viewModel.PhoneNumber);
+                Business business = new Business(viewModel.BusinessName, /*viewModel.PhoneNumber,*/ viewModel.AID.Value);
                 //Save in the database
                 int businessID = this.iBusinessRepo.AddBusiness(business);
                 return RedirectToAction("SearchBusinesses");
