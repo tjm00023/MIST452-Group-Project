@@ -12,15 +12,15 @@ using SP24MVCGroup01.Data;
 namespace SP24MVCGroup01.Data.Migrations
 {
     [DbContext(typeof(ApplicationDbContext))]
-    [Migration("20241029170828_UpdatedBusinessScheduleAgain")]
-    partial class UpdatedBusinessScheduleAgain
+    [Migration("20241111221148_AddedInitialClasses")]
+    partial class AddedInitialClasses
     {
         /// <inheritdoc />
         protected override void BuildTargetModel(ModelBuilder modelBuilder)
         {
 #pragma warning disable 612, 618
             modelBuilder
-                .HasAnnotation("ProductVersion", "8.0.8")
+                .HasAnnotation("ProductVersion", "8.0.10")
                 .HasAnnotation("Relational:MaxIdentifierLength", 128);
 
             SqlServerModelBuilderExtensions.UseIdentityColumns(modelBuilder);
@@ -146,7 +146,7 @@ namespace SP24MVCGroup01.Data.Migrations
 
                     b.ToTable("AspNetUsers", (string)null);
 
-                    b.HasDiscriminator<string>("Discriminator").HasValue("IdentityUser");
+                    b.HasDiscriminator().HasValue("IdentityUser");
 
                     b.UseTphMappingStrategy();
                 });
@@ -302,7 +302,7 @@ namespace SP24MVCGroup01.Data.Migrations
                     b.Property<int>("BusinessID")
                         .HasColumnType("int");
 
-                    b.Property<TimeOnly?>("CloseTime")
+                    b.Property<TimeSpan?>("CloseTime")
                         .IsRequired()
                         .HasColumnType("time");
 
@@ -312,7 +312,7 @@ namespace SP24MVCGroup01.Data.Migrations
                     b.Property<bool>("IsClosed")
                         .HasColumnType("bit");
 
-                    b.Property<TimeOnly?>("OpenTime")
+                    b.Property<TimeSpan?>("OpenTime")
                         .IsRequired()
                         .HasColumnType("time");
 
@@ -361,9 +361,8 @@ namespace SP24MVCGroup01.Data.Migrations
                     b.Property<int>("BusinessID")
                         .HasColumnType("int");
 
-                    b.Property<string>("MenuBytes")
-                        .IsRequired()
-                        .HasColumnType("nvarchar(max)");
+                    b.Property<byte[]>("MenuBytes")
+                        .HasColumnType("varbinary(max)");
 
                     b.Property<string>("MenuName")
                         .IsRequired()
@@ -490,7 +489,7 @@ namespace SP24MVCGroup01.Data.Migrations
             modelBuilder.Entity("SP24ClassGroup01.BusinessSchedule", b =>
                 {
                     b.HasOne("SP24ClassGroup01.Business", "Business")
-                        .WithMany()
+                        .WithMany("BusinessSchedules")
                         .HasForeignKey("BusinessID")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
@@ -512,7 +511,7 @@ namespace SP24MVCGroup01.Data.Migrations
             modelBuilder.Entity("SP24ClassGroup01.Menu", b =>
                 {
                     b.HasOne("SP24ClassGroup01.Business", "Business")
-                        .WithMany()
+                        .WithMany("Menus")
                         .HasForeignKey("BusinessID")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
@@ -523,7 +522,7 @@ namespace SP24MVCGroup01.Data.Migrations
             modelBuilder.Entity("SP24ClassGroup01.BusinessAdmin", b =>
                 {
                     b.HasOne("SP24ClassGroup01.Business", "Business")
-                        .WithMany()
+                        .WithMany("BusinessAdmins")
                         .HasForeignKey("BusinessID")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
@@ -547,6 +546,15 @@ namespace SP24MVCGroup01.Data.Migrations
                     b.Navigation("Businesses");
 
                     b.Navigation("CollegeStudents");
+                });
+
+            modelBuilder.Entity("SP24ClassGroup01.Business", b =>
+                {
+                    b.Navigation("BusinessAdmins");
+
+                    b.Navigation("BusinessSchedules");
+
+                    b.Navigation("Menus");
                 });
 
             modelBuilder.Entity("SP24ClassGroup01.AppAdmin", b =>

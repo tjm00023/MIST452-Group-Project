@@ -1,6 +1,7 @@
 ﻿using Microsoft.EntityFrameworkCore;
 using SP24ClassGroup01;
 using SP24MVCGroup01.Data;
+using System.Text.Json.Serialization.Metadata;
 
 namespace SP24MVCGroup01.Models
 {
@@ -21,8 +22,16 @@ namespace SP24MVCGroup01.Models
 
         public Business FindBusiness(int businessID)
         {
-            return this.database.Business.Where(b =>
-           b.BusinessID == businessID).FirstOrDefault();
+            //var business = this.database.business.include(b => b.address).where(b => b.businessid == businessid).firstordefault();
+
+            //if (business != null)
+            //{
+            //    this.database.business.include(b => b.businessschedules).where(b => b.businessid == businessid).tolist();
+            //    this.database.business.include(b => b.menus).where(b => b.businessid == businessid).tolist();
+            //}
+            // Keep This Until It Works
+            //this.database.Business.Include(b => b.Address).Include(b => b.BusinessSchedules).Include(b => b.Menus).Where(b => b.BusinessID == businessID).FirstOrDefault();
+            return this.database.Business.Include(b => b.Address).Include(b => b.BusinessSchedules).Include(b => b.Menus).Where(b => b.BusinessID == businessID).FirstOrDefault();
         }
 
         public List<Business> ListAllBusiness()

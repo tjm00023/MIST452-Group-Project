@@ -143,7 +143,7 @@ namespace SP24MVCGroup01.Data.Migrations
 
                     b.ToTable("AspNetUsers", (string)null);
 
-                    b.HasDiscriminator<string>("Discriminator").HasValue("IdentityUser");
+                    b.HasDiscriminator().HasValue("IdentityUser");
 
                     b.UseTphMappingStrategy();
                 });
@@ -486,7 +486,7 @@ namespace SP24MVCGroup01.Data.Migrations
             modelBuilder.Entity("SP24ClassGroup01.BusinessSchedule", b =>
                 {
                     b.HasOne("SP24ClassGroup01.Business", "Business")
-                        .WithMany()
+                        .WithMany("BusinessSchedules")
                         .HasForeignKey("BusinessID")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
@@ -508,7 +508,7 @@ namespace SP24MVCGroup01.Data.Migrations
             modelBuilder.Entity("SP24ClassGroup01.Menu", b =>
                 {
                     b.HasOne("SP24ClassGroup01.Business", "Business")
-                        .WithMany()
+                        .WithMany("Menus")
                         .HasForeignKey("BusinessID")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
@@ -519,7 +519,7 @@ namespace SP24MVCGroup01.Data.Migrations
             modelBuilder.Entity("SP24ClassGroup01.BusinessAdmin", b =>
                 {
                     b.HasOne("SP24ClassGroup01.Business", "Business")
-                        .WithMany()
+                        .WithMany("BusinessAdmins")
                         .HasForeignKey("BusinessID")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
@@ -543,6 +543,15 @@ namespace SP24MVCGroup01.Data.Migrations
                     b.Navigation("Businesses");
 
                     b.Navigation("CollegeStudents");
+                });
+
+            modelBuilder.Entity("SP24ClassGroup01.Business", b =>
+                {
+                    b.Navigation("BusinessAdmins");
+
+                    b.Navigation("BusinessSchedules");
+
+                    b.Navigation("Menus");
                 });
 
             modelBuilder.Entity("SP24ClassGroup01.AppAdmin", b =>

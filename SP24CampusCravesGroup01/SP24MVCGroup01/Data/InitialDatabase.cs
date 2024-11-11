@@ -95,15 +95,15 @@ namespace SP24MVCGroup01.Data
                 database.SaveChanges();
             }
             if (!database.Business.Any())
-                {
+            {
                 Address address = database.Address.Where(a => a.Street == "1002 Suncrest Town Centre Drive").FirstOrDefault();
 
-                Business business = new Business("Pies & Pints", address.AID);
+                Business business = new Business("Pies & Pints",/* "123-123-1234",*/ address.AID);
                 database.Business.Add(business);
 
                 address = database.Address.Where(a => a.Street == "301 High St").FirstOrDefault();
 
-                business = new Business("Dirty Bird", address.AID);
+                business = new Business("Dirty Bird",address.AID);
                 database.Business.Add(business);
 
                 address = database.Address.Where(a => a.Street == "350 High St").FirstOrDefault();
@@ -184,7 +184,7 @@ namespace SP24MVCGroup01.Data
                 database.Maintenance.Add(maintenance);
 
                 database.SaveChanges();
-
+            }
                 //fix times
             if (!database.BusinessSchedule.Any())
             {
@@ -229,8 +229,7 @@ namespace SP24MVCGroup01.Data
                 database.BusinessSchedule.Add(schedule);
 
                 database.SaveChanges();
-            }
-            }   
+            }  
         }
     }
 }
