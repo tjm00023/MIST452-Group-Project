@@ -14,11 +14,13 @@ namespace SP24MVCGroup01.Controllers
     {
         private IBusinessRepo iBusinessRepo;
         private IAddressRepo iAddressRepo;
+        private IBusinessScheduleRepo iBusinessScheduleRepo;
 
-        public BusinessController(IBusinessRepo businessRepo, IAddressRepo addressRepo)
+        public BusinessController(IBusinessRepo businessRepo, IAddressRepo addressRepo, IBusinessScheduleRepo businessScheduleRepo)
         {
             this.iBusinessRepo = businessRepo;
             this.iAddressRepo = addressRepo;
+            this.iBusinessScheduleRepo = businessScheduleRepo;
         }
 
         [HttpGet]
@@ -100,6 +102,9 @@ namespace SP24MVCGroup01.Controllers
         {
             List<Business> existingBusinesses = this.iBusinessRepo.ListAllBusiness();
 
+            //PRECHECKS
+            
+
             if (ModelState.IsValid)
             {
                 //ADD
@@ -114,11 +119,11 @@ namespace SP24MVCGroup01.Controllers
                     BusinessSchedule schedule = new BusinessSchedule
                     {
                         DayOfWeek = dayOfWeek,
-                        OpenTime = null,
-                        CloseTime = null,
+                        OpenTime = new TimeSpan(0, 0, 0),
+                        CloseTime = new TimeSpan(0, 0, 0),
                         IsClosed = true
                     };
-                    business.BusinessSchedules.Add(schedule);
+                    this.iBusinessScheduleRepo.AddBusinessSchedule(schedule);
                 }
 
                 //Save in the database

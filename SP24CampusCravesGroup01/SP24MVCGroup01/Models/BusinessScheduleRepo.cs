@@ -12,12 +12,12 @@ namespace SP24MVCGroup01.Models
             this.database = dbContext;
         }
 
-        //public int AddBusinessSchedule(BusinessSchedule schedule)
-        //{
-        //    this.database.BusinessSchedule.Add(schedule);
-        //    this.database.SaveChanges();
-        //    return schedule.BSID;
-        //}
+        public int AddBusinessSchedule(BusinessSchedule schedule)
+        {
+            this.database.BusinessSchedule.Add(schedule);
+            this.database.SaveChanges();
+            return schedule.BSID;
+        }
 
         //public bool ScheduleExists(int businessId, DayOfWeek day)
         //{
