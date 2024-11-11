@@ -13,10 +13,12 @@ namespace SP24MVCGroup01.Controllers
     public class BusinessController : Controller
     {
         private IBusinessRepo iBusinessRepo;
+        private IAddressRepo iAddressRepo;
 
-        public BusinessController(IBusinessRepo businessRepo)
+        public BusinessController(IBusinessRepo businessRepo, IAddressRepo addressRepo)
         {
             this.iBusinessRepo = businessRepo;
+            this.iAddressRepo = addressRepo;
         }
 
         [HttpGet]
@@ -102,7 +104,23 @@ namespace SP24MVCGroup01.Controllers
             {
                 //ADD
                 //Create new object
-                Business business = new Business(viewModel.BusinessName, viewModel.AID.Value, viewModel.PhoneNumber);
+                Address address = new Address(viewModel.Street, viewModel.City, viewModel.State, viewModel.Zip, viewModel.Country);
+                this.iAddressRepo.AddAddress(address);
+                Business business = new Business(viewModel.BusinessName, /*viewModel.PhoneNumber,*/ address.AID);
+                
+                
+                foreach (DayOfWeek dayOfWeek in Enum.GetValues(typeof(DayOfWeek)))
+                {
+                    BusinessSchedule schedule = new BusinessSchedule
+                    {
+                        DayOfWeek = dayOfWeek,
+                        OpenTime = null,
+                        CloseTime = null,
+                        IsClosed = true
+                    };
+                    business.BusinessSchedules.Add(schedule);
+                }
+
                 //Save in the database
                 int businessID = this.iBusinessRepo.AddBusiness(business);
                 return RedirectToAction("SearchBusinesses");
@@ -132,7 +150,7 @@ namespace SP24MVCGroup01.Controllers
             viewModel.State = business.Address.State;
             viewModel.Zip = business.Address.Zip;
             viewModel.Country = business.Address.Country;
-            viewModel.PhoneNumber = business.PhoneNumber;
+            //viewModel.PhoneNumber = business.PhoneNumber;
 
             return View(viewModel);
         }
@@ -156,7 +174,7 @@ namespace SP24MVCGroup01.Controllers
                 viewModel.State = business.Address.State;
                 viewModel.Zip = business.Address.Zip;
                 viewModel.Country = business.Address.Country;
-                viewModel.PhoneNumber = business.PhoneNumber;
+                //viewModel.PhoneNumber = business.PhoneNumber;
 
                 //Save Changes
                 this.iBusinessRepo.EditBusiness(business);

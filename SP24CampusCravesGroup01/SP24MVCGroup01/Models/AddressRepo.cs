@@ -14,5 +14,11 @@ namespace SP24MVCGroup01.Models
         {
             return this.database.Address.ToList();
         }
+        public int AddAddress(Address address)
+        {
+            this.database.Address.Add(address);
+            this.database.SaveChanges();
+            return address.AID;
+        }
     }
 }
