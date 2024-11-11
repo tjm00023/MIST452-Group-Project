@@ -66,13 +66,13 @@ namespace SP24TestGroup01
         {
             List<Business> businessLists = new List<Business>();
 
-            Business businessList = new Business("TestBusiness1", 1);
+            Business businessList = new Business("TestBusiness1", 1, "123-123-1234");
             businessList.BusinessID = 1;
             Address address = new Address("Beechurst Ave", "Morgantown", "WV", "26505", "USA");
             businessList.Address = address;
             businessLists.Add(businessList);
 
-            businessList = new Business("TestBusiness2", 2);
+            businessList = new Business("TestBusiness2", 2, "123-123-1234");
             businessList.BusinessID = 2;
             address = new Address("Chestnut St", "Pittsburgh", "PA", "15106", "USA");
             businessList.Address = address;
@@ -86,7 +86,7 @@ namespace SP24TestGroup01
         {
             //Arrange
             int businessID = 1;
-            Business business = new Business("TestBusiness1", 2);
+            Business business = new Business("TestBusiness1", 2, "123-123-1234");
             business.BusinessID = 1;
             this.mockBusinessRepo.Setup(m => m.FindBusiness(business.BusinessID)).Returns(business);
             //Act

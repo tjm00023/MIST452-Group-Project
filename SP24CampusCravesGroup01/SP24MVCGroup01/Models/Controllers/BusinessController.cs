@@ -1,6 +1,8 @@
-﻿using Microsoft.AspNetCore.Authorization;
+﻿using GoogleMaps.LocationServices;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.Rendering;
+using Newtonsoft.Json;
 using SP24ClassGroup01;
 using SP24MVCGroup01.Models;
 using SP24MVCGroup01.ViewModel;
@@ -100,7 +102,7 @@ namespace SP24MVCGroup01.Controllers
             {
                 //ADD
                 //Create new object
-                Business business = new Business(viewModel.BusinessName, viewModel.AID.Value);
+                Business business = new Business(viewModel.BusinessName, viewModel.AID.Value, viewModel.PhoneNumber);
                 //Save in the database
                 int businessID = this.iBusinessRepo.AddBusiness(business);
                 return RedirectToAction("SearchBusinesses");
@@ -163,6 +165,26 @@ namespace SP24MVCGroup01.Controllers
                 CreateDropDownLists();
                 return View(viewModel);
             }
+        }
+
+        public IActionResult ShowBusinessDetails(int businessID)
+        {
+            Business business = this.iBusinessRepo.FindBusiness(businessID);
+
+            var locationService = new GoogleLocationService("REDACTED_GOOGLE_KEY");
+            
+            var location = locationService.GetLatLongFromAddress(business.Address.AddressName);
+
+            double latitude = location.Latitude;
+            double longitude = location.Longitude;
+
+            if (latitude != null && longitude != null)
+            {
+                string label = business.BusinessName;
+                ViewData["businessMapMarker"] = JsonConvert.SerializeObject(new MapMarker(business.BusinessID, label, longitude, latitude, "Blue"));
+            }
+
+            return View(business);
         }
     }
 }
