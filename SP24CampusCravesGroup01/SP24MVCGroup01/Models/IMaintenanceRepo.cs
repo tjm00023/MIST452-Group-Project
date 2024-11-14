@@ -11,5 +11,6 @@ namespace SP24MVCGroup01.Models
         public Maintenance FindMaintenance(int maintenanceID);
 
         public void EditMaintenance(Maintenance maintenance);
+        // Test
     }
 }
