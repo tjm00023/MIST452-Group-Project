@@ -78,8 +78,10 @@ namespace SP24MVCGroup01.Models.Controllers
 
             MenuViewModel viewModel = new MenuViewModel();
 
-            //Menu ID Menu name Byte Aray and string 64
-
+            // Delete Menu ID, Menu name, Byte Aray and string 64
+            viewModel.MenuName = menu.MenuName;
+            //viewModel.MenuImage = menu.;
+            //I think it need to be converted back to the string then can can set them equal and delete. Might need to add the Base64 string to the ViewModel, but not sure atm
 
             return View(viewModel);
         }
