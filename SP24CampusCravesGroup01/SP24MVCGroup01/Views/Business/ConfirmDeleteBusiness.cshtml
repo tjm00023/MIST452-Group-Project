@@ -1,64 +1,62 @@
-﻿@model SearchBusinessViewModel 
+﻿@model SearchBusinessViewModel
 @{
-    ViewData["Title"] = "DeleteBusiness";
+    ViewData["Title"] = "Delete Business";
 }
 
-<h1>Delete Business</h1>
+<div class="container mt-5">
+    <h1 class="text-danger font-weight-bold">@ViewData["Title"]</h1>
+    <h3 class="text-secondary mb-4">Are you sure you want to delete the following business?</h3>
 
-<h3> Are you sure you want to delete the following Business?</h3>
+    
+    <div asp-validation-summary="All" class="text-danger"></div>
 
-<div asp-validation-summary="All" class="text-danger"></div>
+   
+    <form asp-controller="Business" asp-action="DeleteBusiness" method="post" class="border p-4 shadow-sm rounded">
+        <input asp-for="BusinessID" type="hidden" />
 
-<form asp-controller="Business" asp-action="DeleteBusiness" method="post">
-    <input asp-for="BusinessID" type="hidden" />
-    @*<div class="row">
+        @*<div class="row">
         <div class="form-group col-md-6">
-            <label class="control-label">Business</label>
-            <select class="form-control" asp-for="BusinessID"
-                    asp-items="ViewBag.AllBusiness" readonly style="pointer-events: none;">
-                <option value=null>Select Business</option>
-            </select>
+        <label class="control-label">Business</label>
+        <select class="form-control" asp-for="BusinessID"
+        asp-items="ViewBag.AllBusiness" readonly style="pointer-events: none;">
+        <option value=null>Select Business</option>
+        </select>
+        </div>
         </div>*@
 
-    </div>
-    <div class="form-group col-md-12">
-        <label class="control-label">Business Name</label>
-        <input class="form-control" asp-for="BusinessName" readonly />
-    </div>
-    <div class="row">
+        <div class="form-group mb-3">
+            <label class="control-label font-weight-bold">Business Name</label>
+            <input class="form-control bg-light" asp-for="BusinessName" readonly />
+        </div>
+
+        <div class="row">
+            <div class="form-group col-md-6 mb-3">
+                <label class="control-label font-weight-bold">Business Address</label>
+                <input class="form-control bg-light" asp-for="AddressName" readonly />
+            </div>
+
+            <div class="form-group col-md-6 mb-3">
+                <label class="control-label font-weight-bold">Business Menu</label>
+                <input class="form-control bg-light" asp-for="Menus" readonly />
+            </div>
+        </div>
+
+        <div class="row">
+            <div class="form-group col-md-6 mb-3">
+                <label class="control-label font-weight-bold">Business Schedule</label>
+                <input class="form-control bg-light" asp-for="BusinessSchedules" readonly />
+            </div>
+
+            <div class="form-group col-md-6 mb-3">
+                <label class="control-label font-weight-bold">Business Admins</label>
+                <input class="form-control bg-light" asp-for="BusinessAdmins" readonly />
+            </div>
+        </div>
+
         
-        <div class="form-group col-md-6">
-            <label class="control-label">Business Address</label>
-            <input class="form-control" asp-for="AddressName" readonly />
+        <div class="text-center mt-4">
+            <button type="submit" class="btn btn-danger px-5">Delete Business</button>
         </div>
-
-
-        <div class="form-group col-md-6">
-            <label class="control-label">Business Menu</label>
-            <input class="form-control" asp-for="Menus" readonly />
-        </div>
-    </div>
-    <div class="row">
-
-        <div class="form-group col-md-6">
-            <label class="control-label">Business Schedule</label>
-            <input class="form-control" asp-for="BusinessSchedules" readonly />
-        </div>
-
-        <div class="form-group col-md-6">
-            <label class="control-label">Business Admins</label>
-            <input class="form-control" asp-for="BusinessAdmins" readonly />
-        </div>
-
-    </div>
-
-    <br />
-    <div>
-        <button type="submit" class="btn btn-danger">Delete Business</button>
-    </div>
-
-</form>
-
-
-
+    </form>
+</div>
 

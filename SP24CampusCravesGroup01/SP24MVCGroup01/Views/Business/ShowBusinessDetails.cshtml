@@ -3,90 +3,94 @@
     ViewData["Title"] = "Show Business Details";
 }
 
-<h1>Business Details: @Model.BusinessName</h1>
+<div class="container mt-5">
+    <h1 class="text-primary font-weight-bold">Business Details: @Model.BusinessName</h1>
 
-<br/>
-
-<div class="row">
-    <div class="col-md-6">
-        <h2>Business Schedule</h2>
-        <table class="table table-bordered table-striped">
-            <thead>
-                <tr>
-                    <th>Day</th>
-                    <th>Open Time</th>
-                    <th>Close Time</th>
-                    <th>Open / Closed</th>
-                    @if (User.IsInRole("Administrator"))
-                    {
-                        <th>Edit</th>
-                    }
-                </tr>
-            </thead>
-            <tbody>
-                @foreach (BusinessSchedule schedule in Model.BusinessSchedules)
-                {
+    <div class="row mt-4">
+        <div class="col-md-6">
+            <h2 class="text-secondary">Business Schedule</h2>
+            <table class="table table-bordered table-striped table-hover">
+                <thead>
                     <tr>
-                        <td>@schedule.DayOfWeek</td>
-                        <td>@schedule.OpenTime</td>
-                        <td>@schedule.CloseTime</td>
-                        @if (schedule.IsClosed == true)
+                        <th>Day</th>
+                        <th>Open Time</th>
+                        <th>Close Time</th>
+                        <th>Open / Closed</th>
+                        @if (User.IsInRole("Administrator"))
                         {
-                            <td>Closed</td>
+                            <th>Edit</th>
                         }
-                        else
-                        {
-                            <td>Open</td>
-                        }
-                        <td>
-                            <a class="btn btn-warning" asp-controller="BusinessSchedule" asp-action="EditBusinessSchedule" asp-route-businessScheduleID="@schedule.BSID">
-                                <i class="bi bi-pencil-square"></i>
-                            </a>
-                        </td>
                     </tr>
-                }
-            </tbody>
-        </table>
-    </div>
-    <div class="col-md-6">
-        <h2>Address</h2>
-        <p>@Model.Address.AddressName</p>
-        @*<p>@Model.PNumber</p>*@
-        <div id="map" style="height: 500px;"></div>
-    </div>
-</div>
-<div class="row">
-    <div class="col-md-6">
-        <h3>Menu(s)</h3>
-        <br />
-        @if (User.IsInRole("Administrator"))
-        {
-            <a class="btn btn-primary" asp-controller="Menu" asp-action="AddMenu" asp-route-businessId="@Model.BusinessID">
-                Add Menu
-            </a>
-            <br />
-        }
-        <table class="table table-bordered table-striped">
-            <thead>
-                <tr>
-                    <td>Menu</td>
-                </tr>
-            </thead>
-            <tbody>
-                @foreach(Menu menu in Model.Menus)
-                {
-                    <td>
-                        @if(menu.MenuBase64 != null)
-                        {
-                            <img src="@menu.MenuBase64" height="500px" width="500px" />
-                        }
-                    </td>
-                }
-            </tbody>
-        </table>
-    </div>
-</div>
+                </thead>
+                <tbody>
+                    @foreach (BusinessSchedule schedule in Model.BusinessSchedules)
+                    {
+                        <tr>
+                            <td>@schedule.DayOfWeek</td>
+                            <td>@schedule.OpenTime</td>
+                            <td>@schedule.CloseTime</td>
+                            @if (schedule.IsClosed == true)
+                            {
+                                <td>Closed</td>
+                            }
+                            else
+                            {
+                                <td>Open</td>
+                            }
+                            <td>
+                                @if (User.IsInRole("Administrator"))
+                                {
+                                    <a class="btn btn-warning btn-sm" asp-controller="BusinessSchedule" asp-action="EditBusinessSchedule" asp-route-businessScheduleID="@schedule.BSID">
+                                        <i class="bi bi-pencil-square"></i> Edit
+                                    </a>
+                                }
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
 
+        <div class="col-md-6">
+            <h2 class="text-secondary">Business Address</h2>
+            <p class="font-weight-bold">@Model.Address.AddressName</p>
+            <div id="map" style="height: 500px;"></div>
+        </div>
+    </div>
+
+    <div class="row mt-5">
+       
+        <div class="col-md-6">
+            <h3 class="text-secondary">Menu(s)</h3>
+            @if (User.IsInRole("Administrator"))
+            {
+                <a class="btn btn-primary mb-3" asp-controller="Menu" asp-action="AddMenu" asp-route-businessId="@Model.BusinessID">
+                    Add Menu
+                </a>
+            }
+            <table class="table table-bordered table-striped">
+                <thead>
+                    <tr>
+                        <td>Menu</td>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (Menu menu in Model.Menus)
+                    {
+                        <tr>
+                            <td>
+                                @if (menu.MenuBase64 != null)
+                                {
+                                    <img src="@menu.MenuBase64" class="img-fluid" alt="Menu Image" />
+                                }
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
 
 
 <link rel="stylesheet" href="https://atlas.microsoft.com/sdk/css/atlas.min.css?api-version=2.0" />
@@ -104,16 +108,15 @@
         }
     });
     map.events.add('ready', function () {
-        //Create a data source and add it to the map
+        // Create a data source and add it to the map
         datasource = new atlas.source.DataSource();
         map.sources.add(datasource);
 
-        
         var marker = new atlas.HtmlMarker({
             position: [businessMapMarker.Longitude, businessMapMarker.Latitude],
             htmlContent: `<div style="padding: 5px; background-color: ${businessMapMarker.Color}; border-radius: 5px; max-width: 150px; text-align: center; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">
-                        <span style="color: white; font-size: 14px;">${businessMapMarker.Label}</span>
-                      </div>`
+                            <span style="color: white; font-size: 14px;">${businessMapMarker.Label}</span>
+                          </div>`
         })
         map.markers.add(marker);
     })

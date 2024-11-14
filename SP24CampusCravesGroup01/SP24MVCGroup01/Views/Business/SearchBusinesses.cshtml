@@ -3,79 +3,86 @@
     ViewData["Title"] = "Search Businesses";
 }
 
-<h1>Search Businesses</h1>
+<div class="container mt-5">
+    
+    <h1 class="display-4 text-primary font-weight-bold text-center mb-4">@ViewData["Title"]</h1>
+    <hr class="mb-5" style="border-top: 2px solid #d0e2ff; width: 80%; margin: 0 auto;">
 
-<form asp-controller="Business" asp-action="SearchBusinesses" method="post">
-    <div class="row">
-        <div class="col-md-3">
-            <div class="form-group">
-                <label class="control-label">Business</label>
-                <input class="form-control" asp-for="BusinessName" />
+ 
+    <form asp-controller="Business" asp-action="SearchBusinesses" method="post">
+        <div class="row">
+            <div class="col-md-6 mb-3">
+                <div class="form-group">
+                    <label class="control-label text-secondary font-weight-bold">Business Name</label>
+                    <input class="form-control border border-primary" asp-for="BusinessName" />
+                </div>
+            </div>
+            <div class="col-md-6 mb-3">
+                <div class="form-group">
+                    <label class="control-label text-secondary font-weight-bold">Address</label>
+                    <input class="form-control border border-primary" asp-for="AddressName" />
+                </div>
             </div>
         </div>
-        <div class="col-md-12">
-            <div class="form-group">
-                <label class="control-label">Address</label>
-                <input class="form-control" asp-for="AddressName" />
-            </div>
+        <div class="text-center mt-4">
+            <button type="submit" class="btn btn-primary px-5 py-2" style="border-radius: 25px;">Search</button>
         </div>
-    </div>
-    <br />
-    <div>
-        <button type="submit" class="btn btn-primary">Search</button>
-    </div>
-</form>
+    </form>
 
-@if (Model.SearchResult != null)
-{
-    @if (Model.SearchResult.Any())
+    
+    @if (Model.SearchResult != null)
     {
-        <br />
-        <br />
-        <br />
-        <table class="table table-bordered table-striped">
-            <thead>
-                <tr>
-                    <th>Business ID</th>
-                    <th>Business Name</th>
-                    <th>Address</th>
-                    <th>Details</th>
-                    @if (User.IsInRole("Administrator"))
-                    {
-                        <th>Actions</th>
-                    }
-                </tr>
-            </thead>
-            <tbody>
-                @foreach (var business in Model.SearchResult)
-                {
-                    <tr>
-                        <td>@business.BusinessID</td>
-                        <td>@business.BusinessName</td>
-                        <td>@business.Address.AddressName</td>
-                        <td>
-                            <a class="btn btn-primary" asp-controller="Business" asp-action="ShowBusinessDetails" asp-route-businessID="@business.BusinessID">
-                                <i class="bi bi-three-dots"></i>
-                            </a>
-                        </td>
-                        @if (User.IsInRole("Administrator"))
-                        {
-                            <td>
-                                <a class="btn btn-danger"
-                                   asp-controller="Business"
-                                   asp-action="ConfirmDeleteBusiness"
-                                   asp-route-businessID="@business.BusinessID">
-                                    <i class="bi bi-trash"></i>
-                                </a>
-                            </td>
-                        }
-                    </tr>
-                }
-            </tbody>
-        </table>
+        <div class="mt-5">
+            @if (Model.SearchResult.Any())
+            {
+                <div class="table-responsive">
+                    <table class="table table-bordered table-hover mt-4">
+                        <thead class="thead-light">
+                            <tr>
+                                <th>Business ID</th>
+                                <th>Business Name</th>
+                                <th>Address</th>
+                                <th>Details</th>
+                                @if (User.IsInRole("Administrator"))
+                                {
+                                    <th>Actions</th>
+                                }
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @foreach (var business in Model.SearchResult)
+                            {
+                                <tr>
+                                    <td>@business.BusinessID</td>
+                                    <td>@business.BusinessName</td>
+                                    <td>@business.Address.AddressName</td>
+                                    <td>
+                                        <a class="btn btn-outline-primary btn-sm" asp-controller="Business" asp-action="ShowBusinessDetails" asp-route-businessID="@business.BusinessID">
+                                            <i class="bi bi-three-dots"></i> Details
+                                        </a>
+                                    </td>
+                                    @if (User.IsInRole("Administrator"))
+                                    {
+                                        <td>
+                                            <a class="btn btn-outline-danger btn-sm"
+                                               asp-controller="Business"
+                                               asp-action="ConfirmDeleteBusiness"
+                                               asp-route-businessID="@business.BusinessID">
+                                                <i class="bi bi-trash"></i> Delete
+                                            </a>
+                                        </td>
+                                    }
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+                </div>
+            }
+            else
+            {
+                <p class="text-center text-muted mt-5">The search returned no results!</p>
+            }
+        </div>
     }
-    else
-    {
-        <p>The search returned no results!</p>
-    }
-}
+</div>
+
