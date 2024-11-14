@@ -69,5 +69,33 @@ namespace SP24MVCGroup01.Models.Controllers
             }
         }
 
+        [HttpGet]
+        [Authorize(Roles = "Administrator")]
+        public IActionResult ConfirmDeleteMenu(int menuID)
+        {
+            //Find Existing Record
+            Menu menu = this.iMenuRepo.FindMenu(menuID);
+
+            MenuViewModel viewModel = new MenuViewModel();
+
+            //Menu ID Menu name Byte Aray and string 64
+
+
+            return View(viewModel);
+        }
+
+        [HttpPost]
+        [Authorize(Roles = "Administrator")]
+        public IActionResult DeleteMenu(int menuID)
+        {
+
+            //Find Existing Record
+            Menu menu = this.iMenuRepo.FindMenu(menuID);
+
+                this.iMenuRepo.DeleteMenu(menu);
+                return RedirectToAction("");
+            
+        }
+
     }
 }
