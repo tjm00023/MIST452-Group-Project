@@ -61,6 +61,14 @@
                         @if (User.IsInRole("Administrator"))
                         {
                             <td>
+                                <a class="btn btn-warning"
+                                   asp-controller="Business"
+                                   asp-action="EditBusiness"
+                                   asp-route-businessID="@business.BusinessID">
+                                    <i class="bi bi-pencil-square"></i>
+                                </a>
+                            </td>
+                            <td>
                                 <a class="btn btn-danger"
                                    asp-controller="Business"
                                    asp-action="ConfirmDeleteBusiness"

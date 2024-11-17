@@ -18,13 +18,18 @@ namespace SP24TestGroup01
     {
         private Mock<IBusinessRepo> mockBusinessRepo;
         private Mock<IAppUserRepo> mockAppUserRepo;
+        private Mock<IAddressRepo> mockAddressRepo;
+        private Mock<IBusinessScheduleRepo> mockBusinessScheduleRepo;
         
         private BusinessController controller;
 
         public BusinessTest()
         {
             this.mockBusinessRepo = new Mock<IBusinessRepo>();
-            this.controller = new BusinessController(this.mockBusinessRepo.Object);
+            this.mockAppUserRepo = new Mock<IAppUserRepo>();
+            this.mockAddressRepo = new Mock<IAddressRepo>();
+            this.mockBusinessScheduleRepo = new Mock<IBusinessScheduleRepo>();
+            this.controller = new BusinessController(this.mockBusinessRepo.Object, this.mockAddressRepo.Object, this.mockBusinessScheduleRepo.Object, this.mockAppUserRepo.Object);
         }
 
         //TDD - Test Driven Development 

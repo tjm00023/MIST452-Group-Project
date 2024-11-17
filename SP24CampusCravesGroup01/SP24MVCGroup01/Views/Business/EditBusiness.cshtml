@@ -8,13 +8,14 @@
 <div asp-validation-summary="All" class="text-danger"></div>
 
 <form asp-controller="Business" asp-action="EditBusiness" method="post">
-    <div class="row">
-        <div class="form-group col-md-6">
-            <label class="control-label">Business Name</label>
-            <input class="form-control" asp-for="BusinessName" />
-            <span asp-validation-for="BusinessName" class="text-danger"></span>
+    <input type="hidden" asp-for="BusinessID" />
+        <div class="row">
+            <div class="form-group col-md-6">
+                <label class="control-label">Business Name</label>
+                <input class="form-control" asp-for="BusinessName" />
+                <span asp-validation-for="BusinessName" class="text-danger"></span>
+            </div>
         </div>
-    </div>
 
     <br />
 
