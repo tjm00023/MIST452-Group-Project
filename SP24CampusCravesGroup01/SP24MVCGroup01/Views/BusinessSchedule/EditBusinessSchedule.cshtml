@@ -6,6 +6,7 @@
 <h2>Edit Business Schedule For @Model.DayOfWeek</h2>
 
 <form asp-controller="BusinessSchedule" asp-action="EditBusinessSchedule" method="post">
+    <input asp-for="BusinessID" type="hidden" />
     <input asp-for="BSID" type="hidden" />
     <div class="row">
         <div class="col-md-6">

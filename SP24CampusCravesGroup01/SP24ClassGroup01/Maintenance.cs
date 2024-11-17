@@ -11,7 +11,6 @@ namespace SP24ClassGroup01
     public class Maintenance
     {
         [Key]
-        [Required]
         public int MID { get; set; }
 
         [Required]

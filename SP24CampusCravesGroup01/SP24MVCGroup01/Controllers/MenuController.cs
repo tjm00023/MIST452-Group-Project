@@ -50,7 +50,8 @@ namespace SP24MVCGroup01.Models.Controllers
                             // Save in the database
                             int MenuID = this.iMenuRepo.AddMenu(menu);
                         }
-                        return RedirectToAction("Index", "Home");
+                        
+                        return RedirectToAction("ShowBusinessDetails", "Business" , new { businessID = viewModel.BusinessID });
                     }
                     else 
                     { 
