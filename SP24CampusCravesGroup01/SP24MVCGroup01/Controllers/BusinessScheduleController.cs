@@ -19,6 +19,7 @@ namespace SP24MVCGroup01.Models.Controllers
             BusinessSchedule businessSchedule = this.iBusinessScheduleRepo.FindBusinessSchedule(businessScheduleID);
 
             BusinessScheduleViewModel viewModel = new BusinessScheduleViewModel();
+            viewModel.BusinessID = businessSchedule.BusinessID;
             viewModel.BSID = businessSchedule.BSID;
             viewModel.OpenTime = businessSchedule.OpenTime;
             viewModel.CloseTime = businessSchedule.CloseTime;
@@ -39,7 +40,7 @@ namespace SP24MVCGroup01.Models.Controllers
 
                 this.iBusinessScheduleRepo.EditBusinessSchedule(businessSchedule);
                 //Change Redirect to BusinessDetails when BusinessDetails done
-                return RedirectToAction("Index", "Home");
+                return RedirectToAction("ShowBusinessDetails", "Business", new {businessID = viewModel.BusinessID});
             }
             else
             {
