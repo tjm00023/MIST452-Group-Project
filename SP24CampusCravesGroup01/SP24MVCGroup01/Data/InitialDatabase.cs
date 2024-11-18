@@ -189,43 +189,223 @@ namespace SP24MVCGroup01.Data
             if (!database.BusinessSchedule.Any())
             {
                 Business business = database.Business.Where(a => a.BusinessName == "Pies & Pints").FirstOrDefault();
-                BusinessSchedule schedule = new BusinessSchedule(DayOfWeek.Monday, new TimeSpan(10, 00, 00), new TimeSpan(23, 00, 00), business.BusinessID);
+                BusinessSchedule schedule = new BusinessSchedule(DayOfWeek.Sunday, new TimeSpan(10, 00, 00), new TimeSpan(23, 00, 00), business.BusinessID);
+                database.BusinessSchedule.Add(schedule);
+
+                schedule = new BusinessSchedule(DayOfWeek.Monday, new TimeSpan(10, 00, 00), new TimeSpan(23, 00, 00), business.BusinessID);
+                database.BusinessSchedule.Add(schedule);
+
+                schedule = new BusinessSchedule(DayOfWeek.Tuesday, new TimeSpan(10, 00, 00), new TimeSpan(23, 00, 00), business.BusinessID);
+                database.BusinessSchedule.Add(schedule);
+
+                schedule = new BusinessSchedule(DayOfWeek.Wednesday, new TimeSpan(10, 00, 00), new TimeSpan(23, 00, 00), business.BusinessID);
+                database.BusinessSchedule.Add(schedule);
+
+                schedule = new BusinessSchedule(DayOfWeek.Thursday, new TimeSpan(10, 00, 00), new TimeSpan(23, 00, 00), business.BusinessID);
+                database.BusinessSchedule.Add(schedule);
+
+                schedule = new BusinessSchedule(DayOfWeek.Friday, new TimeSpan(10, 00, 00), new TimeSpan(23, 00, 00), business.BusinessID);
+                database.BusinessSchedule.Add(schedule);
+
+                schedule = new BusinessSchedule(DayOfWeek.Saturday, new TimeSpan(10, 00, 00), new TimeSpan(23, 00, 00), business.BusinessID);
                 database.BusinessSchedule.Add(schedule);
 
                 business = database.Business.Where(a => a.BusinessName == "Dirty Bird").FirstOrDefault();
+                schedule = new BusinessSchedule(DayOfWeek.Sunday, new TimeSpan(10, 00, 00), new TimeSpan(23, 00, 00), business.BusinessID);
+                database.BusinessSchedule.Add(schedule);
+
                 schedule = new BusinessSchedule(DayOfWeek.Monday, new TimeSpan(10, 00, 00), new TimeSpan(23, 00, 00), business.BusinessID);
+                database.BusinessSchedule.Add(schedule);
+
+                schedule = new BusinessSchedule(DayOfWeek.Tuesday, new TimeSpan(10, 00, 00), new TimeSpan(23, 00, 00), business.BusinessID);
+                database.BusinessSchedule.Add(schedule);
+
+                schedule = new BusinessSchedule(DayOfWeek.Wednesday, new TimeSpan(10, 00, 00), new TimeSpan(23, 00, 00), business.BusinessID);
+                database.BusinessSchedule.Add(schedule);
+
+                schedule = new BusinessSchedule(DayOfWeek.Thursday, new TimeSpan(10, 00, 00), new TimeSpan(23, 00, 00), business.BusinessID);
+                database.BusinessSchedule.Add(schedule);
+
+                schedule = new BusinessSchedule(DayOfWeek.Friday, new TimeSpan(10, 00, 00), new TimeSpan(23, 00, 00), business.BusinessID);
+                database.BusinessSchedule.Add(schedule);
+
+                schedule = new BusinessSchedule(DayOfWeek.Saturday, new TimeSpan(10, 00, 00), new TimeSpan(23, 00, 00), business.BusinessID);
                 database.BusinessSchedule.Add(schedule);
 
                 business = database.Business.Where(a => a.BusinessName == "Momo Snack's").FirstOrDefault();
+                schedule = new BusinessSchedule(DayOfWeek.Sunday, new TimeSpan(10, 00, 00), new TimeSpan(23, 00, 00), business.BusinessID);
+                database.BusinessSchedule.Add(schedule);
+
                 schedule = new BusinessSchedule(DayOfWeek.Monday, new TimeSpan(10, 00, 00), new TimeSpan(23, 00, 00), business.BusinessID);
+                database.BusinessSchedule.Add(schedule);
+
+                schedule = new BusinessSchedule(DayOfWeek.Tuesday, new TimeSpan(10, 00, 00), new TimeSpan(23, 00, 00), business.BusinessID);
+                database.BusinessSchedule.Add(schedule);
+
+                schedule = new BusinessSchedule(DayOfWeek.Wednesday, new TimeSpan(10, 00, 00), new TimeSpan(23, 00, 00), business.BusinessID);
+                database.BusinessSchedule.Add(schedule);
+
+                schedule = new BusinessSchedule(DayOfWeek.Thursday, new TimeSpan(10, 00, 00), new TimeSpan(23, 00, 00), business.BusinessID);
+                database.BusinessSchedule.Add(schedule);
+
+                schedule = new BusinessSchedule(DayOfWeek.Friday, new TimeSpan(10, 00, 00), new TimeSpan(23, 00, 00), business.BusinessID);
+                database.BusinessSchedule.Add(schedule);
+
+                schedule = new BusinessSchedule(DayOfWeek.Saturday, new TimeSpan(10, 00, 00), new TimeSpan(23, 00, 00), business.BusinessID);
                 database.BusinessSchedule.Add(schedule);
 
                 business = database.Business.Where(a => a.BusinessName == "Monarca Taqueria").FirstOrDefault();
+                schedule = new BusinessSchedule(DayOfWeek.Sunday, new TimeSpan(10, 00, 00), new TimeSpan(23, 00, 00), business.BusinessID);
+                database.BusinessSchedule.Add(schedule);
+
                 schedule = new BusinessSchedule(DayOfWeek.Monday, new TimeSpan(10, 00, 00), new TimeSpan(23, 00, 00), business.BusinessID);
+                database.BusinessSchedule.Add(schedule);
+
+                schedule = new BusinessSchedule(DayOfWeek.Tuesday, new TimeSpan(10, 00, 00), new TimeSpan(23, 00, 00), business.BusinessID);
+                database.BusinessSchedule.Add(schedule);
+
+                schedule = new BusinessSchedule(DayOfWeek.Wednesday, new TimeSpan(10, 00, 00), new TimeSpan(23, 00, 00), business.BusinessID);
+                database.BusinessSchedule.Add(schedule);
+
+                schedule = new BusinessSchedule(DayOfWeek.Thursday, new TimeSpan(10, 00, 00), new TimeSpan(23, 00, 00), business.BusinessID);
+                database.BusinessSchedule.Add(schedule);
+
+                schedule = new BusinessSchedule(DayOfWeek.Friday, new TimeSpan(10, 00, 00), new TimeSpan(23, 00, 00), business.BusinessID);
+                database.BusinessSchedule.Add(schedule);
+
+                schedule = new BusinessSchedule(DayOfWeek.Saturday, new TimeSpan(10, 00, 00), new TimeSpan(23, 00, 00), business.BusinessID);
                 database.BusinessSchedule.Add(schedule);
 
                 business = database.Business.Where(a => a.BusinessName == "The Grind").FirstOrDefault();
+                schedule = new BusinessSchedule(DayOfWeek.Sunday, new TimeSpan(10, 00, 00), new TimeSpan(23, 00, 00), business.BusinessID);
+                database.BusinessSchedule.Add(schedule);
+
                 schedule = new BusinessSchedule(DayOfWeek.Monday, new TimeSpan(10, 00, 00), new TimeSpan(23, 00, 00), business.BusinessID);
+                database.BusinessSchedule.Add(schedule);
+
+                schedule = new BusinessSchedule(DayOfWeek.Tuesday, new TimeSpan(10, 00, 00), new TimeSpan(23, 00, 00), business.BusinessID);
+                database.BusinessSchedule.Add(schedule);
+
+                schedule = new BusinessSchedule(DayOfWeek.Wednesday, new TimeSpan(10, 00, 00), new TimeSpan(23, 00, 00), business.BusinessID);
+                database.BusinessSchedule.Add(schedule);
+
+                schedule = new BusinessSchedule(DayOfWeek.Thursday, new TimeSpan(10, 00, 00), new TimeSpan(23, 00, 00), business.BusinessID);
+                database.BusinessSchedule.Add(schedule);
+
+                schedule = new BusinessSchedule(DayOfWeek.Friday, new TimeSpan(10, 00, 00), new TimeSpan(23, 00, 00), business.BusinessID);
+                database.BusinessSchedule.Add(schedule);
+
+                schedule = new BusinessSchedule(DayOfWeek.Saturday, new TimeSpan(10, 00, 00), new TimeSpan(23, 00, 00), business.BusinessID);
                 database.BusinessSchedule.Add(schedule);
 
                 business = database.Business.Where(a => a.BusinessName == "Iron Horse Tavern").FirstOrDefault();
+                schedule = new BusinessSchedule(DayOfWeek.Sunday, new TimeSpan(10, 00, 00), new TimeSpan(23, 00, 00), business.BusinessID);
+                database.BusinessSchedule.Add(schedule);
+
                 schedule = new BusinessSchedule(DayOfWeek.Monday, new TimeSpan(10, 00, 00), new TimeSpan(23, 00, 00), business.BusinessID);
+                database.BusinessSchedule.Add(schedule);
+
+                schedule = new BusinessSchedule(DayOfWeek.Tuesday, new TimeSpan(10, 00, 00), new TimeSpan(23, 00, 00), business.BusinessID);
+                database.BusinessSchedule.Add(schedule);
+
+                schedule = new BusinessSchedule(DayOfWeek.Wednesday, new TimeSpan(10, 00, 00), new TimeSpan(23, 00, 00), business.BusinessID);
+                database.BusinessSchedule.Add(schedule);
+
+                schedule = new BusinessSchedule(DayOfWeek.Thursday, new TimeSpan(10, 00, 00), new TimeSpan(23, 00, 00), business.BusinessID);
+                database.BusinessSchedule.Add(schedule);
+
+                schedule = new BusinessSchedule(DayOfWeek.Friday, new TimeSpan(10, 00, 00), new TimeSpan(23, 00, 00), business.BusinessID);
+                database.BusinessSchedule.Add(schedule);
+
+                schedule = new BusinessSchedule(DayOfWeek.Saturday, new TimeSpan(10, 00, 00), new TimeSpan(23, 00, 00), business.BusinessID);
                 database.BusinessSchedule.Add(schedule);
 
                 business = database.Business.Where(a => a.BusinessName == "Bubble Fish").FirstOrDefault();
+                schedule = new BusinessSchedule(DayOfWeek.Sunday, new TimeSpan(10, 00, 00), new TimeSpan(23, 00, 00), business.BusinessID);
+                database.BusinessSchedule.Add(schedule);
+
                 schedule = new BusinessSchedule(DayOfWeek.Monday, new TimeSpan(10, 00, 00), new TimeSpan(23, 00, 00), business.BusinessID);
+                database.BusinessSchedule.Add(schedule);
+
+                schedule = new BusinessSchedule(DayOfWeek.Tuesday, new TimeSpan(10, 00, 00), new TimeSpan(23, 00, 00), business.BusinessID);
+                database.BusinessSchedule.Add(schedule);
+
+                schedule = new BusinessSchedule(DayOfWeek.Wednesday, new TimeSpan(10, 00, 00), new TimeSpan(23, 00, 00), business.BusinessID);
+                database.BusinessSchedule.Add(schedule);
+
+                schedule = new BusinessSchedule(DayOfWeek.Thursday, new TimeSpan(10, 00, 00), new TimeSpan(23, 00, 00), business.BusinessID);
+                database.BusinessSchedule.Add(schedule);
+
+                schedule = new BusinessSchedule(DayOfWeek.Friday, new TimeSpan(10, 00, 00), new TimeSpan(23, 00, 00), business.BusinessID);
+                database.BusinessSchedule.Add(schedule);
+
+                schedule = new BusinessSchedule(DayOfWeek.Saturday, new TimeSpan(10, 00, 00), new TimeSpan(23, 00, 00), business.BusinessID);
                 database.BusinessSchedule.Add(schedule);
 
                 business = database.Business.Where(a => a.BusinessName == "Fresh Mint").FirstOrDefault();
+                schedule = new BusinessSchedule(DayOfWeek.Sunday, new TimeSpan(10, 00, 00), new TimeSpan(23, 00, 00), business.BusinessID);
+                database.BusinessSchedule.Add(schedule);
+
                 schedule = new BusinessSchedule(DayOfWeek.Monday, new TimeSpan(10, 00, 00), new TimeSpan(23, 00, 00), business.BusinessID);
+                database.BusinessSchedule.Add(schedule);
+
+                schedule = new BusinessSchedule(DayOfWeek.Tuesday, new TimeSpan(10, 00, 00), new TimeSpan(23, 00, 00), business.BusinessID);
+                database.BusinessSchedule.Add(schedule);
+
+                schedule = new BusinessSchedule(DayOfWeek.Wednesday, new TimeSpan(10, 00, 00), new TimeSpan(23, 00, 00), business.BusinessID);
+                database.BusinessSchedule.Add(schedule);
+
+                schedule = new BusinessSchedule(DayOfWeek.Thursday, new TimeSpan(10, 00, 00), new TimeSpan(23, 00, 00), business.BusinessID);
+                database.BusinessSchedule.Add(schedule);
+
+                schedule = new BusinessSchedule(DayOfWeek.Friday, new TimeSpan(10, 00, 00), new TimeSpan(23, 00, 00), business.BusinessID);
+                database.BusinessSchedule.Add(schedule);
+
+                schedule = new BusinessSchedule(DayOfWeek.Saturday, new TimeSpan(10, 00, 00), new TimeSpan(23, 00, 00), business.BusinessID);
                 database.BusinessSchedule.Add(schedule);
 
                 business = database.Business.Where(a => a.BusinessName == "Mountain State Brewing").FirstOrDefault();
+                schedule = new BusinessSchedule(DayOfWeek.Sunday, new TimeSpan(10, 00, 00), new TimeSpan(23, 00, 00), business.BusinessID);
+                database.BusinessSchedule.Add(schedule);
+
                 schedule = new BusinessSchedule(DayOfWeek.Monday, new TimeSpan(10, 00, 00), new TimeSpan(23, 00, 00), business.BusinessID);
                 database.BusinessSchedule.Add(schedule);
 
+                schedule = new BusinessSchedule(DayOfWeek.Tuesday, new TimeSpan(10, 00, 00), new TimeSpan(23, 00, 00), business.BusinessID);
+                database.BusinessSchedule.Add(schedule);
+
+                schedule = new BusinessSchedule(DayOfWeek.Wednesday, new TimeSpan(10, 00, 00), new TimeSpan(23, 00, 00), business.BusinessID);
+                database.BusinessSchedule.Add(schedule);
+
+                schedule = new BusinessSchedule(DayOfWeek.Thursday, new TimeSpan(10, 00, 00), new TimeSpan(23, 00, 00), business.BusinessID);
+                database.BusinessSchedule.Add(schedule);
+
+                schedule = new BusinessSchedule(DayOfWeek.Friday, new TimeSpan(10, 00, 00), new TimeSpan(23, 00, 00), business.BusinessID);
+                database.BusinessSchedule.Add(schedule);
+
+                schedule = new BusinessSchedule(DayOfWeek.Saturday, new TimeSpan(10, 00, 00), new TimeSpan(23, 00, 00), business.BusinessID);
+                database.BusinessSchedule.Add(schedule);
+
                 business = database.Business.Where(a => a.BusinessName == "Von Blaze").FirstOrDefault();
+                schedule = new BusinessSchedule(DayOfWeek.Sunday, new TimeSpan(10, 00, 00), new TimeSpan(23, 00, 00), business.BusinessID);
+                database.BusinessSchedule.Add(schedule);
+
                 schedule = new BusinessSchedule(DayOfWeek.Monday, new TimeSpan(10, 00, 00), new TimeSpan(23, 00, 00), business.BusinessID);
+                database.BusinessSchedule.Add(schedule);
+
+                schedule = new BusinessSchedule(DayOfWeek.Tuesday, new TimeSpan(10, 00, 00), new TimeSpan(23, 00, 00), business.BusinessID);
+                database.BusinessSchedule.Add(schedule);
+
+                schedule = new BusinessSchedule(DayOfWeek.Wednesday, new TimeSpan(10, 00, 00), new TimeSpan(23, 00, 00), business.BusinessID);
+                database.BusinessSchedule.Add(schedule);
+
+                schedule = new BusinessSchedule(DayOfWeek.Thursday, new TimeSpan(10, 00, 00), new TimeSpan(23, 00, 00), business.BusinessID);
+                database.BusinessSchedule.Add(schedule);
+
+                schedule = new BusinessSchedule(DayOfWeek.Friday, new TimeSpan(10, 00, 00), new TimeSpan(23, 00, 00), business.BusinessID);
+                database.BusinessSchedule.Add(schedule);
+
+                schedule = new BusinessSchedule(DayOfWeek.Saturday, new TimeSpan(10, 00, 00), new TimeSpan(23, 00, 00), business.BusinessID);
                 database.BusinessSchedule.Add(schedule);
 
                 database.SaveChanges();
