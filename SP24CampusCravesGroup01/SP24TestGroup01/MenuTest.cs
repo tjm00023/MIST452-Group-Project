@@ -76,5 +76,19 @@ namespace SP24TestGroup01
             Assert.False(valid);
             Assert.Equal(expectedError, result[0].ErrorMessage);
         }
+        [Fact]
+        public void ShouldDeleteMenu()
+        {
+            //Arrange
+            int menuID = 1;
+            Menu menu = new Menu("test", 1);
+            this.mockMenuRepo.Setup(m => m.FindMenu(menuID)).Returns(menu);
+
+            //Act
+            this.controller.DeleteMenu(menuID);
+
+            //Assert
+            this.mockMenuRepo.Verify(m => m.DeleteMenu(menu), Times.Once);
+        }
     }
 }

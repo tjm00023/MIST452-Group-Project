@@ -69,18 +69,32 @@
         <table class="table table-bordered table-striped">
             <thead>
                 <tr>
-                    <td>Menu</td>
+                    <th>Menu Name</th>
+                    <th>Menu</th>
+                    @if (User.IsInRole("Administrator"))
+                    {
+                        <th>Actions</th>
+                    }
                 </tr>
             </thead>
             <tbody>
                 @foreach(Menu menu in Model.Menus)
                 {
-                    <td>
-                        @if(menu.MenuBase64 != null)
+                    <tr>
+                        <td>@menu.MenuName</td>
+                        <td>
+                            @if (menu.MenuBase64 != null)
+                            {
+                                <img src="@menu.MenuBase64" height="500px" width="500px" />
+                            }
+                        </td>
+                        @if (User.IsInRole("Administrator"))
                         {
-                            <img src="@menu.MenuBase64" height="500px" width="500px" />
+                            <td>
+                                <a asp-controller="Menu" asp-action="ConfirmDeleteMenu" asp-route-MenuID="@menu.MenuID" class="btn btn-danger">Delete</a>
+                            </td>
                         }
-                    </td>
+                    </tr>
                 }
             </tbody>
         </table>

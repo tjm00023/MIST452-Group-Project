@@ -50,7 +50,7 @@ namespace SP24MVCGroup01.Models.Controllers
                             // Save in the database
                             int MenuID = this.iMenuRepo.AddMenu(menu);
                         }
-                        return RedirectToAction("Index", "Home");
+                        return RedirectToAction("ShowBusinessDetails", "Business", new {BusinessID = viewModel.BusinessID});
                     }
                     else 
                     { 
@@ -80,13 +80,15 @@ namespace SP24MVCGroup01.Models.Controllers
 
             // Delete Menu ID, Menu name, Byte Aray and string 64
             viewModel.MenuName = menu.MenuName;
+            viewModel.MenuBase64 = menu.MenuBase64;
+            viewModel.BusinessID = menu.BusinessID;
+            viewModel.MenuID = menuID;
             //viewModel.MenuImage = menu.;
-            //I think it need to be converted back to the string then can can set them equal and delete. Might need to add the Base64 string to the ViewModel, but not sure atm
+            
 
-            return View(viewModel);
+            return View("DeleteMenu", viewModel);
         }
 
-        [HttpPost]
         [Authorize(Roles = "Administrator")]
         public IActionResult DeleteMenu(int menuID)
         {
@@ -95,7 +97,7 @@ namespace SP24MVCGroup01.Models.Controllers
             Menu menu = this.iMenuRepo.FindMenu(menuID);
 
                 this.iMenuRepo.DeleteMenu(menu);
-                return RedirectToAction("");
+                return RedirectToAction("ShowBusinessDetails", "Business", new {BusinessID = menu.BusinessID});
             
         }
 
