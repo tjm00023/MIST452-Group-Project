@@ -50,7 +50,6 @@ namespace SP24MVCGroup01.Models.Controllers
                             // Save in the database
                             int MenuID = this.iMenuRepo.AddMenu(menu);
                         }
-                        
                         return RedirectToAction("ShowBusinessDetails", "Business" , new { businessID = viewModel.BusinessID });
                     }
                     else 
@@ -68,6 +67,38 @@ namespace SP24MVCGroup01.Models.Controllers
             {
                 return View(viewModel);
             }
+        }
+
+        [HttpGet]
+        [Authorize(Roles = "Administrator")]
+        public IActionResult ConfirmDeleteMenu(int menuID)
+        {
+            //Find Existing Record
+            Menu menu = this.iMenuRepo.FindMenu(menuID);
+
+            MenuViewModel viewModel = new MenuViewModel();
+
+            // Delete Menu ID, Menu name, Byte Aray and string 64
+            viewModel.MenuName = menu.MenuName;
+            viewModel.MenuBase64 = menu.MenuBase64;
+            viewModel.BusinessID = menu.BusinessID;
+            viewModel.MenuID = menuID;
+            //viewModel.MenuImage = menu.;
+            
+
+            return View("DeleteMenu", viewModel);
+        }
+
+        [Authorize(Roles = "Administrator")]
+        public IActionResult DeleteMenu(int menuID)
+        {
+
+            //Find Existing Record
+            Menu menu = this.iMenuRepo.FindMenu(menuID);
+
+                this.iMenuRepo.DeleteMenu(menu);
+                return RedirectToAction("ShowBusinessDetails", "Business", new {BusinessID = menu.BusinessID});
+            
         }
 
     }

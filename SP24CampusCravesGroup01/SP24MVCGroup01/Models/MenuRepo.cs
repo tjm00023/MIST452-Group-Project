@@ -19,5 +19,16 @@ namespace SP24MVCGroup01.Models
             this.database.SaveChanges();
             return menu.MenuID;
         }
+
+        public void DeleteMenu(Menu menu)
+        {
+            this.database.Menu.Remove(menu);
+            this.database.SaveChanges();
+        }
+
+        public Menu FindMenu(int Menuid) 
+        {
+            return this.database.Menu.Find(Menuid);
+        }
     }
 }
