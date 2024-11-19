@@ -166,12 +166,8 @@ namespace SP24TestGroup01
 
             Business oldBusiness = new Business("TestBusiness1", 1);
             oldBusiness.BusinessID = 1;
-            oldBusiness.BusinessName = "Old";
-            oldBusiness.Address.Street = "Old";
-            oldBusiness.Address.City = "Old";
-            oldBusiness.Address.State = "Old";
-            oldBusiness.Address.Zip = "Old";
-            oldBusiness.Address.Country = "Old";
+            oldBusiness.Address = new Address("Old", "Old", "Old", "Old", "Old");
+
             this.mockBusinessRepo.Setup(b => b.FindBusiness(oldBusiness.BusinessID)).Returns(oldBusiness);
 
             //Act
