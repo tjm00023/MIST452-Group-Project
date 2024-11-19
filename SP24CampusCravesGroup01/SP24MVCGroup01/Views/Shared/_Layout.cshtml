@@ -96,23 +96,25 @@
             return null;
         }
 
-        // Load the saved theme from localStorage (default to 'light')
-        const savedTheme = localStorage.getItem('theme') || 'light';
+        // Load the saved theme from cookies (default to 'light')
+        const savedTheme = getCookie('theme') || 'light';
         document.getElementById('theme').setAttribute('data-bs-theme', savedTheme);
         document.getElementById('navbar').setAttribute('data-bs-theme', savedTheme);
         document.getElementById('footer').setAttribute('data-bs-theme', savedTheme);
 
-        // Toggle theme
+        // Set theme and save in cookie
         document.getElementById('lightMode').addEventListener('click', () => {
             document.getElementById('theme').setAttribute('data-bs-theme', 'light');
             document.getElementById('navbar').setAttribute('data-bs-theme', 'light');
             document.getElementById('footer').setAttribute('data-bs-theme', 'light');
+            setCookie('theme', 'light', 30); // Save for 30 days
         });
 
         document.getElementById('darkMode').addEventListener('click', () => {
             document.getElementById('theme').setAttribute('data-bs-theme', 'dark');
             document.getElementById('navbar').setAttribute('data-bs-theme', 'dark');
             document.getElementById('footer').setAttribute('data-bs-theme', 'dark');
+            setCookie('theme', 'dark', 30); // Save for 30 days
         });
 
     </script>
