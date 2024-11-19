@@ -47,7 +47,7 @@ namespace SP24ClassGroup01
 			this.Zip = zip;
 			this.Country = country;
 		}
-		
+
 
     }
 }

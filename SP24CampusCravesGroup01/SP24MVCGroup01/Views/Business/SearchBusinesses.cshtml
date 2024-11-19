@@ -7,13 +7,15 @@
 
 <form asp-controller="Business" asp-action="SearchBusinesses" method="post">
     <div class="row">
-        <div class="col-md-3">
+        <div class="col-md-4">
             <div class="form-group">
                 <label class="control-label">Business</label>
                 <input class="form-control" asp-for="BusinessName" />
             </div>
         </div>
-        <div class="col-md-12">
+    </div>
+    <div class="row">
+        <div class="col-md-4">
             <div class="form-group">
                 <label class="control-label">Address</label>
                 <input class="form-control" asp-for="AddressName" />
