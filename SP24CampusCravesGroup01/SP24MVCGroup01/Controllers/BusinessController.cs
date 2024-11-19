@@ -13,10 +13,16 @@ namespace SP24MVCGroup01.Controllers
     public class BusinessController : Controller
     {
         private IBusinessRepo iBusinessRepo;
+        private IAddressRepo iAddressRepo;
+        private IBusinessScheduleRepo iBusinessScheduleRepo;
+        private IAppUserRepo iAppUserRepo;
 
-        public BusinessController(IBusinessRepo businessRepo)
+        public BusinessController(IBusinessRepo businessRepo, IAddressRepo addressRepo, IBusinessScheduleRepo businessScheduleRepo, IAppUserRepo appUserRepo)
         {
             this.iBusinessRepo = businessRepo;
+            this.iAddressRepo = addressRepo;
+            this.iBusinessScheduleRepo = businessScheduleRepo;
+            this.iAppUserRepo = appUserRepo;
         }
 
         [HttpGet]
@@ -98,13 +104,34 @@ namespace SP24MVCGroup01.Controllers
         {
             List<Business> existingBusinesses = this.iBusinessRepo.ListAllBusiness();
 
+            //PRECHECKS
+            
+
             if (ModelState.IsValid)
             {
                 //ADD
                 //Create new object
-                Business business = new Business(viewModel.BusinessName, /*viewModel.PhoneNumber,*/ viewModel.AID.Value);
+                Address address = new Address(viewModel.Street, viewModel.City, viewModel.State, viewModel.Zip, viewModel.Country);
+                this.iAddressRepo.AddAddress(address);
+                Business business = new Business(viewModel.BusinessName, /*viewModel.PhoneNumber,*/ address.AID);
+
                 //Save in the database
                 int businessID = this.iBusinessRepo.AddBusiness(business);
+
+                foreach (DayOfWeek dayOfWeek in Enum.GetValues(typeof(DayOfWeek)))
+                {
+                    BusinessSchedule schedule = new BusinessSchedule
+                    {
+                        BusinessID = businessID,
+                        DayOfWeek = dayOfWeek,
+                        OpenTime = new TimeSpan(0,0,0),
+                        CloseTime = new TimeSpan(0,0,0),
+                        IsClosed = true
+                    };
+                    this.iBusinessScheduleRepo.AddBusinessSchedule(schedule);
+                }
+
+               
                 return RedirectToAction("SearchBusinesses");
             }
             else
@@ -132,6 +159,7 @@ namespace SP24MVCGroup01.Controllers
             viewModel.State = business.Address.State;
             viewModel.Zip = business.Address.Zip;
             viewModel.Country = business.Address.Country;
+            //viewModel.PhoneNumber = business.PhoneNumber;
 
             return View(viewModel);
         }
@@ -148,13 +176,13 @@ namespace SP24MVCGroup01.Controllers
                 Business business = this.iBusinessRepo.FindBusiness(viewModel.BusinessID.Value);
 
                 //Update Values
-                viewModel.BusinessID = business.BusinessID;
-                viewModel.BusinessName = business.BusinessName;
-                viewModel.Street = business.Address.Street;
-                viewModel.City = business.Address.City;
-                viewModel.State = business.Address.State;
-                viewModel.Zip = business.Address.Zip;
-                viewModel.Country = business.Address.Country;
+                business.BusinessName = viewModel.BusinessName;
+                business.Address.Street = viewModel.Street;
+                business.Address.City = viewModel.City;
+                business.Address.State = viewModel.State;
+                business.Address.Zip = viewModel.Zip;
+                business.Address.Country = viewModel.Country;
+                //viewModel.PhoneNumber = business.PhoneNumber;
 
                 //Save Changes
                 this.iBusinessRepo.EditBusiness(business);

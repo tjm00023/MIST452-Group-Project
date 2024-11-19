@@ -18,13 +18,18 @@ namespace SP24TestGroup01
     {
         private Mock<IBusinessRepo> mockBusinessRepo;
         private Mock<IAppUserRepo> mockAppUserRepo;
+        private Mock<IAddressRepo> mockAddressRepo;
+        private Mock<IBusinessScheduleRepo> mockBusinessScheduleRepo;
         
         private BusinessController controller;
 
         public BusinessTest()
         {
             this.mockBusinessRepo = new Mock<IBusinessRepo>();
-            this.controller = new BusinessController(this.mockBusinessRepo.Object);
+            this.mockAppUserRepo = new Mock<IAppUserRepo>();
+            this.mockAddressRepo = new Mock<IAddressRepo>();
+            this.mockBusinessScheduleRepo = new Mock<IBusinessScheduleRepo>();
+            this.controller = new BusinessController(this.mockBusinessRepo.Object, this.mockAddressRepo.Object, this.mockBusinessScheduleRepo.Object, this.mockAppUserRepo.Object);
         }
 
         //TDD - Test Driven Development 
@@ -124,8 +129,15 @@ namespace SP24TestGroup01
             //Arrange
             BusinessViewModel viewModel = new BusinessViewModel();
             viewModel.BusinessID = 1;
-            viewModel.BusinessName = "Test";
-            string expectedError = "The BusinessID field is required.";
+            //Commented out to test
+            //viewModel.BusinessName = "Test";
+            viewModel.AID = 1;
+            viewModel.Street = "Test";
+            viewModel.City = "Test";
+            viewModel.State = "Test";
+            viewModel.Zip = "Test";
+            viewModel.Country = "Test";
+            string expectedError = "The BusinessName field is required.";
 
             //Act
             //this.controller.AddBusiness(viewModel);
@@ -144,21 +156,34 @@ namespace SP24TestGroup01
             BusinessViewModel viewModel = new BusinessViewModel();
             viewModel.BusinessID = 1;
             viewModel.BusinessName = "Test";
+            viewModel.AID = 1;
+            viewModel.Street = "Test";
+            viewModel.City = "Test";
+            viewModel.State = "Test";
+            viewModel.Zip = "Test";
+            viewModel.Country = "Test";
             this.mockBusinessRepo.Setup(b => b.ListAllBusiness()).Returns(CreateMockBusiness());
 
-            Business oldBusiness = new Business();
+            Business oldBusiness = new Business("TestBusiness1", 1);
             oldBusiness.BusinessID = 1;
-            this.mockBusinessRepo.Setup(m => m.FindBusiness(oldBusiness.BusinessID)).Returns(oldBusiness);
+            oldBusiness.Address = new Address("Old", "Old", "Old", "Old", "Old");
+
+            this.mockBusinessRepo.Setup(b => b.FindBusiness(oldBusiness.BusinessID)).Returns(oldBusiness);
 
             //Act
             this.controller.EditBusiness(viewModel);
 
             //Assert
-            this.mockBusinessRepo.Verify(m => m.EditBusiness(It.IsAny<Business>()), Times.Once);
+            this.mockBusinessRepo.Verify(b => b.EditBusiness(It.IsAny<Business>()), Times.Once);
 
             //Assert.NotNull(newBusiness);
-            Assert.Equal(viewModel.BusinessID, oldBusiness.BusinessID);
+            //Assert.Equal(viewModel.BusinessID, oldBusiness.BusinessID);
             Assert.Equal(viewModel.BusinessName, oldBusiness.BusinessName);
+            Assert.Equal(viewModel.Street, oldBusiness.Address.Street);
+            Assert.Equal(viewModel.City, oldBusiness.Address.City);
+            Assert.Equal(viewModel.State, oldBusiness.Address.State);
+            Assert.Equal(viewModel.Zip, oldBusiness.Address.Zip);
+            Assert.Equal(viewModel.Country, oldBusiness.Address.Country);
         }
     }
 }
