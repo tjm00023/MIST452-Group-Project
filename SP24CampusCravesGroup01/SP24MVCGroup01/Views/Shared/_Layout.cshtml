@@ -76,23 +76,45 @@
     <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
     <script src="~/js/site.js" asp-append-version="true"></script>
     <script>
-        // Load the saved theme from localStorage (default to 'light')
-        const savedTheme = localStorage.getItem('theme') || 'light';
+
+        // Function to set a cookie
+        function setCookie(name, value, days) {
+            const date = new Date();
+            date.setTime(date.getTime() + days * 24 * 60 * 60 * 1000);
+            const expires = `expires=${date.toUTCString()}`;
+            document.cookie = `${name}=${value};${expires};path=/`;
+        }
+
+        // Function to get a cookie
+        function getCookie(name) {
+            const nameEQ = name + "=";
+            const cookies = document.cookie.split(';');
+            for (let i = 0; i < cookies.length; i++) {
+                let c = cookies[i].trim();
+                if (c.indexOf(nameEQ) == 0) return c.substring(nameEQ.length);
+            }
+            return null;
+        }
+
+        // Load the saved theme from cookies (default to 'light')
+        const savedTheme = getCookie('theme') || 'light';
         document.getElementById('theme').setAttribute('data-bs-theme', savedTheme);
         document.getElementById('navbar').setAttribute('data-bs-theme', savedTheme);
         document.getElementById('footer').setAttribute('data-bs-theme', savedTheme);
 
-        // Toggle theme
+        // Set theme and save in cookie
         document.getElementById('lightMode').addEventListener('click', () => {
             document.getElementById('theme').setAttribute('data-bs-theme', 'light');
             document.getElementById('navbar').setAttribute('data-bs-theme', 'light');
             document.getElementById('footer').setAttribute('data-bs-theme', 'light');
+            setCookie('theme', 'light', 30); // Save for 30 days
         });
 
         document.getElementById('darkMode').addEventListener('click', () => {
             document.getElementById('theme').setAttribute('data-bs-theme', 'dark');
             document.getElementById('navbar').setAttribute('data-bs-theme', 'dark');
             document.getElementById('footer').setAttribute('data-bs-theme', 'dark');
+            setCookie('theme', 'dark', 30); // Save for 30 days
         });
 
     </script>
