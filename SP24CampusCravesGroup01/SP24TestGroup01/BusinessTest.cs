@@ -27,8 +27,8 @@ namespace SP24TestGroup01
         {
             this.mockBusinessRepo = new Mock<IBusinessRepo>();
             this.mockAppUserRepo = new Mock<IAppUserRepo>();
-            this.mockAddressRepo = new Mock<IAddressRepo>();
             this.mockBusinessScheduleRepo = new Mock<IBusinessScheduleRepo>();
+            this.mockAddressRepo = new Mock<IAddressRepo>();
             this.controller = new BusinessController(this.mockBusinessRepo.Object, this.mockAddressRepo.Object, this.mockBusinessScheduleRepo.Object, this.mockAppUserRepo.Object);
         }
 
@@ -58,7 +58,7 @@ namespace SP24TestGroup01
             //AAA
             //Arrange
             SearchBusinessViewModel viewModel = new SearchBusinessViewModel();
-            viewModel.AddressName = " TeSt ";
+            viewModel.AddressName = " BeEc ";
             int expected = 1;
             this.mockBusinessRepo.Setup(b => b.ListAllBusiness()).Returns(CreateMockBusiness());
             //Act
