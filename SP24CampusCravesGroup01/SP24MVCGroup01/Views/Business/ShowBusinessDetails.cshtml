@@ -104,6 +104,11 @@
                         </div>
                     }
                 </div>
+
+                <div class="menu-pagination text-center mt-2">
+                    <span id="menuCount">1 / @Model.Menus.Count</span>
+                </div>
+
                 @if (Model.Menus.Count > 1)
                 {
                     <button class="carousel-control-prev" type="button" data-bs-target="#menuCarousel" data-bs-slide="prev">
@@ -165,4 +170,36 @@
         })
         map.markers.add(marker);
     })
+</script>
+
+<style>
+    .carousel-control-prev,
+    .carousel-control-next {
+        z-index: 1; /* Lower the z-index of carousel controls */
+    }
+
+    .btn-danger {
+        position: relative;
+        z-index: 2; /* Ensure delete button appears above carousel controls */
+    }
+
+    /* Optional: Add margin to avoid overlap */
+    .carousel-item .btn-danger {
+        margin-top: 20px; /* Adjust spacing between the image and delete button */
+    }
+</style>
+
+<script>
+    document.addEventListener('DOMContentLoaded', function () {
+        const carousel = document.getElementById('menuCarousel');
+        const menuCountElement = document.getElementById('menuCount');
+
+        if (carousel) {
+            carousel.addEventListener('slid.bs.carousel', function (event) {
+                const activeIndex = event.to + 1; // Bootstrap event gives zero-based index
+                const totalMenus = @Model.Menus.Count;
+                menuCountElement.textContent = `${activeIndex} / ${totalMenus}`;
+            });
+        }
+    });
 </script>
