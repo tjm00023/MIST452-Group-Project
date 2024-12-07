@@ -17,19 +17,19 @@ namespace SP24MVCGroup01.Controllers
             this.iMaintenanceRepo = maintenanceRepo;
             this.iAppUserRepo = appUserRepo;
         }
-        public IActionResult ListAllMaintenance()
+        public IActionResult ListAllMaintenance(MaintenanceViewModel viewModel)
         {
             List<Maintenance> maintenances = this.iMaintenanceRepo.ListAllMaintenance();
             //if (viewModel.UpcomingMaintenance)
             //{
-            //    maintenances = maintenances.Where(m => m.StartDate  >= DateTime.Today).ToList();
+            //    maintenances = maintenances.Where(m => m.StartDate >= DateTime.Today).ToList();
             //}
             return View(maintenances);
         }
 
 
         [HttpGet]
-        [Authorize(Roles = "Administrator")]
+        [Authorize(Roles = "Administrator, AppAdmin")]
         public IActionResult AddMaintenance()
         {
             MaintenanceViewModel viewModel = new MaintenanceViewModel();
@@ -40,7 +40,7 @@ namespace SP24MVCGroup01.Controllers
 
         //BUTTON
         [HttpPost]
-        [Authorize(Roles = "Administrator")]
+        [Authorize(Roles = "Administrator, AppAdmin")]
         public IActionResult AddMaintenance(MaintenanceViewModel viewModel)
         {
             if (ModelState.IsValid)

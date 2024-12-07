@@ -11,7 +11,7 @@
             <th>Maintenance ID</th>
             <th>Start Date </th>
             <th>End Date</th>
-            <th>App Admin</th>
+            <th>Created By</th>
             @if (User.IsInRole("Administrator"))
             {
                 <th>Actions</th>
@@ -39,8 +39,8 @@
                 <td> @eachMaintenance.MID</td>
                 <td> @eachMaintenance.StartDate</td>
                 <td> @eachMaintenance.EndDate</td>
-                <td> @eachMaintenance.AppAdmin.FullName</td>
-                @if (User.IsInRole("Administrator"))
+                <td> @eachMaintenance.AppAdmin.FullName || AppUser.FullName</td>
+                @if (User.IsInRole("Administrator") || User.IsInRole("AppAdmin"))
                 {
                     <td>
                         <a class="btn btn-warning"
@@ -48,9 +48,7 @@
                         asp-action="EditMaintenance"
                            asp-route-maintenanceID="@eachMaintenance.MID">
                             <i class="bi bi-pencil-square"></i>
-
-                    </a>
-                        
+                        </a>
                     </td>
                 }
             </tr>
