@@ -17,14 +17,19 @@ namespace SP24MVCGroup01.Controllers
             this.iMaintenanceRepo = maintenanceRepo;
             this.iAppUserRepo = appUserRepo;
         }
-        public IActionResult ListAllMaintenance()
+        public IActionResult ListAllMaintenance(MaintenanceViewModel viewModel)
         {
             List<Maintenance> maintenances = this.iMaintenanceRepo.ListAllMaintenance();
-            //if (viewModel.UpcomingMaintenance)
-            //{
-            //    maintenances = maintenances.Where(m => m.StartDate  >= DateTime.Today).ToList();
-            //}
-            return View(maintenances);
+            if (viewModel.UpcomingMaintenance)
+            {
+                maintenances = maintenances.Where(m => m.StartDate >= DateTime.Today).ToList();
+            }
+            MaintenanceViewModel model = new MaintenanceViewModel
+            {
+                UpcomingMaintenance = viewModel.UpcomingMaintenance,
+                Maintenances = maintenances
+            };
+            return View(model);
         }
 
 

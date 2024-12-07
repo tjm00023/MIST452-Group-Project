@@ -1,4 +1,5 @@
-﻿using System.ComponentModel.DataAnnotations;
+﻿using SP24ClassGroup01;
+using System.ComponentModel.DataAnnotations;
 
 namespace SP24MVCGroup01.ViewModel
 {
@@ -15,6 +16,9 @@ namespace SP24MVCGroup01.ViewModel
 
         [Required]
         public bool UpcomingMaintenance { get; set; }
+        public IEnumerable<Maintenance> Maintenances { get; set; }
+
+
 
     }
 }

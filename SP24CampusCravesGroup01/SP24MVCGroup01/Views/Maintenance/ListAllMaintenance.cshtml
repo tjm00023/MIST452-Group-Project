@@ -1,4 +1,4 @@
-﻿@model IEnumerable<Maintenance>
+﻿@model MaintenanceViewModel
 @{
     ViewData["Title"] = "List All Maintenance";
 }
@@ -20,20 +20,23 @@
     </thead>
 
     <br />
-    <div class="row">
-        <div class="col-md-1">
-            <button type="submit" class="btn btn-primary">Search</button>
-        </div>
-        <div class="col-md-3">
-            <div class="form-group">
-                <input class="form-check-input" type="checkbox" />
-                <label class="control-label">Show Only Upcoming Maintenance</label>
+    <form asp-action="ListAllMaintenance" method="post">
+        <div class="row">
+            <div class="col-md-1">
+                <button type="submit" class="btn btn-primary">Search</button>
+            </div>
+            <div class="col-md-3">
+                <div class="form-group">
+                    <input asp-for="UpcomingMaintenance" class="form-check-input" type="checkbox" />
+                    <label asp-for="UpcomingMaintenance" class="control-label">Show Only Upcoming Maintenance</label>
+                </div>
             </div>
         </div>
-    </div>
+    </form>
+
 
     <tbody>
-        @foreach (Maintenance eachMaintenance in Model)
+        @foreach (Maintenance eachMaintenance in Model.Maintenances)
         {
             <tr>
                 <td> @eachMaintenance.MID</td>
