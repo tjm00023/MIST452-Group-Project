@@ -3,57 +3,61 @@
     ViewData["Title"] = "List All Maintenance";
 }
 
-<h1>List All Maintenance</h1>
+<div class="container mt-5">
+    <h1 class="text-primary font-weight-bold mb-4">List All Maintenance</h1>
 
-<table class="table table-bordered table-striped">
-    <thead>
-        <tr>
-            <th>Maintenance ID</th>
-            <th>Start Date </th>
-            <th>End Date</th>
-            <th>App Admin</th>
-            @if (User.IsInRole("Administrator"))
-            {
-                <th>Actions</th>
-            }
-        </tr>
-    </thead>
-
-    <br />
-    <div class="row">
-        <div class="col-md-1">
-            <button type="submit" class="btn btn-primary">Search</button>
-        </div>
+   
+    <div class="row mb-3">
         <div class="col-md-3">
-            <div class="form-group">
-                <input class="form-check-input" type="checkbox" />
-                <label class="control-label">Show Only Upcoming Maintenance</label>
+            <div class="input-group">
+                <button type="submit" class="btn btn-primary w-100">Search</button>
+            </div>
+        </div>
+        <div class="col-md-6">
+            <div class="form-check">
+                <input class="form-check-input" type="checkbox" id="upcomingMaintenance" />
+                <label class="form-check-label" for="upcomingMaintenance">
+                    Show Only Upcoming Maintenance
+                </label>
             </div>
         </div>
     </div>
 
-    <tbody>
-        @foreach (Maintenance eachMaintenance in Model)
-        {
+   
+    <table class="table table-bordered table-striped">
+        <thead class="table-light">
             <tr>
-                <td> @eachMaintenance.MID</td>
-                <td> @eachMaintenance.StartDate</td>
-                <td> @eachMaintenance.EndDate</td>
-                <td> @eachMaintenance.AppAdmin.FullName</td>
+                <th>Maintenance ID</th>
+                <th>Start Date</th>
+                <th>End Date</th>
+                <th>App Admin</th>
                 @if (User.IsInRole("Administrator"))
                 {
-                    <td>
-                        <a class="btn btn-warning"
-                        asp-controller="Maintenance"
-                        asp-action="EditMaintenance"
-                           asp-route-maintenanceID="@eachMaintenance.MID">
-                            <i class="bi bi-pencil-square"></i>
-
-                    </a>
-                        
-                    </td>
+                    <th>Actions</th>
                 }
             </tr>
-        }
-    </tbody>
-</table>
+        </thead>
+        <tbody>
+            @foreach (Maintenance eachMaintenance in Model)
+            {
+                <tr>
+                    <td>@eachMaintenance.MID</td>
+                    <td>@eachMaintenance.StartDate</td>
+                    <td>@eachMaintenance.EndDate</td>
+                    <td>@eachMaintenance.AppAdmin.FullName</td>
+                    @if (User.IsInRole("Administrator"))
+                    {
+                        <td>
+                            <a class="btn btn-warning btn-sm"
+                               asp-controller="Maintenance"
+                               asp-action="EditMaintenance"
+                               asp-route-maintenanceID="@eachMaintenance.MID">
+                                <i class="bi bi-pencil-square"></i> Edit
+                            </a>
+                        </td>
+                    }
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>
