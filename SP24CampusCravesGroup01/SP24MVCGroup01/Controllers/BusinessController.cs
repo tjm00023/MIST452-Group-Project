@@ -85,7 +85,7 @@ namespace SP24MVCGroup01.Controllers
         {
             Business business = this.iBusinessRepo.FindBusiness(businessID);
             this.iBusinessRepo.DeleteBusiness(business);
-            return RedirectToAction("SearchBusiness");
+            return RedirectToAction("SearchBusinesses");
         }
 
         //ADD BUSINESS
