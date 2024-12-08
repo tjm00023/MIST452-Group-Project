@@ -26,7 +26,7 @@ namespace SP24MVCGroup01.ViewModel
 
         [Required]
         public string? Country { get; set; }
-        [Required]
+
         public string? AddressName { get; }
         
         public string? PhoneNumber { get; set; }
