@@ -1,63 +1,58 @@
-﻿@model SearchBusinessViewModel 
+﻿@model SearchBusinessViewModel
+
 @{
-    ViewData["Title"] = "DeleteBusiness";
+    ViewData["Title"] = "Delete Business";
 }
 
-<h1>Delete Business</h1>
+<h1 class="text-center">Delete Business</h1>
 
-<h3> Are you sure you want to delete the following Business?</h3>
+<div class="container mt-4">
+    <h3 class="text-danger text-center">Are you sure you want to delete the following business?</h3>
 
-<div asp-validation-summary="All" class="text-danger"></div>
+    <form asp-controller="Business" asp-action="DeleteBusiness" method="post" class="mt-4">
+        <input asp-for="BusinessID" type="hidden" />
 
-<form asp-controller="Business" asp-action="DeleteBusiness" method="post">
-    <input asp-for="BusinessID" type="hidden" />
-    @*<div class="row">
-        <div class="form-group col-md-6">
-            <label class="control-label">Business</label>
-            <select class="form-control" asp-for="BusinessID"
-                    asp-items="ViewBag.AllBusiness" readonly style="pointer-events: none;">
-                <option value=null>Select Business</option>
-            </select>
-        </div>*@
-
-    </div>
-    <div class="form-group col-md-12">
-        <label class="control-label">Business Name</label>
-        <input class="form-control" asp-for="BusinessName" readonly />
-    </div>
-    <div class="row">
-        
-        <div class="form-group col-md-6">
-            <label class="control-label">Business Address</label>
-            <input class="form-control" asp-for="AddressName" readonly />
+        <div class="form-group">
+            <label asp-for="BusinessName" class="font-weight-bold">Business Name</label>
+            <input class="form-control" asp-for="BusinessName" readonly />
         </div>
 
-
-        <div class="form-group col-md-6">
-            <label class="control-label">Business Menu</label>
-            <input class="form-control" asp-for="Menus" readonly />
-        </div>
-    </div>
-    <div class="row">
-
-        <div class="form-group col-md-6">
-            <label class="control-label">Business Schedule</label>
-            <input class="form-control" asp-for="BusinessSchedules" readonly />
-        </div>
-
-        <div class="form-group col-md-6">
-            <label class="control-label">Business Admins</label>
-            <input class="form-control" asp-for="BusinessAdmins" readonly />
+        <div class="row">
+            <div class="col-md-6">
+                <div class="form-group">
+                    <label asp-for="AddressName" class="font-weight-bold">Business Address</label>
+                    <input class="form-control" asp-for="AddressName" readonly />
+                </div>
+            </div>
+            <div class="col-md-6">
+                <div class="form-group">
+                    <label asp-for="Menus" class="font-weight-bold">Business Menu</label>
+                    <input class="form-control" asp-for="Menus" readonly />
+                </div>
+            </div>
         </div>
 
-    </div>
+        <div class="row">
+            <div class="col-md-6">
+                <div class="form-group">
+                    <label asp-for="BusinessSchedules" class="font-weight-bold">Business Schedule</label>
+                    <input class="form-control" asp-for="BusinessSchedules" readonly />
+                </div>
+            </div>
+            <div class="col-md-6">
+                <div class="form-group">
+                    <label asp-for="BusinessAdmins" class="font-weight-bold">Business Admins</label>
+                    <input class="form-control" asp-for="BusinessAdmins" readonly />
+                </div>
+            </div>
+        </div>
 
-    <br />
-    <div>
-        <button type="submit" class="btn btn-danger">Delete Business</button>
-    </div>
+        <div class="text-center mt-4">
+            <button type="submit" class="btn btn-danger btn-lg">Delete Business</button>
+        </div>
+    </form>
+</div>
 
-</form>
 
 
 
