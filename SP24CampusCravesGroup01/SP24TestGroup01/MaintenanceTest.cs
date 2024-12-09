@@ -40,15 +40,13 @@ namespace SP24TestGroup01
             List<Maintenance> maintenances = CreateMockMaintenances();
             this.mockMaintenanceRepo.Setup(m => m.ListAllMaintenance()).Returns(maintenances);
 
-
             //Act - Calling the functionality
             ViewResult result = this.controller.ListAllMaintenance() as ViewResult;
-            List<Maintenance> resultMaintenances = result.Model as List<Maintenance>;
+            MaintenanceViewModel resultMaintenances = result.Model as MaintenanceViewModel;
 
             //Assert - Compare Expected vs Actual
 
-            Assert.Equal(maintenances.Count, resultMaintenances.Count);
-
+            Assert.Equal(maintenances.Count, resultMaintenances.Maintenances.Count);
         }
 
 
