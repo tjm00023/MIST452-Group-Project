@@ -42,7 +42,8 @@
                 <td> @eachMaintenance.MID</td>
                 <td> @eachMaintenance.StartDate</td>
                 <td> @eachMaintenance.EndDate</td>
-                <td> @eachMaintenance.AppAdmin.FullName || AppUser.FullName</td>
+                <td>@(eachMaintenance.AppAdmin.FullName)</td>
+
                 @if (User.IsInRole("Administrator") || User.IsInRole("AppAdmin"))
                 {
                     <td>

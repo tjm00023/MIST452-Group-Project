@@ -22,7 +22,7 @@ namespace SP24MVCGroup01.Models
 
         public List<Maintenance> ListAllMaintenance()
         {
-            return this.database.Maintenance.Include(m => m.AppAdmin).ToList();
+            return this.database.Maintenance.Include(m => m.AppAdmin).ThenInclude(a => a.FullName).ToList();
         }
 
         public void EditMaintenance(Maintenance maintenance)
