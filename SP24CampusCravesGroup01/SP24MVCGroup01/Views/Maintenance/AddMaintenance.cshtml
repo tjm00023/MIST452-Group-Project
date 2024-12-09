@@ -1,29 +1,21 @@
 ﻿@model MaintenanceViewModel
 @{
-    ViewData["Title"] = "Add Maintenance";
+    ViewData["Title"] = "AddMaintenance";
 }
 
-<div class="container mt-4">
-    <h1 class="text-primary mb-4">Add Maintenance</h1>
+<h1>Add Maintenance</h1>
 
-    <form asp-controller="Maintenance" asp-action="AddMaintenance" method="post">
-        
-        <div class="form-group mb-3">
-            <label class="control-label" for="StartDate">Start Date / Time</label>
-            <input id="StartDate" class="form-control" asp-for="StartDate" type="datetime-local" />
-            <span asp-validation-for="StartDate" class="text-danger"></span>
-        </div>
-
-   
-        <div class="form-group mb-3">
-            <label class="control-label" for="EndDate">End Date / Time</label>
-            <input id="EndDate" class="form-control" asp-for="EndDate" type="datetime-local" />
-            <span asp-validation-for="EndDate" class="text-danger"></span>
-        </div>
-
-        
-        <div class="d-flex justify-content-end mt-4">
-            <button type="submit" class="btn btn-success">Add Maintenance</button>
-        </div>
-    </form>
-</div>
+<form asp-controller="Maintenance" asp-action="AddMaintenance" method="post">
+    <div class="form-group col-md-4">
+        <label class="control-label">Start Date / Time</label>
+        <input class="form-control" asp-for="StartDate" />
+    </div>
+    <div class="form-group col-md-4">
+        <label class="control-label">End Date / Time</label>
+        <input class="form-control" asp-for="EndDate" />
+    </div>
+    <br />
+    <div>
+        <button type="submit" class="btn btn-success">Add Maintenance</button>
+    </div>
+</form>
