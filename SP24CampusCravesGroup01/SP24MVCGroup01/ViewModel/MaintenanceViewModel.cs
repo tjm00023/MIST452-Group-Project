@@ -16,7 +16,7 @@ namespace SP24MVCGroup01.ViewModel
 
         [Required]
         public bool UpcomingMaintenance { get; set; }
-        public List<Maintenance> Maintenances { get; set; }
+        public List<Maintenance>? Maintenances { get; set; }
 
 
 
