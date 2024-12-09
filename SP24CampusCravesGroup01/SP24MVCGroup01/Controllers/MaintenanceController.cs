@@ -47,7 +47,8 @@ namespace SP24MVCGroup01.Controllers
         }
 
         [HttpGet]
-        [Authorize(Roles = "Administrator")]
+        [Authorize(Roles = "Administrator,AppAdmin")]
+
         public IActionResult AddMaintenance()
         {
             MaintenanceViewModel viewModel = new MaintenanceViewModel();
@@ -58,7 +59,8 @@ namespace SP24MVCGroup01.Controllers
 
         //BUTTON
         [HttpPost]
-        [Authorize(Roles = "Administrator")]
+        [Authorize(Roles = "Administrator,AppAdmin")]
+
         public IActionResult AddMaintenance(MaintenanceViewModel viewModel)
         {
             if (ModelState.IsValid)
