@@ -5,6 +5,22 @@
 
 <h1>List All Maintenance</h1>
 
+<form asp-action="ListAllMaintenance" method="post">
+    <div class="row">
+        <div class="col-md-1">
+            <button type="submit" class="btn btn-primary">Search</button>
+        </div>
+        <div class="col-md-3">
+            <div class="form-group">
+                <input asp-for="UpcomingMaintenance" class="form-check-input" type="checkbox" />
+                <label asp-for="UpcomingMaintenance" class="control-label">Show Only Upcoming Maintenance</label>
+            </div>
+        </div>
+    </div>
+</form>
+
+<br/>
+
 <table class="table table-bordered table-striped">
     <thead>
         <tr>
@@ -18,22 +34,6 @@
             }
         </tr>
     </thead>
-
-    <br />
-    <form asp-action="ListAllMaintenance" method="post">
-        <div class="row">
-            <div class="col-md-1">
-                <button type="submit" class="btn btn-primary">Search</button>
-            </div>
-            <div class="col-md-3">
-                <div class="form-group">
-                    <input asp-for="UpcomingMaintenance" class="form-check-input" type="checkbox" />
-                    <label asp-for="UpcomingMaintenance" class="control-label">Show Only Upcoming Maintenance</label>
-                </div>
-            </div>
-        </div>
-    </form>
-
 
     <tbody>
         @foreach (Maintenance eachMaintenance in Model.Maintenances)

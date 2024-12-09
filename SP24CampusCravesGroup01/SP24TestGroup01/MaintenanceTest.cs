@@ -40,17 +40,29 @@ namespace SP24TestGroup01
             List<Maintenance> maintenances = CreateMockMaintenances();
             this.mockMaintenanceRepo.Setup(m => m.ListAllMaintenance()).Returns(maintenances);
 
-
             //Act - Calling the functionality
             ViewResult result = this.controller.ListAllMaintenance() as ViewResult;
-            List<Maintenance> resultMaintenances = result.Model as List<Maintenance>;
+            MaintenanceViewModel resultMaintenances = result.Model as MaintenanceViewModel;
 
             //Assert - Compare Expected vs Actual
-
-            Assert.Equal(maintenances.Count, resultMaintenances.Count);
-
+            
+            Assert.Equal(maintenances.Count, resultMaintenances.Maintenances.Count);
         }
+        [Fact]
+        public void ShouldShowUpcomingMaintenance()
+        {
+            //Arrange
+            MaintenanceViewModel viewModel = new MaintenanceViewModel();
+            List<Maintenance> maintenances = CreateMockMaintenances();
+            this.mockMaintenanceRepo.Setup(m => m.ListAllMaintenance()).Returns(maintenances);
+            viewModel.UpcomingMaintenance = true;   
+            //Act
+            this.controller.ListAllMaintenance(viewModel);
 
+
+            //Assert
+            Assert.Equal(1, viewModel.Maintenances.Count);
+        }
 
 
         public List<Maintenance> CreateMockMaintenances()
@@ -60,7 +72,7 @@ namespace SP24TestGroup01
             Maintenance maintenance = new Maintenance( new DateTime(2024, 10, 12, 6, 24, 0),new DateTime(2024, 11, 13, 5, 20, 0), "1");
             maintenances.Add(maintenance);
 
-            maintenance = new Maintenance(new DateTime(2024, 9, 7, 6, 25, 0), new DateTime(2024, 5, 29, 8, 30, 0), "1");
+            maintenance = new Maintenance(new DateTime(2025, 9, 7, 6, 25, 0), new DateTime(2025, 5, 29, 8, 30, 0), "1");
 
             maintenances.Add(maintenance);
 
