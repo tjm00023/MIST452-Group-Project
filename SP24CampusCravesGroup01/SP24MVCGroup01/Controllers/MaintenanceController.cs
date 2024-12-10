@@ -91,7 +91,7 @@ namespace SP24MVCGroup01.Controllers
         }
 
         [HttpGet]
-        [Authorize(Roles = "Administrator")]
+        [Authorize(Roles = "Administrator,AppAdmin")]
         public IActionResult EditMaintenance(int maintenanceID)
         {
             Maintenance maintenance = this.iMaintenanceRepo.FindMaintenance(maintenanceID);
@@ -106,7 +106,7 @@ namespace SP24MVCGroup01.Controllers
         }
 
         [HttpPost]
-        [Authorize(Roles = "Administrator")]
+        [Authorize(Roles = "Administrator,AppAdmin")]
         public IActionResult EditMaintenance(MaintenanceViewModel viewModel)
         {
             string appUserId = this.iAppUserRepo.GetAppUserId();
