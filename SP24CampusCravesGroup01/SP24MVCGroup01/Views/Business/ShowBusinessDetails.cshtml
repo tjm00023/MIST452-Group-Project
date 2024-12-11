@@ -53,11 +53,36 @@
     </div>
     <div class="col-md-6">
         <h2>Address</h2>
-        
-        @*<p>@Model.PNumber</p>*@
+        <div class="d-flex justify-content-between align-items-center">
+            <p style="font-size: 19px;">@Model.Address.AddressName</p>
+            <div>
+                <!-- Dropdown for Navigation Apps -->
+                <div class="dropdown d-inline-block me-2">
+                    <button class="btn btn-secondary dropdown-toggle" type="button" id="navigationDropdown" data-bs-toggle="dropdown" aria-expanded="false">
+                        Navigate Here
+                    </button>
+                    <ul class="dropdown-menu" aria-labelledby="navigationDropdown">
+                        <li><a class="dropdown-item" href="https://maps.apple.com/?q=@Model.Address.AddressName" target="_blank">Apple Maps</a></li>
+                        <li><a class="dropdown-item" href="https://www.google.com/maps?q=@Model.Address.AddressName" target="_blank">Google Maps</a></li>
+                        <li><a class="dropdown-item" href="https://waze.com/ul?q=@Model.Address.AddressName" target="_blank">Waze</a></li>
+                    </ul>
+                </div>
+
+                <!-- Dropdown for Ride-Sharing Services -->
+                <div class="dropdown d-inline-block">
+                    <button class="btn btn-secondary dropdown-toggle" type="button" id="rideShareDropdown" data-bs-toggle="dropdown" aria-expanded="false">
+                        Get a Ride
+                    </button>
+                    <ul class="dropdown-menu" aria-labelledby="rideShareDropdown">
+                        <li><a class="dropdown-item" href="https://m.uber.com/ul/?action=setPickup&dropoff[formatted_address]=@Model.Address.AddressName" target="_blank">Uber</a></li>
+                        <li><a class="dropdown-item" href="https://ride.lyft.com/?destination=@Model.Address.AddressName" target="_blank">Lyft</a></li>
+                    </ul>
+                </div>
+            </div>
+        </div>
         <div id="map" style="height: 300px;"></div>
-        <p style="font-size: 19px;">@Model.Address.AddressName</p>
     </div>
+
 </div>
 
 <br />
