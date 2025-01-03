@@ -10,27 +10,31 @@ namespace SP24ClassGroup01
 {
     public class Business
     {
-        [Key] 
+        [Key]
         public int BusinessID { get; set; }
 
         [Required]
         public string BusinessName { get; set; }
+        //[Required]
+        //public string PNumber { get; set; }
 
-        [NotMapped]
+        
         public List<Menu> Menus { get; set; } = new List<Menu>();
-        [NotMapped]
-        public List<BusinessSchedule> BusinessSchedules { get; set; } = new List<BusinessSchedule> ();
-        [NotMapped]
-        public List<BusinessAdmin> BusinessAdmins { get; set; } = new List<BusinessAdmin> ();
+
+        
+        public List<BusinessSchedule> BusinessSchedules { get; set; } = new List<BusinessSchedule>();
+        
+        public List<BusinessAdmin> BusinessAdmins { get; set; } = new List<BusinessAdmin>();
         //Foreign Key
         [Required]
         public int AID { get; set; }
         [ForeignKey(nameof(AID))]
         public Address Address { get; set; }
 
-        public Business(string businessName, int aID)
+        public Business(string businessName, /*string phoneNumber,*/ int aID)
         {
             this.BusinessName = businessName;
+            //this.PNumber = phoneNumber;
             this.AID = aID;
             this.Menus = new List<Menu>();
             this.BusinessSchedules = new List<BusinessSchedule>();
@@ -38,7 +42,8 @@ namespace SP24ClassGroup01
         }
         public Business()
         {
-            
+
         }
+
     }
 }

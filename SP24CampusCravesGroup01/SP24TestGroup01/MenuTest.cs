@@ -1,0 +1,94 @@
+﻿using Microsoft.AspNetCore.Http;
+using Moq;
+using SP24ClassGroup01;
+using SP24MVCGroup01.Models;
+using SP24MVCGroup01.Models.Controllers;
+using SP24MVCGroup01.ViewModel;
+using System;
+using System.Collections.Generic;
+using System.ComponentModel.DataAnnotations;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+
+namespace SP24TestGroup01
+{
+    public class MenuTest
+    {
+        private Mock<IMenuRepo> mockMenuRepo;
+        private Mock<IBusinessRepo> mockBusinessRepo;
+        private MenuController controller;
+
+        public MenuTest()
+        {
+            this.mockMenuRepo = new Mock<IMenuRepo>();
+            this.mockBusinessRepo = new Mock<IBusinessRepo>();
+            this.controller = new MenuController(mockMenuRepo.Object, mockBusinessRepo.Object);
+        }
+
+        [Fact]
+        public void ShouldAddMenu()
+        {
+            //Arrange
+            MenuViewModel viewModel = new MenuViewModel();
+            viewModel.MenuName = "Test";
+            
+            viewModel.BusinessID = 1;
+
+            //This is 100% ChatGPT helping here
+            var fileMock = new Mock<IFormFile>();
+            var content = "Fake image content";
+            var fileName = "test.png";
+            var ms = new MemoryStream(Encoding.UTF8.GetBytes(content));
+            fileMock.Setup(_ => _.OpenReadStream()).Returns(ms);
+            fileMock.Setup(_ => _.FileName).Returns(fileName);
+            fileMock.Setup(_ => _.Length).Returns(ms.Length);
+            viewModel.MenuImage = fileMock.Object;
+
+            Menu newMenu = null;
+            this.mockMenuRepo.Setup(m => m.AddMenu(It.IsAny<Menu>())).Returns(1).Callback<Menu>(m => newMenu = m);
+
+            //Act
+            this.controller.AddMenu(viewModel);
+
+            //Assert
+            this.mockMenuRepo.Verify(m => m.AddMenu(It.IsAny<Menu>()), Times.Once);
+        }
+        [Fact]
+        public void ShouldNotAddMenuBecauseViewModelInvalid()
+        {
+            //Arrange
+            MenuViewModel viewModel = new MenuViewModel();
+            viewModel.MenuName= "Test";
+            
+            viewModel.BusinessID = 1;
+            Menu newMenu = null;
+            this.mockMenuRepo.Setup(m => m.AddMenu(It.IsAny<Menu>())).Returns(1).Callback<Menu>(m => newMenu = m);
+            string expectedError = "Menu Picture is required";
+
+            //Act
+            //this.controller.AddMenu(viewModel);
+            List<ValidationResult> result = new List<ValidationResult>();
+            bool valid = Validator.TryValidateObject(viewModel, new ValidationContext(viewModel), result);
+
+            //Assert
+            //this.mockMenuRepo.Verify(m => m.AddMenu(It.IsAny<Menu>()), Times.Never());
+            Assert.False(valid);
+            Assert.Equal(expectedError, result[0].ErrorMessage);
+        }
+        [Fact]
+        public void ShouldDeleteMenu()
+        {
+            //Arrange
+            int menuID = 1;
+            Menu menu = new Menu("test", 1);
+            this.mockMenuRepo.Setup(m => m.FindMenu(menuID)).Returns(menu);
+
+            //Act
+            this.controller.DeleteMenu(menuID);
+
+            //Assert
+            this.mockMenuRepo.Verify(m => m.DeleteMenu(menu), Times.Once);
+        }
+    }
+}

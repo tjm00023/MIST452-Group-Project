@@ -1,0 +1,59 @@
+﻿@model SearchBusinessViewModel
+
+@{
+    ViewData["Title"] = "Delete Business";
+}
+
+<h1 class="text-center">Delete Business</h1>
+
+<div class="container mt-4">
+    <h3 class="text-danger text-center">Are you sure you want to delete the following business?</h3>
+
+    <form asp-controller="Business" asp-action="DeleteBusiness" method="post" class="mt-4">
+        <input asp-for="BusinessID" type="hidden" />
+
+        <div class="form-group">
+            <label asp-for="BusinessName" class="font-weight-bold">Business Name</label>
+            <input class="form-control" asp-for="BusinessName" readonly />
+        </div>
+
+        <div class="row">
+            <div class="col-md-6">
+                <div class="form-group">
+                    <label asp-for="AddressName" class="font-weight-bold">Business Address</label>
+                    <input class="form-control" asp-for="AddressName" readonly />
+                </div>
+            </div>
+            <div class="col-md-6">
+                <div class="form-group">
+                    <label asp-for="Menus" class="font-weight-bold">Business Menu</label>
+                    <input class="form-control" asp-for="Menus" readonly />
+                </div>
+            </div>
+        </div>
+
+        <div class="row">
+            <div class="col-md-6">
+                <div class="form-group">
+                    <label asp-for="BusinessSchedules" class="font-weight-bold">Business Schedule</label>
+                    <input class="form-control" asp-for="BusinessSchedules" readonly />
+                </div>
+            </div>
+            <div class="col-md-6">
+                <div class="form-group">
+                    <label asp-for="BusinessAdmins" class="font-weight-bold">Business Admins</label>
+                    <input class="form-control" asp-for="BusinessAdmins" readonly />
+                </div>
+            </div>
+        </div>
+
+        <div class="text-center mt-4">
+            <button type="submit" class="btn btn-danger btn-lg">Delete Business</button>
+        </div>
+    </form>
+</div>
+
+
+
+
+

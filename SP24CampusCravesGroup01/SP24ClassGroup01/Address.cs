@@ -32,7 +32,12 @@ namespace SP24ClassGroup01
 				return this.Street + ", " + this.City + ", " + this.State + " " + this.Zip + " " + this.Country;
 			} }
 
-		public List<CollegeStudent> CollegeStudents { get; set; } = new List<CollegeStudent>();
+        public Address()
+        {
+			
+        }
+
+        public List<CollegeStudent> CollegeStudents { get; set; } = new List<CollegeStudent>();
 		public List<Business> Businesses { get; set; } = new List<Business>();
 		public Address(string street, string city, string state, string zip, string country)
 		{
@@ -42,7 +47,7 @@ namespace SP24ClassGroup01
 			this.Zip = zip;
 			this.Country = country;
 		}
-		
+
 
     }
 }

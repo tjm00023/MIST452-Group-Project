@@ -1,0 +1,22 @@
+﻿@model MenuViewModel
+@{
+    ViewData["Title"] = "Delete Menu";
+}
+
+<h1>Delete Menu</h1>
+
+<form asp-controller="Menu" asp-action="DeleteMenu">
+    <input type="hidden" asp-for="BusinessID" />
+    <input type="hidden" asp-for="MenuID" />
+    <br/>
+    <div class="form-group">
+        <label class="control-label">Menu Name</label>
+        <input class="form-control" asp-for="MenuName" readonly/>
+    </div>
+    <br/>
+    <div>
+        <img src="@Model.MenuBase64" width="300px" height="300px"/>
+    </div>
+    <br/>
+    <button type="submit" class="btn btn-danger">Delete Menu</button>
+</form>

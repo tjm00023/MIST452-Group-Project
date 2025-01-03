@@ -1,0 +1,230 @@
+﻿@model Business
+@{
+    ViewData["Title"] = "Show Business Details";
+}
+
+<h1>Business Details: @Model.BusinessName</h1>
+
+<br/>
+
+<div class="row">
+    <div class="col-md-6">
+        <h2>Business Schedule</h2>
+        <table class="table table-bordered table-striped">
+            <thead>
+                <tr>
+                    <th>Day</th>
+                    <th>Open Time</th>
+                    <th>Close Time</th>
+                    <th>Open / Closed</th>
+                    @if (User.IsInRole("Administrator"))
+                    {
+                        <th>Edit</th>
+                    }
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (BusinessSchedule schedule in Model.BusinessSchedules)
+                {
+                    <tr>
+                        <td>@schedule.DayOfWeek</td>
+                        <td>@schedule.OpenTime</td>
+                        <td>@schedule.CloseTime</td>
+                        @if (schedule.IsClosed == true)
+                        {
+                            <td>Closed</td>
+                        }
+                        else
+                        {
+                            <td>Open</td>
+                        }
+                        @if (User.IsInRole("Administrator"))
+                        {
+                            <td>
+                                <a class="btn btn-warning" asp-controller="BusinessSchedule" asp-action="EditBusinessSchedule" asp-route-businessScheduleID="@schedule.BSID">
+                                    <i class="bi bi-pencil-square"></i>
+                                </a>
+                            </td>
+                        }
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+    <div class="col-md-6">
+        <h2>Address</h2>
+        <div class="d-flex justify-content-between align-items-center">
+            <p style="font-size: 19px;">@Model.Address.AddressName</p>
+            <div>
+                <!-- Dropdown for Navigation Apps -->
+                <div class="dropdown d-inline-block me-2">
+                    <button class="btn btn-secondary dropdown-toggle" type="button" id="navigationDropdown" data-bs-toggle="dropdown" aria-expanded="false">
+                        Navigate Here
+                    </button>
+                    <ul class="dropdown-menu" aria-labelledby="navigationDropdown">
+                        <li><a class="dropdown-item" href="https://maps.apple.com/?q=@Model.Address.AddressName" target="_blank">Apple Maps</a></li>
+                        <li><a class="dropdown-item" href="https://www.google.com/maps?q=@Model.Address.AddressName" target="_blank">Google Maps</a></li>
+                        <li><a class="dropdown-item" href="https://waze.com/ul?q=@Model.Address.AddressName" target="_blank">Waze</a></li>
+                    </ul>
+                </div>
+
+                <!-- Dropdown for Ride-Sharing Services -->
+                <div class="dropdown d-inline-block">
+                    <button class="btn btn-secondary dropdown-toggle" type="button" id="rideShareDropdown" data-bs-toggle="dropdown" aria-expanded="false">
+                        Get a Ride
+                    </button>
+                    <ul class="dropdown-menu" aria-labelledby="rideShareDropdown">
+                        <li><a class="dropdown-item" href="https://m.uber.com/ul/?action=setPickup&dropoff[formatted_address]=@Model.Address.AddressName" target="_blank">Uber</a></li>
+                        <li><a class="dropdown-item" href="https://ride.lyft.com/?destination=@Model.Address.AddressName" target="_blank">Lyft</a></li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+        <div id="map" style="height: 300px;"></div>
+    </div>
+
+</div>
+
+<br />
+
+<div class="row">
+    <div class="col-md-6">
+        <h3>Menu(s)</h3>
+        <br />
+        @if (User.IsInRole("Administrator"))
+        {
+            <a class="btn btn-primary" asp-controller="Menu" asp-action="AddMenu" asp-route-businessId="@Model.BusinessID">
+                Add Menu
+            </a>
+            <br />
+        }
+        @if (Model.Menus == null || !Model.Menus.Any())
+        {
+            <p>No Menus Have Been Added Yet</p>
+        }
+        else
+        {
+            <div id="menuCarousel" class="carousel slide" data-bs-ride="carousel">
+                <div class="carousel-inner">
+                    @for (int i = 0; i < Model.Menus.Count; i++)
+                    {
+                        var menu = Model.Menus[i];
+                        <div class="carousel-item @(i == 0 ? "active" : "")">
+                            <h4>@menu.MenuName</h4>
+                            @if (menu.MenuBase64 != null)
+                            {
+                                <img src="@menu.MenuBase64" class="d-block w-100" style="height: 500px; object-fit: cover;" alt="@menu.MenuName" />
+                            }
+                            @if (User.IsInRole("Administrator"))
+                            {
+                                <div class="mt-3">
+                                    <a class="btn btn-danger"
+                                       asp-controller="Menu"
+                                       asp-action="ConfirmDeleteMenu"
+                                       asp-route-menuID="@menu.MenuID">
+                                        <i class="bi bi-trash"></i> Delete
+                                    </a>
+                                </div>
+                            }
+                        </div>
+                    }
+                </div>
+
+                <div class="menu-pagination text-center mt-2">
+                    <span id="menuCount">1 / @Model.Menus.Count</span>
+                </div>
+
+                @if (Model.Menus.Count > 1)
+                {
+                    <button class="carousel-control-prev" type="button" data-bs-target="#menuCarousel" data-bs-slide="prev">
+                        <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+                        <span class="visually-hidden">Previous</span>
+                    </button>
+                    <button class="carousel-control-next" type="button" data-bs-target="#menuCarousel" data-bs-slide="next">
+                        <span class="carousel-control-next-icon" aria-hidden="true"></span>
+                        <span class="visually-hidden">Next</span>
+                    </button>
+                }
+            </div>
+        }
+    </div>
+
+
+    <div class="col-md-6">
+        <h4>Account Owner(s) Details</h4>
+        <ul>
+            @foreach (var admin in Model.BusinessAdmins)
+            {
+                <li>
+                    Name: @admin.FullName<br />
+                    Email: @admin.Email<br />
+                    Phone: @admin.PhoneNumber
+                </li>
+            }
+        </ul>
+    </div>
+</div>
+
+
+
+<link rel="stylesheet" href="https://atlas.microsoft.com/sdk/css/atlas.min.css?api-version=2.0" />
+<script src="https://atlas.microsoft.com/sdk/js/atlas.min.js?api-version=2.0"></script>
+<script>
+    var map, datasource, line;
+    var businessMapMarker = @Html.Raw(ViewBag.businessMapMarker);
+    var map = new atlas.Map('map', {
+        center: [businessMapMarker.Longitude, businessMapMarker.Latitude],
+        zoom: 12,
+        view: 'Auto',
+        authOptions: {
+            authType: 'subscriptionKey',
+            subscriptionKey: 'REDACTED_AZURE_MAPS'
+        }
+    });
+    map.events.add('ready', function () {
+        //Create a data source and add it to the map
+        datasource = new atlas.source.DataSource();
+        map.sources.add(datasource);
+
+        
+        var marker = new atlas.HtmlMarker({
+            position: [businessMapMarker.Longitude, businessMapMarker.Latitude],
+            htmlContent: `<div style="padding: 5px; background-color: ${businessMapMarker.Color}; border-radius: 5px; max-width: 150px; text-align: center; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">
+                        <span style="color: white; font-size: 14px;">${businessMapMarker.Label}</span>
+                      </div>`
+        })
+        map.markers.add(marker);
+    })
+</script>
+
+<style>
+    .carousel-control-prev,
+    .carousel-control-next {
+        z-index: 1; /* Lower the z-index of carousel controls */
+    }
+
+    .btn-danger {
+        position: relative;
+        z-index: 2; /* Ensure delete button appears above carousel controls */
+    }
+
+    /* Optional: Add margin to avoid overlap */
+    .carousel-item .btn-danger {
+        margin-top: 20px; /* Adjust spacing between the image and delete button */
+    }
+</style>
+
+<script>
+    document.addEventListener('DOMContentLoaded', function () {
+        const carousel = document.getElementById('menuCarousel');
+        const menuCountElement = document.getElementById('menuCount');
+
+        if (carousel) {
+            carousel.addEventListener('slid.bs.carousel', function (event) {
+                const activeIndex = event.to + 1; // Bootstrap event gives zero-based index
+                const totalMenus = @Model.Menus.Count;
+                menuCountElement.textContent = `${activeIndex} / ${totalMenus}`;
+            });
+        }
+    });
+</script>

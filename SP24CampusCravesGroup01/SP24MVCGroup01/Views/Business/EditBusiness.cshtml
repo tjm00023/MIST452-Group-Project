@@ -1,0 +1,66 @@
+﻿@model BusinessViewModel
+@{
+    ViewData["Title"] = "EditBusiness";
+}
+
+<h1>Edit Business</h1>
+
+<div asp-validation-summary="All" class="text-danger"></div>
+
+<form asp-controller="Business" asp-action="EditBusiness" method="post">
+    <input type="hidden" asp-for="BusinessID" />
+        <div class="row">
+            <div class="form-group col-md-6">
+                <label class="control-label">Business Name</label>
+                <input class="form-control" asp-for="BusinessName" />
+                <span asp-validation-for="BusinessName" class="text-danger"></span>
+            </div>
+        </div>
+
+    <br />
+
+    <h3>Change your business address below:</h3>
+
+    <div class="row">
+        <div class="form-group col-md-6">
+            <label class="control-label">Street</label>
+            <input class="form-control" asp-for="Street" />
+            <span asp-validation-for="Street" class="text-danger"></span>
+
+            <label class="control-label">City</label>
+            <input class="form-control" asp-for="City" />
+            <span asp-validation-for="City" class="text-danger"></span>
+
+            <label class="control-label">State</label>
+            <input class="form-control" asp-for="State" />
+            <span asp-validation-for="State" class="text-danger"></span>
+
+            <label class="control-label">Zip</label>
+            <input class="form-control" asp-for="Zip" />
+            <span asp-validation-for="Zip" class="text-danger"></span>
+
+            <label class="control-label">Country</label>
+            <input class="form-control" asp-for="Country" />
+            <span asp-validation-for="Country" class="text-danger"></span>
+
+        </div>
+    </div>
+
+    <br />
+
+   @*  <h3>Change your business phone number below:</h3>
+
+    <div class="row">
+        <div class="form-group col-md-6">
+            <label class="control-label">Phone Number</label>
+            <input class="form-control" asp-for="PhoneNumber" />
+            <span asp-validation-for="PhoneNumber" class="text-danger"></span>
+        </div>
+    </div> *@
+
+    <br/>
+
+    <div>
+        <button type="submit" class="btn btn-warning">Edit Business</button>
+    </div>
+</form>

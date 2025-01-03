@@ -7,65 +7,83 @@
 
 <form asp-controller="Business" asp-action="SearchBusinesses" method="post">
     <div class="row">
-        <div class="col-md-3">
+        <div class="col-md-4">
             <div class="form-group">
                 <label class="control-label">Business</label>
-                <input class="form-control" asp-for="BusinessName"/>
-            </div>
-        </div>
-        <div class="col-md-3">
-            <div class="form-group">
-                <label class="control-label">Address</label>
-                <input class="form-control" asp-for="AddressName"/>
+                <input class="form-control" asp-for="BusinessName" />
             </div>
         </div>
     </div>
-
-
-
-
+    <div class="row">
+        <div class="col-md-4">
+            <div class="form-group">
+                <label class="control-label">Address</label>
+                <input class="form-control" asp-for="AddressName" />
+            </div>
+        </div>
+    </div>
     <br />
     <div>
         <button type="submit" class="btn btn-primary">Search</button>
     </div>
-
-
 </form>
 
 @if (Model.SearchResult != null)
 {
-
-@if (Model.SearchResult.Any())
+    @if (Model.SearchResult.Any())
     {
-<br />
-<hr />
-<br />
-<table class="table table-bordered table-striped">
-    <thead>
-        <tr>
-            <th>Business ID</th>
-            <th>Business Name</th>
-            <th>Address</th>
-        </tr>
-    </thead>
-    <tbody>
-   
-        @foreach (var business in Model.SearchResult)
+        <br />
+        <br />
+        <br />
+        <table class="table table-bordered table-striped">
+            <thead>
+                <tr>
+                    <th>Business ID</th>
+                    <th>Business Name</th>
+                    <th>Address</th>
+                    <th>Details</th>
+                    @if (User.IsInRole("Administrator"))
+                    {
+                        <th>Actions</th>
+                    }
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var business in Model.SearchResult)
                 {
-        <tr>
-          
-            <td>@business.BusinessID</td>
-            <td>@business.BusinessName</td>
-            <td>@business.Address.AddressName</td>
-        </tr>
+                    <tr>
+                        <td>@business.BusinessID</td>
+                        <td>@business.BusinessName</td>
+                        <td>@business.Address.AddressName</td>
+                        <td>
+                            <a class="btn btn-primary" asp-controller="Business" asp-action="ShowBusinessDetails" asp-route-businessID="@business.BusinessID">
+                                <i class="bi bi-three-dots"></i>
+                            </a>
+                        </td>
+                        @if (User.IsInRole("Administrator"))
+                        {
+                            <td>
+                                <a class="btn btn-warning"
+                                   asp-controller="Business"
+                                   asp-action="EditBusiness"
+                                   asp-route-businessID="@business.BusinessID">
+                                    <i class="bi bi-pencil-square"></i>
+                                </a>
+                                <a class="btn btn-danger"
+                                   asp-controller="Business"
+                                   asp-action="ConfirmDeleteBusiness"
+                                   asp-route-businessID="@business.BusinessID">
+                                    <i class="bi bi-trash"></i>
+                                </a>
+                            </td>
+                        }
+                    </tr>
                 }
-    </tbody>
-</table>
+            </tbody>
+        </table>
     }
     else
     {
-<p>The search returned no results!</p>
-
+        <p>The search returned no results!</p>
     }
-
-    }
+}

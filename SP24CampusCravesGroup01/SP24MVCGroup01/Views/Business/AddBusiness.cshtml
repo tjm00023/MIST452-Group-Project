@@ -1,0 +1,65 @@
+﻿@model BusinessViewModel
+@{
+    ViewData["Title"] = "AddBusiness";
+}
+
+<h1>Add Business</h1>
+
+<div asp-validation-summary="All" class="text-danger"></div>
+
+<form asp-controller="Business" asp-action="AddBusiness" method="post">
+    <div class="row">
+        <div class="form-group col-md-6">
+            <label class="control-label">Business Name</label>
+            <input class="form-control" asp-for="BusinessName"/>
+            <span asp-validation-for="BusinessName" class="text-danger"></span>
+        </div>
+    </div>
+
+    <br/>
+
+    <h3>Please enter your business address below:</h3>
+
+    <div class="row">
+        <div class="form-group col-md-6">
+            <label class="control-label">Street</label>
+            <input class="form-control" asp-for="Street" />
+            <span asp-validation-for="Street" class="text-danger"></span>
+
+            <label class="control-label">City</label>
+            <input class="form-control" asp-for="City" />
+            <span asp-validation-for="City" class="text-danger"></span>
+
+            <label class="control-label">State</label>
+            <input class="form-control" asp-for="State" />
+            <span asp-validation-for="State" class="text-danger"></span>
+
+            <label class="control-label">Zip</label>
+            <input class="form-control" asp-for="Zip" />
+            <span asp-validation-for="Zip" class="text-danger"></span>
+
+            <label class="control-label">Country</label>
+            <input class="form-control" asp-for="Country" />
+            <span asp-validation-for="Country" class="text-danger"></span>
+
+        </div>
+    </div>
+
+    <br/>
+
+    @* <h3>Please enter your business phone number below:</h3>
+
+    <div class="row">
+        <div class ="form-group col-md-6">
+            <label class="control-label">Phone Number</label>
+            <input class="form-control" asp-for="PhoneNumber" />
+            <span asp-validation-for="PhoneNumber" class="text-danger"></span>
+        </div>
+    </div> *@
+    
+    <br/>
+
+    <div>
+        <button type="submit" class="btn btn-success">Add Business</button>
+    </div>
+</form>
