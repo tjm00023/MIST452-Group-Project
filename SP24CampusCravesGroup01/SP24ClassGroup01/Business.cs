@@ -18,18 +18,24 @@ namespace SP24ClassGroup01
         //[Required]
         //public string PNumber { get; set; }
 
-        
+        //Lists
         public List<Menu> Menus { get; set; } = new List<Menu>();
-
         
         public List<BusinessSchedule> BusinessSchedules { get; set; } = new List<BusinessSchedule>();
         
         public List<BusinessAdmin> BusinessAdmins { get; set; } = new List<BusinessAdmin>();
-        //Foreign Key
+
+        //Address Foreign Key
         [Required]
         public int AID { get; set; }
         [ForeignKey(nameof(AID))]
         public Address Address { get; set; }
+
+        //Event Foreign Key
+        [Required]
+        public int EventID { get; set; }
+        [ForeignKey(nameof(EventID))]
+        public Event Event { get; set; }
 
         public Business(string businessName, /*string phoneNumber,*/ int aID)
         {
