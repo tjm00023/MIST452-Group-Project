@@ -25,6 +25,8 @@ namespace SP24ClassGroup01
         
         public List<BusinessAdmin> BusinessAdmins { get; set; } = new List<BusinessAdmin>();
 
+        public List<Promotion> Promotions { get; set; } = new List<Promotion>();
+
         //Address Foreign Key
         [Required]
         public int AID { get; set; }
@@ -37,14 +39,12 @@ namespace SP24ClassGroup01
         [ForeignKey(nameof(EventID))]
         public Event Event { get; set; }
 
-        public Business(string businessName, /*string phoneNumber,*/ int aID)
+        public Business(string businessName, /*string phoneNumber,*/ int aID, int eventID)
         {
             this.BusinessName = businessName;
             //this.PNumber = phoneNumber;
             this.AID = aID;
-            this.Menus = new List<Menu>();
-            this.BusinessSchedules = new List<BusinessSchedule>();
-            this.BusinessAdmins = new List<BusinessAdmin>();
+            this.EventID = eventID;
         }
         public Business()
         {

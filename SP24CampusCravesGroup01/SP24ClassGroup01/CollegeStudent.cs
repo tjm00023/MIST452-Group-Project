@@ -14,10 +14,14 @@ namespace SP24ClassGroup01
         public DateOnly DoB {  get; set; }
 
         //Foreign Key
-        [Required]
         public int AID { get; set; }
         [ForeignKey(nameof(AID))]
         public Address Address { get; set; }
+
+        //Foreign Key
+        public int CollegeID { get; set; }
+        [ForeignKey(nameof(CollegeID))]
+        public College College { get; set; }
 
         public CollegeStudent(DateOnly dob,int aID, string firstName, string lastName, string phoneNumber, string emailAddress, string password) :
             base(firstName, lastName, phoneNumber, emailAddress, password)
