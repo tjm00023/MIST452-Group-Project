@@ -185,231 +185,295 @@ namespace SP24MVCGroup01.Data
 
                 database.SaveChanges();
             }
-                //fix times
+            
             if (!database.BusinessSchedule.Any())
             {
+                // PIES & PINTS
                 Business business = database.Business.Where(a => a.BusinessName == "Pies & Pints").FirstOrDefault();
-                BusinessSchedule schedule = new BusinessSchedule(DayOfWeek.Sunday, new TimeSpan(10, 00, 00), new TimeSpan(23, 00, 00), business.BusinessID);
+                // Sunday: 11 AM - 9 PM
+                BusinessSchedule schedule = new BusinessSchedule(DayOfWeek.Sunday, new TimeSpan(11, 00, 00), new TimeSpan(21, 00, 00), business.BusinessID);
+                database.BusinessSchedule.Add(schedule);
+                // Monday: 11 AM - 9 PM
+                schedule = new BusinessSchedule(DayOfWeek.Monday, new TimeSpan(11, 00, 00), new TimeSpan(21, 00, 00), business.BusinessID);
+                database.BusinessSchedule.Add(schedule);
+                // Tuesday: 11 AM - 9 PM
+                schedule = new BusinessSchedule(DayOfWeek.Tuesday, new TimeSpan(11, 00, 00), new TimeSpan(21, 00, 00), business.BusinessID);
+                database.BusinessSchedule.Add(schedule);
+                // Wednesday: 11 AM - 9 PM
+                schedule = new BusinessSchedule(DayOfWeek.Wednesday, new TimeSpan(11, 00, 00), new TimeSpan(21, 00, 00), business.BusinessID);
+                database.BusinessSchedule.Add(schedule);
+                // Thursday: 11 AM - 9 PM
+                schedule = new BusinessSchedule(DayOfWeek.Thursday, new TimeSpan(11, 00, 00), new TimeSpan(21, 00, 00), business.BusinessID);
+                database.BusinessSchedule.Add(schedule);
+                // Friday: 11 AM - 10 PM
+                schedule = new BusinessSchedule(DayOfWeek.Friday, new TimeSpan(11, 00, 00), new TimeSpan(22, 00, 00), business.BusinessID);
+                database.BusinessSchedule.Add(schedule);
+                // Saturday: 11 AM - 10 PM
+                schedule = new BusinessSchedule(DayOfWeek.Saturday, new TimeSpan(11, 00, 00), new TimeSpan(22, 00, 00), business.BusinessID);
                 database.BusinessSchedule.Add(schedule);
 
-                schedule = new BusinessSchedule(DayOfWeek.Monday, new TimeSpan(10, 00, 00), new TimeSpan(23, 00, 00), business.BusinessID);
-                database.BusinessSchedule.Add(schedule);
-
-                schedule = new BusinessSchedule(DayOfWeek.Tuesday, new TimeSpan(10, 00, 00), new TimeSpan(23, 00, 00), business.BusinessID);
-                database.BusinessSchedule.Add(schedule);
-
-                schedule = new BusinessSchedule(DayOfWeek.Wednesday, new TimeSpan(10, 00, 00), new TimeSpan(23, 00, 00), business.BusinessID);
-                database.BusinessSchedule.Add(schedule);
-
-                schedule = new BusinessSchedule(DayOfWeek.Thursday, new TimeSpan(10, 00, 00), new TimeSpan(23, 00, 00), business.BusinessID);
-                database.BusinessSchedule.Add(schedule);
-
-                schedule = new BusinessSchedule(DayOfWeek.Friday, new TimeSpan(10, 00, 00), new TimeSpan(23, 00, 00), business.BusinessID);
-                database.BusinessSchedule.Add(schedule);
-
-                schedule = new BusinessSchedule(DayOfWeek.Saturday, new TimeSpan(10, 00, 00), new TimeSpan(23, 00, 00), business.BusinessID);
-                database.BusinessSchedule.Add(schedule);
-
+                // DIRTY BIRD
                 business = database.Business.Where(a => a.BusinessName == "Dirty Bird").FirstOrDefault();
-                schedule = new BusinessSchedule(DayOfWeek.Sunday, new TimeSpan(10, 00, 00), new TimeSpan(23, 00, 00), business.BusinessID);
+                // Sunday: Closed
+                schedule = new BusinessSchedule(DayOfWeek.Sunday, TimeSpan.Zero, TimeSpan.Zero, business.BusinessID)
+                {
+                    IsClosed = true
+                };
+                database.BusinessSchedule.Add(schedule);
+                // Monday: Closed
+                schedule = new BusinessSchedule(DayOfWeek.Monday, TimeSpan.Zero, TimeSpan.Zero, business.BusinessID)
+                {
+                    IsClosed = true
+                };
+                database.BusinessSchedule.Add(schedule);
+                // Tuesday: 11 AM - 4 PM
+                schedule = new BusinessSchedule(DayOfWeek.Tuesday, new TimeSpan(11, 00, 00), new TimeSpan(16, 00, 00), business.BusinessID);
+                database.BusinessSchedule.Add(schedule);
+                // Wednesday: 11 AM - 4 PM
+                schedule = new BusinessSchedule(DayOfWeek.Wednesday, new TimeSpan(11, 00, 00), new TimeSpan(16, 00, 00), business.BusinessID);
+                database.BusinessSchedule.Add(schedule);
+                // Thursday: 11 AM - 4 PM
+                schedule = new BusinessSchedule(DayOfWeek.Thursday, new TimeSpan(11, 00, 00), new TimeSpan(16, 00, 00), business.BusinessID);
+                database.BusinessSchedule.Add(schedule);
+                // Friday: 11 AM - 4 PM
+                schedule = new BusinessSchedule(DayOfWeek.Friday, new TimeSpan(11, 00, 00), new TimeSpan(16, 00, 00), business.BusinessID);
+                database.BusinessSchedule.Add(schedule);
+                // Saturday: 11 AM - 4 PM
+                schedule = new BusinessSchedule(DayOfWeek.Saturday, new TimeSpan(11, 00, 00), new TimeSpan(16, 00, 00), business.BusinessID);
                 database.BusinessSchedule.Add(schedule);
 
-                schedule = new BusinessSchedule(DayOfWeek.Monday, new TimeSpan(10, 00, 00), new TimeSpan(23, 00, 00), business.BusinessID);
-                database.BusinessSchedule.Add(schedule);
-
-                schedule = new BusinessSchedule(DayOfWeek.Tuesday, new TimeSpan(10, 00, 00), new TimeSpan(23, 00, 00), business.BusinessID);
-                database.BusinessSchedule.Add(schedule);
-
-                schedule = new BusinessSchedule(DayOfWeek.Wednesday, new TimeSpan(10, 00, 00), new TimeSpan(23, 00, 00), business.BusinessID);
-                database.BusinessSchedule.Add(schedule);
-
-                schedule = new BusinessSchedule(DayOfWeek.Thursday, new TimeSpan(10, 00, 00), new TimeSpan(23, 00, 00), business.BusinessID);
-                database.BusinessSchedule.Add(schedule);
-
-                schedule = new BusinessSchedule(DayOfWeek.Friday, new TimeSpan(10, 00, 00), new TimeSpan(23, 00, 00), business.BusinessID);
-                database.BusinessSchedule.Add(schedule);
-
-                schedule = new BusinessSchedule(DayOfWeek.Saturday, new TimeSpan(10, 00, 00), new TimeSpan(23, 00, 00), business.BusinessID);
-                database.BusinessSchedule.Add(schedule);
-
+                // MOMO SNACK'S / MOUNTAIN HALAL RESTAURANT
                 business = database.Business.Where(a => a.BusinessName == "Momo Snack's").FirstOrDefault();
-                schedule = new BusinessSchedule(DayOfWeek.Sunday, new TimeSpan(10, 00, 00), new TimeSpan(23, 00, 00), business.BusinessID);
+                // Sunday: 2 PM - 11 PM
+                schedule = new BusinessSchedule(DayOfWeek.Sunday, new TimeSpan(14, 00, 00), new TimeSpan(23, 00, 00), business.BusinessID);
+                database.BusinessSchedule.Add(schedule);
+                // Monday: Closed
+                schedule = new BusinessSchedule(DayOfWeek.Monday, TimeSpan.Zero, TimeSpan.Zero, business.BusinessID)
+                {
+                    IsClosed = true
+                };
+                database.BusinessSchedule.Add(schedule);
+                // Tuesday: 5 PM - 12 AM
+                schedule = new BusinessSchedule(DayOfWeek.Tuesday, new TimeSpan(17, 00, 00), new TimeSpan(24, 00, 00), business.BusinessID);
+                database.BusinessSchedule.Add(schedule);
+                // Wednesday: 5 PM - 12 AM
+                schedule = new BusinessSchedule(DayOfWeek.Wednesday, new TimeSpan(17, 00, 00), new TimeSpan(24, 00, 00), business.BusinessID);
+                database.BusinessSchedule.Add(schedule);
+                // Thursday: 5 PM - 3 AM (next day)
+                schedule = new BusinessSchedule(DayOfWeek.Thursday, new TimeSpan(17, 00, 00), new TimeSpan(3, 00, 00), business.BusinessID);
+                database.BusinessSchedule.Add(schedule);
+                // Friday: 5 PM - 3 AM (next day)
+                schedule = new BusinessSchedule(DayOfWeek.Friday, new TimeSpan(17, 00, 00), new TimeSpan(3, 00, 00), business.BusinessID);
+                database.BusinessSchedule.Add(schedule);
+                // Saturday: 5 PM - 3 AM (next day)
+                schedule = new BusinessSchedule(DayOfWeek.Saturday, new TimeSpan(17, 00, 00), new TimeSpan(3, 00, 00), business.BusinessID);
                 database.BusinessSchedule.Add(schedule);
 
-                schedule = new BusinessSchedule(DayOfWeek.Monday, new TimeSpan(10, 00, 00), new TimeSpan(23, 00, 00), business.BusinessID);
-                database.BusinessSchedule.Add(schedule);
-
-                schedule = new BusinessSchedule(DayOfWeek.Tuesday, new TimeSpan(10, 00, 00), new TimeSpan(23, 00, 00), business.BusinessID);
-                database.BusinessSchedule.Add(schedule);
-
-                schedule = new BusinessSchedule(DayOfWeek.Wednesday, new TimeSpan(10, 00, 00), new TimeSpan(23, 00, 00), business.BusinessID);
-                database.BusinessSchedule.Add(schedule);
-
-                schedule = new BusinessSchedule(DayOfWeek.Thursday, new TimeSpan(10, 00, 00), new TimeSpan(23, 00, 00), business.BusinessID);
-                database.BusinessSchedule.Add(schedule);
-
-                schedule = new BusinessSchedule(DayOfWeek.Friday, new TimeSpan(10, 00, 00), new TimeSpan(23, 00, 00), business.BusinessID);
-                database.BusinessSchedule.Add(schedule);
-
-                schedule = new BusinessSchedule(DayOfWeek.Saturday, new TimeSpan(10, 00, 00), new TimeSpan(23, 00, 00), business.BusinessID);
-                database.BusinessSchedule.Add(schedule);
-
+                // MONARCA TAQUERIA
                 business = database.Business.Where(a => a.BusinessName == "Monarca Taqueria").FirstOrDefault();
-                schedule = new BusinessSchedule(DayOfWeek.Sunday, new TimeSpan(10, 00, 00), new TimeSpan(23, 00, 00), business.BusinessID);
+                // Sunday: Closed
+                schedule = new BusinessSchedule(DayOfWeek.Sunday, TimeSpan.Zero, TimeSpan.Zero, business.BusinessID)
+                {
+                    IsClosed = true
+                };
+                database.BusinessSchedule.Add(schedule);
+                // Monday: 11 AM to 9 PM
+                schedule = new BusinessSchedule(DayOfWeek.Monday, new TimeSpan(11, 00, 00), new TimeSpan(21, 00, 00), business.BusinessID);
+                database.BusinessSchedule.Add(schedule);
+                // Tuesday: 11 AM to 9 PM
+                schedule = new BusinessSchedule(DayOfWeek.Tuesday, new TimeSpan(11, 00, 00), new TimeSpan(21, 00, 00), business.BusinessID);
+                database.BusinessSchedule.Add(schedule);
+                // Wednesday: 11 AM to 9 PM
+                schedule = new BusinessSchedule(DayOfWeek.Wednesday, new TimeSpan(11, 00, 00), new TimeSpan(21, 00, 00), business.BusinessID);
+                database.BusinessSchedule.Add(schedule);
+                // Thursday: 11 AM to 9 PM
+                schedule = new BusinessSchedule(DayOfWeek.Thursday, new TimeSpan(11, 00, 00), new TimeSpan(21, 00, 00), business.BusinessID);
+                database.BusinessSchedule.Add(schedule);
+                // Friday: 11 AM to 2 AM (next day)
+                schedule = new BusinessSchedule(DayOfWeek.Friday, new TimeSpan(11, 00, 00), new TimeSpan(2, 00, 00), business.BusinessID);
+                database.BusinessSchedule.Add(schedule);
+                // Saturday: 11 AM to 2 AM (next day)
+                schedule = new BusinessSchedule(DayOfWeek.Saturday, new TimeSpan(11, 00, 00), new TimeSpan(2, 00, 00), business.BusinessID);
                 database.BusinessSchedule.Add(schedule);
 
-                schedule = new BusinessSchedule(DayOfWeek.Monday, new TimeSpan(10, 00, 00), new TimeSpan(23, 00, 00), business.BusinessID);
-                database.BusinessSchedule.Add(schedule);
-
-                schedule = new BusinessSchedule(DayOfWeek.Tuesday, new TimeSpan(10, 00, 00), new TimeSpan(23, 00, 00), business.BusinessID);
-                database.BusinessSchedule.Add(schedule);
-
-                schedule = new BusinessSchedule(DayOfWeek.Wednesday, new TimeSpan(10, 00, 00), new TimeSpan(23, 00, 00), business.BusinessID);
-                database.BusinessSchedule.Add(schedule);
-
-                schedule = new BusinessSchedule(DayOfWeek.Thursday, new TimeSpan(10, 00, 00), new TimeSpan(23, 00, 00), business.BusinessID);
-                database.BusinessSchedule.Add(schedule);
-
-                schedule = new BusinessSchedule(DayOfWeek.Friday, new TimeSpan(10, 00, 00), new TimeSpan(23, 00, 00), business.BusinessID);
-                database.BusinessSchedule.Add(schedule);
-
-                schedule = new BusinessSchedule(DayOfWeek.Saturday, new TimeSpan(10, 00, 00), new TimeSpan(23, 00, 00), business.BusinessID);
-                database.BusinessSchedule.Add(schedule);
-
+                // THE GRIND
                 business = database.Business.Where(a => a.BusinessName == "The Grind").FirstOrDefault();
-                schedule = new BusinessSchedule(DayOfWeek.Sunday, new TimeSpan(10, 00, 00), new TimeSpan(23, 00, 00), business.BusinessID);
+                // Sunday: 8 AM - 4 PM
+                schedule = new BusinessSchedule(DayOfWeek.Sunday, new TimeSpan(8, 00, 00), new TimeSpan(16, 00, 00), business.BusinessID);
+                database.BusinessSchedule.Add(schedule);
+                // Monday: 7 AM - 4 PM
+                schedule = new BusinessSchedule(DayOfWeek.Monday, new TimeSpan(7, 00, 00), new TimeSpan(16, 00, 00), business.BusinessID);
+                database.BusinessSchedule.Add(schedule);
+                // Tuesday: 7 AM - 4 PM
+                schedule = new BusinessSchedule(DayOfWeek.Tuesday, new TimeSpan(7, 00, 00), new TimeSpan(16, 00, 00), business.BusinessID);
+                database.BusinessSchedule.Add(schedule);
+                // Wednesday: 7 AM - 4 PM
+                schedule = new BusinessSchedule(DayOfWeek.Wednesday, new TimeSpan(7, 00, 00), new TimeSpan(16, 00, 00), business.BusinessID);
+                database.BusinessSchedule.Add(schedule);
+                // Thursday: 7 AM - 4 PM
+                schedule = new BusinessSchedule(DayOfWeek.Thursday, new TimeSpan(7, 00, 00), new TimeSpan(16, 00, 00), business.BusinessID);
+                database.BusinessSchedule.Add(schedule);
+                // Friday: 7 AM - 4 PM
+                schedule = new BusinessSchedule(DayOfWeek.Friday, new TimeSpan(7, 00, 00), new TimeSpan(16, 00, 00), business.BusinessID);
+                database.BusinessSchedule.Add(schedule);
+                // Saturday: 8 AM - 4 PM
+                schedule = new BusinessSchedule(DayOfWeek.Saturday, new TimeSpan(8, 00, 00), new TimeSpan(16, 00, 00), business.BusinessID);
                 database.BusinessSchedule.Add(schedule);
 
-                schedule = new BusinessSchedule(DayOfWeek.Monday, new TimeSpan(10, 00, 00), new TimeSpan(23, 00, 00), business.BusinessID);
-                database.BusinessSchedule.Add(schedule);
-
-                schedule = new BusinessSchedule(DayOfWeek.Tuesday, new TimeSpan(10, 00, 00), new TimeSpan(23, 00, 00), business.BusinessID);
-                database.BusinessSchedule.Add(schedule);
-
-                schedule = new BusinessSchedule(DayOfWeek.Wednesday, new TimeSpan(10, 00, 00), new TimeSpan(23, 00, 00), business.BusinessID);
-                database.BusinessSchedule.Add(schedule);
-
-                schedule = new BusinessSchedule(DayOfWeek.Thursday, new TimeSpan(10, 00, 00), new TimeSpan(23, 00, 00), business.BusinessID);
-                database.BusinessSchedule.Add(schedule);
-
-                schedule = new BusinessSchedule(DayOfWeek.Friday, new TimeSpan(10, 00, 00), new TimeSpan(23, 00, 00), business.BusinessID);
-                database.BusinessSchedule.Add(schedule);
-
-                schedule = new BusinessSchedule(DayOfWeek.Saturday, new TimeSpan(10, 00, 00), new TimeSpan(23, 00, 00), business.BusinessID);
-                database.BusinessSchedule.Add(schedule);
-
+                // IRON HORSE TAVERN
                 business = database.Business.Where(a => a.BusinessName == "Iron Horse Tavern").FirstOrDefault();
-                schedule = new BusinessSchedule(DayOfWeek.Sunday, new TimeSpan(10, 00, 00), new TimeSpan(23, 00, 00), business.BusinessID);
+                // Sunday: 10 AM - 8 PM
+                schedule = new BusinessSchedule(DayOfWeek.Sunday, new TimeSpan(10, 00, 00), new TimeSpan(20, 00, 00), business.BusinessID);
+                database.BusinessSchedule.Add(schedule);
+                // Monday: 11 AM - 8:30 PM
+                schedule = new BusinessSchedule(DayOfWeek.Monday, new TimeSpan(11, 00, 00), new TimeSpan(20, 30, 00), business.BusinessID);
+                database.BusinessSchedule.Add(schedule);
+                // Tuesday: 11 AM - 9 PM
+                schedule = new BusinessSchedule(DayOfWeek.Tuesday, new TimeSpan(11, 00, 00), new TimeSpan(21, 00, 00), business.BusinessID);
+                database.BusinessSchedule.Add(schedule);
+                // Wednesday: 11 AM - 9 PM
+                schedule = new BusinessSchedule(DayOfWeek.Wednesday, new TimeSpan(11, 00, 00), new TimeSpan(21, 00, 00), business.BusinessID);
+                database.BusinessSchedule.Add(schedule);
+                // Thursday: 11 AM - 9 PM
+                schedule = new BusinessSchedule(DayOfWeek.Thursday, new TimeSpan(11, 00, 00), new TimeSpan(21, 00, 00), business.BusinessID);
+                database.BusinessSchedule.Add(schedule);
+                // Friday: 11 AM - 10 PM
+                schedule = new BusinessSchedule(DayOfWeek.Friday, new TimeSpan(11, 00, 00), new TimeSpan(22, 00, 00), business.BusinessID);
+                database.BusinessSchedule.Add(schedule);
+                // Saturday: 11 AM - 10 PM
+                schedule = new BusinessSchedule(DayOfWeek.Saturday, new TimeSpan(11, 00, 00), new TimeSpan(22, 00, 00), business.BusinessID);
                 database.BusinessSchedule.Add(schedule);
 
-                schedule = new BusinessSchedule(DayOfWeek.Monday, new TimeSpan(10, 00, 00), new TimeSpan(23, 00, 00), business.BusinessID);
-                database.BusinessSchedule.Add(schedule);
-
-                schedule = new BusinessSchedule(DayOfWeek.Tuesday, new TimeSpan(10, 00, 00), new TimeSpan(23, 00, 00), business.BusinessID);
-                database.BusinessSchedule.Add(schedule);
-
-                schedule = new BusinessSchedule(DayOfWeek.Wednesday, new TimeSpan(10, 00, 00), new TimeSpan(23, 00, 00), business.BusinessID);
-                database.BusinessSchedule.Add(schedule);
-
-                schedule = new BusinessSchedule(DayOfWeek.Thursday, new TimeSpan(10, 00, 00), new TimeSpan(23, 00, 00), business.BusinessID);
-                database.BusinessSchedule.Add(schedule);
-
-                schedule = new BusinessSchedule(DayOfWeek.Friday, new TimeSpan(10, 00, 00), new TimeSpan(23, 00, 00), business.BusinessID);
-                database.BusinessSchedule.Add(schedule);
-
-                schedule = new BusinessSchedule(DayOfWeek.Saturday, new TimeSpan(10, 00, 00), new TimeSpan(23, 00, 00), business.BusinessID);
-                database.BusinessSchedule.Add(schedule);
-
+                // BUBBLE FISH
                 business = database.Business.Where(a => a.BusinessName == "Bubble Fish").FirstOrDefault();
-                schedule = new BusinessSchedule(DayOfWeek.Sunday, new TimeSpan(10, 00, 00), new TimeSpan(23, 00, 00), business.BusinessID);
+                // Sunday: 11:30 AM - 9:30 PM
+                schedule = new BusinessSchedule(DayOfWeek.Sunday, new TimeSpan(11, 30, 00), new TimeSpan(21, 30, 00), business.BusinessID);
+                database.BusinessSchedule.Add(schedule);
+                // Monday: 11:30 AM - 9:30 PM
+                schedule = new BusinessSchedule(DayOfWeek.Monday, new TimeSpan(11, 30, 00), new TimeSpan(21, 30, 00), business.BusinessID);
+                database.BusinessSchedule.Add(schedule);
+                // Tuesday: 11:30 AM - 9:30 PM
+                schedule = new BusinessSchedule(DayOfWeek.Tuesday, new TimeSpan(11, 30, 00), new TimeSpan(21, 30, 00), business.BusinessID);
+                database.BusinessSchedule.Add(schedule);
+                // Wednesday: 11:30 AM - 9:30 PM
+                schedule = new BusinessSchedule(DayOfWeek.Wednesday, new TimeSpan(11, 30, 00), new TimeSpan(21, 30, 00), business.BusinessID);
+                database.BusinessSchedule.Add(schedule);
+                // Thursday: 11:30 AM - 9:30 PM
+                schedule = new BusinessSchedule(DayOfWeek.Thursday, new TimeSpan(11, 30, 00), new TimeSpan(21, 30, 00), business.BusinessID);
+                database.BusinessSchedule.Add(schedule);
+                // Friday: 11:30 AM - 9:30 PM
+                schedule = new BusinessSchedule(DayOfWeek.Friday, new TimeSpan(11, 30, 00), new TimeSpan(21, 30, 00), business.BusinessID);
+                database.BusinessSchedule.Add(schedule);
+                // Saturday: 11:30 AM - 9:30 PM
+                schedule = new BusinessSchedule(DayOfWeek.Saturday, new TimeSpan(11, 30, 00), new TimeSpan(21, 30, 00), business.BusinessID);
                 database.BusinessSchedule.Add(schedule);
 
-                schedule = new BusinessSchedule(DayOfWeek.Monday, new TimeSpan(10, 00, 00), new TimeSpan(23, 00, 00), business.BusinessID);
-                database.BusinessSchedule.Add(schedule);
-
-                schedule = new BusinessSchedule(DayOfWeek.Tuesday, new TimeSpan(10, 00, 00), new TimeSpan(23, 00, 00), business.BusinessID);
-                database.BusinessSchedule.Add(schedule);
-
-                schedule = new BusinessSchedule(DayOfWeek.Wednesday, new TimeSpan(10, 00, 00), new TimeSpan(23, 00, 00), business.BusinessID);
-                database.BusinessSchedule.Add(schedule);
-
-                schedule = new BusinessSchedule(DayOfWeek.Thursday, new TimeSpan(10, 00, 00), new TimeSpan(23, 00, 00), business.BusinessID);
-                database.BusinessSchedule.Add(schedule);
-
-                schedule = new BusinessSchedule(DayOfWeek.Friday, new TimeSpan(10, 00, 00), new TimeSpan(23, 00, 00), business.BusinessID);
-                database.BusinessSchedule.Add(schedule);
-
-                schedule = new BusinessSchedule(DayOfWeek.Saturday, new TimeSpan(10, 00, 00), new TimeSpan(23, 00, 00), business.BusinessID);
-                database.BusinessSchedule.Add(schedule);
-
+                // FRESH MINT (a little silly since they reopen after lunch time)
+                // in logic / display will need to aggregate or list both records for each day
                 business = database.Business.Where(a => a.BusinessName == "Fresh Mint").FirstOrDefault();
-                schedule = new BusinessSchedule(DayOfWeek.Sunday, new TimeSpan(10, 00, 00), new TimeSpan(23, 00, 00), business.BusinessID);
+                // Monday: Closed
+                schedule = new BusinessSchedule(DayOfWeek.Monday, TimeSpan.Zero, TimeSpan.Zero, business.BusinessID)
+                {
+                    IsClosed = true
+                };
+                database.BusinessSchedule.Add(schedule);
+                // Sunday: 11:30 AM - 2:30 PM and 4:30 PM - 9:00 PM
+                schedule = new BusinessSchedule(DayOfWeek.Sunday, new TimeSpan(11, 30, 00), new TimeSpan(14, 30, 00), business.BusinessID);
+                database.BusinessSchedule.Add(schedule);
+                schedule = new BusinessSchedule(DayOfWeek.Sunday, new TimeSpan(16, 30, 00), new TimeSpan(21, 00, 00), business.BusinessID);
+                database.BusinessSchedule.Add(schedule);
+                // Tuesday: 11:30 AM - 2:30 PM and 4:30 PM - 9:00 PM
+                schedule = new BusinessSchedule(DayOfWeek.Tuesday, new TimeSpan(11, 30, 00), new TimeSpan(14, 30, 00), business.BusinessID);
+                database.BusinessSchedule.Add(schedule);
+                schedule = new BusinessSchedule(DayOfWeek.Tuesday, new TimeSpan(16, 30, 00), new TimeSpan(21, 00, 00), business.BusinessID);
+                database.BusinessSchedule.Add(schedule);
+                // Wednesday: 11:30 AM - 2:30 PM and 4:30 PM - 9:00 PM
+                schedule = new BusinessSchedule(DayOfWeek.Wednesday, new TimeSpan(11, 30, 00), new TimeSpan(14, 30, 00), business.BusinessID);
+                database.BusinessSchedule.Add(schedule);
+                schedule = new BusinessSchedule(DayOfWeek.Wednesday, new TimeSpan(16, 30, 00), new TimeSpan(21, 00, 00), business.BusinessID);
+                database.BusinessSchedule.Add(schedule);
+                // Thursday: 11:30 AM - 2:30 PM and 4:30 PM - 9:00 PM
+                schedule = new BusinessSchedule(DayOfWeek.Thursday, new TimeSpan(11, 30, 00), new TimeSpan(14, 30, 00), business.BusinessID);
+                database.BusinessSchedule.Add(schedule);
+                schedule = new BusinessSchedule(DayOfWeek.Thursday, new TimeSpan(16, 30, 00), new TimeSpan(21, 00, 00), business.BusinessID);
+                database.BusinessSchedule.Add(schedule);
+                // Friday: 11:30 AM - 2:30 PM and 4:30 PM - 9:30 PM
+                schedule = new BusinessSchedule(DayOfWeek.Friday, new TimeSpan(11, 30, 00), new TimeSpan(14, 30, 00), business.BusinessID);
+                database.BusinessSchedule.Add(schedule);
+                schedule = new BusinessSchedule(DayOfWeek.Friday, new TimeSpan(16, 30, 00), new TimeSpan(21, 30, 00), business.BusinessID);
+                database.BusinessSchedule.Add(schedule);
+                // Saturday: 11:30 AM - 2:30 PM and 4:30 PM - 9:30 PM
+                schedule = new BusinessSchedule(DayOfWeek.Saturday, new TimeSpan(11, 30, 00), new TimeSpan(14, 30, 00), business.BusinessID);
+                database.BusinessSchedule.Add(schedule);
+                schedule = new BusinessSchedule(DayOfWeek.Saturday, new TimeSpan(16, 30, 00), new TimeSpan(21, 30, 00), business.BusinessID);
                 database.BusinessSchedule.Add(schedule);
 
-                schedule = new BusinessSchedule(DayOfWeek.Monday, new TimeSpan(10, 00, 00), new TimeSpan(23, 00, 00), business.BusinessID);
-                database.BusinessSchedule.Add(schedule);
-
-                schedule = new BusinessSchedule(DayOfWeek.Tuesday, new TimeSpan(10, 00, 00), new TimeSpan(23, 00, 00), business.BusinessID);
-                database.BusinessSchedule.Add(schedule);
-
-                schedule = new BusinessSchedule(DayOfWeek.Wednesday, new TimeSpan(10, 00, 00), new TimeSpan(23, 00, 00), business.BusinessID);
-                database.BusinessSchedule.Add(schedule);
-
-                schedule = new BusinessSchedule(DayOfWeek.Thursday, new TimeSpan(10, 00, 00), new TimeSpan(23, 00, 00), business.BusinessID);
-                database.BusinessSchedule.Add(schedule);
-
-                schedule = new BusinessSchedule(DayOfWeek.Friday, new TimeSpan(10, 00, 00), new TimeSpan(23, 00, 00), business.BusinessID);
-                database.BusinessSchedule.Add(schedule);
-
-                schedule = new BusinessSchedule(DayOfWeek.Saturday, new TimeSpan(10, 00, 00), new TimeSpan(23, 00, 00), business.BusinessID);
-                database.BusinessSchedule.Add(schedule);
-
+                // MOUNTAIN STATE BREWING
                 business = database.Business.Where(a => a.BusinessName == "Mountain State Brewing").FirstOrDefault();
-                schedule = new BusinessSchedule(DayOfWeek.Sunday, new TimeSpan(10, 00, 00), new TimeSpan(23, 00, 00), business.BusinessID);
+                // Sunday: 11 AM - 9 PM
+                schedule = new BusinessSchedule(DayOfWeek.Sunday, new TimeSpan(11, 00, 00), new TimeSpan(21, 00, 00), business.BusinessID);
+                database.BusinessSchedule.Add(schedule);
+                // Monday: 11 AM - 9 PM
+                schedule = new BusinessSchedule(DayOfWeek.Monday, new TimeSpan(11, 00, 00), new TimeSpan(21, 00, 00), business.BusinessID);
+                database.BusinessSchedule.Add(schedule);
+                // Tuesday: 11 AM - 9 PM
+                schedule = new BusinessSchedule(DayOfWeek.Tuesday, new TimeSpan(11, 00, 00), new TimeSpan(21, 00, 00), business.BusinessID);
+                database.BusinessSchedule.Add(schedule);
+                // Wednesday: 11 AM - 9 PM
+                schedule = new BusinessSchedule(DayOfWeek.Wednesday, new TimeSpan(11, 00, 00), new TimeSpan(21, 00, 00), business.BusinessID);
+                database.BusinessSchedule.Add(schedule);
+                // Thursday: 11 AM - 9 PM
+                schedule = new BusinessSchedule(DayOfWeek.Thursday, new TimeSpan(11, 00, 00), new TimeSpan(21, 00, 00), business.BusinessID);
+                database.BusinessSchedule.Add(schedule);
+                // Friday: 11 AM - 10 PM
+                schedule = new BusinessSchedule(DayOfWeek.Friday, new TimeSpan(11, 00, 00), new TimeSpan(22, 00, 00), business.BusinessID);
+                database.BusinessSchedule.Add(schedule);
+                // Saturday: 11 AM - 10 PM
+                schedule = new BusinessSchedule(DayOfWeek.Saturday, new TimeSpan(11, 00, 00), new TimeSpan(22, 00, 00), business.BusinessID);
                 database.BusinessSchedule.Add(schedule);
 
-                schedule = new BusinessSchedule(DayOfWeek.Monday, new TimeSpan(10, 00, 00), new TimeSpan(23, 00, 00), business.BusinessID);
-                database.BusinessSchedule.Add(schedule);
-
-                schedule = new BusinessSchedule(DayOfWeek.Tuesday, new TimeSpan(10, 00, 00), new TimeSpan(23, 00, 00), business.BusinessID);
-                database.BusinessSchedule.Add(schedule);
-
-                schedule = new BusinessSchedule(DayOfWeek.Wednesday, new TimeSpan(10, 00, 00), new TimeSpan(23, 00, 00), business.BusinessID);
-                database.BusinessSchedule.Add(schedule);
-
-                schedule = new BusinessSchedule(DayOfWeek.Thursday, new TimeSpan(10, 00, 00), new TimeSpan(23, 00, 00), business.BusinessID);
-                database.BusinessSchedule.Add(schedule);
-
-                schedule = new BusinessSchedule(DayOfWeek.Friday, new TimeSpan(10, 00, 00), new TimeSpan(23, 00, 00), business.BusinessID);
-                database.BusinessSchedule.Add(schedule);
-
-                schedule = new BusinessSchedule(DayOfWeek.Saturday, new TimeSpan(10, 00, 00), new TimeSpan(23, 00, 00), business.BusinessID);
-                database.BusinessSchedule.Add(schedule);
-
+                // VON BLAZE
+                // similar to FRESH MINT closing and reopening ...
+                // in logic / display will need to aggregate or list both records for each day
                 business = database.Business.Where(a => a.BusinessName == "Von Blaze").FirstOrDefault();
-                schedule = new BusinessSchedule(DayOfWeek.Sunday, new TimeSpan(10, 00, 00), new TimeSpan(23, 00, 00), business.BusinessID);
-                database.BusinessSchedule.Add(schedule);
 
-                schedule = new BusinessSchedule(DayOfWeek.Monday, new TimeSpan(10, 00, 00), new TimeSpan(23, 00, 00), business.BusinessID);
+                // Sunday: 10 AM - 2 PM
+                schedule = new BusinessSchedule(DayOfWeek.Sunday, new TimeSpan(10, 00, 00), new TimeSpan(14, 00, 00), business.BusinessID);
                 database.BusinessSchedule.Add(schedule);
-
-                schedule = new BusinessSchedule(DayOfWeek.Tuesday, new TimeSpan(10, 00, 00), new TimeSpan(23, 00, 00), business.BusinessID);
+                // Monday: Closed
+                schedule = new BusinessSchedule(DayOfWeek.Monday, TimeSpan.Zero, TimeSpan.Zero, business.BusinessID)
+                {
+                    IsClosed = true
+                };
                 database.BusinessSchedule.Add(schedule);
-
-                schedule = new BusinessSchedule(DayOfWeek.Wednesday, new TimeSpan(10, 00, 00), new TimeSpan(23, 00, 00), business.BusinessID);
+                // Tuesday: 11 AM - 2 PM and 5 PM - 8 PM
+                schedule = new BusinessSchedule(DayOfWeek.Tuesday, new TimeSpan(11, 00, 00), new TimeSpan(14, 00, 00), business.BusinessID);
                 database.BusinessSchedule.Add(schedule);
-
-                schedule = new BusinessSchedule(DayOfWeek.Thursday, new TimeSpan(10, 00, 00), new TimeSpan(23, 00, 00), business.BusinessID);
+                schedule = new BusinessSchedule(DayOfWeek.Tuesday, new TimeSpan(17, 00, 00), new TimeSpan(20, 00, 00), business.BusinessID);
                 database.BusinessSchedule.Add(schedule);
-
-                schedule = new BusinessSchedule(DayOfWeek.Friday, new TimeSpan(10, 00, 00), new TimeSpan(23, 00, 00), business.BusinessID);
+                // Wednesday: 11 AM - 2 PM and 5 PM - 8 PM
+                schedule = new BusinessSchedule(DayOfWeek.Wednesday, new TimeSpan(11, 00, 00), new TimeSpan(14, 00, 00), business.BusinessID);
                 database.BusinessSchedule.Add(schedule);
-
-                schedule = new BusinessSchedule(DayOfWeek.Saturday, new TimeSpan(10, 00, 00), new TimeSpan(23, 00, 00), business.BusinessID);
+                schedule = new BusinessSchedule(DayOfWeek.Wednesday, new TimeSpan(17, 00, 00), new TimeSpan(20, 00, 00), business.BusinessID);
+                database.BusinessSchedule.Add(schedule);
+                // Thursday: 11 AM - 2 PM and 5 PM - 9 PM
+                schedule = new BusinessSchedule(DayOfWeek.Thursday, new TimeSpan(11, 00, 00), new TimeSpan(14, 00, 00), business.BusinessID);
+                database.BusinessSchedule.Add(schedule);
+                schedule = new BusinessSchedule(DayOfWeek.Thursday, new TimeSpan(17, 00, 00), new TimeSpan(21, 00, 00), business.BusinessID);
+                database.BusinessSchedule.Add(schedule);
+                // Friday: 11 AM - 2 PM and 5 PM - 9 PM
+                schedule = new BusinessSchedule(DayOfWeek.Friday, new TimeSpan(11, 00, 00), new TimeSpan(14, 00, 00), business.BusinessID);
+                database.BusinessSchedule.Add(schedule);
+                schedule = new BusinessSchedule(DayOfWeek.Friday, new TimeSpan(17, 00, 00), new TimeSpan(21, 00, 00), business.BusinessID);
+                database.BusinessSchedule.Add(schedule);
+                // Saturday: 11 AM - 2 PM and 5 PM - 9 PM
+                schedule = new BusinessSchedule(DayOfWeek.Saturday, new TimeSpan(11, 00, 00), new TimeSpan(14, 00, 00), business.BusinessID);
+                database.BusinessSchedule.Add(schedule);
+                schedule = new BusinessSchedule(DayOfWeek.Saturday, new TimeSpan(17, 00, 00), new TimeSpan(21, 00, 00), business.BusinessID);
                 database.BusinessSchedule.Add(schedule);
 
                 database.SaveChanges();
-            }  
+            }
         }
     }
 }
