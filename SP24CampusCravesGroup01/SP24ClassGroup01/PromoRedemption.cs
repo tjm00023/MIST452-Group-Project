@@ -10,6 +10,8 @@ namespace SP24ClassGroup01
 {
     public class PromoRedemption
     {
+        [Key]
+        public int PromoRedemptionID { get; set; }
         //Student Foreign Key
         [Required]
         public string GUID { get; set; }

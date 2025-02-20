@@ -35,11 +35,11 @@ namespace SP24ClassGroup01
 
         //Event Foreign Key
         [Required]
-        public int EventID { get; set; }
+        public int? EventID { get; set; }
         [ForeignKey(nameof(EventID))]
-        public Event Event { get; set; }
+        public Event? Event { get; set; }
 
-        public Business(string businessName, /*string phoneNumber,*/ int aID, int eventID)
+        public Business(string businessName, /*string phoneNumber,*/ int aID, int? eventID = null)
         {
             this.BusinessName = businessName;
             //this.PNumber = phoneNumber;

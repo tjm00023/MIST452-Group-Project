@@ -1,5 +1,6 @@
 ﻿using Microsoft.AspNetCore.Identity;
 using SP24ClassGroup01;
+using System.Linq;
 using System.Numerics;
 
 namespace SP24MVCGroup01.Data
@@ -91,6 +92,22 @@ namespace SP24MVCGroup01.Data
                 address = new Address("1 Wall St", "Morgantown", "WV", "26505", "USA");
                 database.Address.Add(address);
 
+                // Address for Colleges 
+                //WVU
+                address = new Address("1 Campus Dr", "Morgantown", "WV", "26506", "USA");
+                database.Address.Add(address);
+                //MCC
+                address = new Address("123 College Way", "Morgantown", "WV", "26507", "USA");
+                database.Address.Add(address);
+                //Marshall
+                address = new Address("1 John Marshall Dr", "Huntington", "WV", "25755", "USA");
+                database.Address.Add(address);
+                //Shepherd
+                address = new Address("301 N King St", "Shepherdstown", "WV", "25443", "USA");
+                database.Address.Add(address);
+                //Concord
+                address = new Address("100 Vermillion St", "Athens", "WV", "24712", "USA");
+                database.Address.Add(address);
 
                 database.SaveChanges();
             }
@@ -103,7 +120,7 @@ namespace SP24MVCGroup01.Data
 
                 address = database.Address.Where(a => a.Street == "301 High St").FirstOrDefault();
 
-                business = new Business("Dirty Bird",address.AID);
+                business = new Business("Dirty Bird", address.AID);
                 database.Business.Add(business);
 
                 address = database.Address.Where(a => a.Street == "350 High St").FirstOrDefault();
@@ -185,7 +202,7 @@ namespace SP24MVCGroup01.Data
 
                 database.SaveChanges();
             }
-            
+
             if (!database.BusinessSchedule.Any())
             {
                 // PIES & PINTS
@@ -474,6 +491,144 @@ namespace SP24MVCGroup01.Data
 
                 database.SaveChanges();
             }
+
+
+            if (!database.College.Any())
+            {
+                Address address = database.Address.Where(a => a.Street == "1 Campus Dr").FirstOrDefault();
+                College college = new College("West Virginia University", "Gold and Blue");
+                college.AID = address.AID;
+                database.College.Add(college);
+
+                address = database.Address.Where(a => a.Street == "123 College Way").FirstOrDefault();
+                college = new College("Mountaineer Community College", "Black and Red");
+                college.AID = address.AID;
+                database.College.Add(college);
+
+                address = database.Address.Where(a => a.Street == "1 John Marshall Dr").FirstOrDefault();
+                college = new College("Marshall University", "Green and White");
+                college.AID = address.AID;
+                database.College.Add(college);
+
+                address = database.Address.Where(a => a.Street == "301 N King St").FirstOrDefault();
+                college = new College("Shepherd University", "Blue and Gold");
+                college.AID = address.AID;
+                database.College.Add(college);
+
+                address = database.Address.Where(a => a.Street == "100 Vermillion St").FirstOrDefault();
+                college = new College("Concord University", "Maroon and Gray");
+                college.AID = address.AID;
+                database.College.Add(college);
+
+                database.SaveChanges();
+            }
+
+            // Seed Some Events (linked to Colleges; possibly link to multiple Businesses)
+            if (!database.Event.Any())
+            {
+                // Retrieve Colleges
+                College wvu = database.College.Where(x => x.CollegeName == "West Virginia University").FirstOrDefault();
+                College mcc = database.College.Where(x => x.CollegeName == "Mountaineer Community College").FirstOrDefault();
+
+                // Retrieve some Businesses
+                Business piesAndPints = database.Business.Where(b => b.BusinessName == "Pies & Pints").FirstOrDefault();
+                Business ironHorse = database.Business.Where(b => b.BusinessName == "Iron Horse Tavern").FirstOrDefault();
+                Business bubbleFish = database.Business.Where(b => b.BusinessName == "Bubble Fish").FirstOrDefault();
+
+                // Create a few Events for WVU
+                Event e1 = new Event(1, "WVU Homecoming Celebration", new DateTime(2025, 09, 20), new DateTime(2025, 09, 27), wvu.CollegeID);
+                e1.Businesses.Add(piesAndPints);
+                database.Event.Add(e1);
+
+                Event e2 = new Event(2, "Spring Fling", new DateTime(2025, 04, 10), new DateTime(2025, 04, 12), wvu.CollegeID);
+                e2.Businesses.Add(ironHorse);
+                database.Event.Add(e2);
+
+                // One Event for MCC
+                Event e3 = new Event(3, "MCC Summer Fest", new DateTime(2025, 06, 01), new DateTime(2025, 06, 02), mcc.CollegeID);
+                e3.Businesses.Add(bubbleFish);
+                database.Event.Add(e3);
+
+                database.SaveChanges();
+            }
+                // each Review references an existing Event
+            if (!database.Review.Any())
+            {
+                Event homecoming = database.Event.Where(ev => ev.EventName == "WVU Homecoming Celebration").FirstOrDefault();
+                Review review = new Review("5 Stars", "Amazing event! Had a blast!", DateTime.Now);
+                review.EventID = homecoming.EventID;
+                database.Review.Add(review);
+
+                review = new Review("4 Stars", "Very fun, but a bit crowded.", DateTime.Now.AddHours(-2));
+                review.EventID = homecoming.EventID;
+                database.Review.Add(review);
+
+                Event springFling = database.Event.Where(ev => ev.EventName == "Spring Fling").FirstOrDefault();
+                review = new Review("3 Stars", "It was okay, needed more vendors.", DateTime.Now.AddDays(-1));
+                review.EventID = springFling.EventID;
+                database.Review.Add(review);
+
+                database.SaveChanges();
+            }
+
+                // 10) Seed Menus for some Businesses
+            if (!database.Menu.Any())
+            {
+                Business piesAndPints = database.Business.Where(b => b.BusinessName == "Pies & Pints").FirstOrDefault();
+                Business bubbleFish = database.Business.Where(b => b.BusinessName == "Bubble Fish").FirstOrDefault();
+
+                Menu m1 = new Menu("Main Pizza Menu", piesAndPints.BusinessID);
+                database.Menu.Add(m1);
+
+                Menu m2 = new Menu("Happy Hour Specials", piesAndPints.BusinessID);
+                database.Menu.Add(m2);
+
+                Menu m3 = new Menu("Bubble Tea Menu", bubbleFish.BusinessID);
+                database.Menu.Add(m3);
+
+                database.SaveChanges();
+            }
+
+                // 11) Seed a CollegeStudent and use it for PromoRedemption
+                // ------------------------------------------------------
+            if (!database.CollegeStudent.Any())
+            {
+                Address firstAddress = database.Address.FirstOrDefault();
+
+                // (DateOnly dob, int aID, string firstName, string lastName, 
+                //  string phoneNumber, string emailAddress, string password)
+                CollegeStudent student = new CollegeStudent(new DateOnly(2001, 5, 5), firstAddress.AID, "John", "Smith", "304-555-1234", "jsmith@email.com", "password");
+                database.CollegeStudent.Add(student);
+                database.SaveChanges();
+            }
+
+            if (!database.Promotion.Any())
+            {
+                Business piesAndPints = database.Business.Where(b => b.BusinessName == "Pies & Pints").FirstOrDefault();
+
+                Promotion promo1 = new Promotion("BOGO Pizza", "Buy one pizza, get one 50% off", piesAndPints.BusinessID);
+                database.Promotion.Add(promo1);
+
+                Promotion promo2 = new Promotion("Free Drink", "Get a free drink with any large pizza", piesAndPints.BusinessID);
+                database.Promotion.Add(promo2);
+
+                database.SaveChanges();
+            }
+
+            if (!database.PromoRedemption.Any())
+            {
+                CollegeStudent student = database.CollegeStudent.FirstOrDefault();
+                Promotion promo = database.Promotion.FirstOrDefault();
+
+                    // PromoRedemption requires:
+                    //   - GUID (string) => student.Id
+                    //   - PromoID => promo.PromoID
+                PromoRedemption redemption = new PromoRedemption(student.Id, promo.PromoID);
+                database.PromoRedemption.Add(redemption);
+
+                database.SaveChanges();
+            }
+
         }
     }
 }
