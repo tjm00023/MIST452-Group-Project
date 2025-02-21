@@ -33,9 +33,9 @@ namespace SP24ClassGroup01
         [ForeignKey(nameof(CollegeID))]
         public College College { get; set; }
 
-        public Event(int eventID, string eventName, DateTime startDate, DateTime endDate, int collegeID)
+        public Event(string eventName, DateTime startDate, DateTime endDate, int collegeID)
         {
-            this.EventID = eventID;
+            //this.EventID = eventID;
             this.EventName = eventName;
             this.StartDate = startDate;
             this.EndDate = endDate;

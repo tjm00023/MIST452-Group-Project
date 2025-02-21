@@ -228,7 +228,8 @@ namespace SP24MVCGroup01.Data
                 // Saturday: 11 AM - 10 PM
                 schedule = new BusinessSchedule(DayOfWeek.Saturday, new TimeSpan(11, 00, 00), new TimeSpan(22, 00, 00), business.BusinessID);
                 database.BusinessSchedule.Add(schedule);
-
+                database.SaveChanges();
+                
                 // DIRTY BIRD
                 business = database.Business.Where(a => a.BusinessName == "Dirty Bird").FirstOrDefault();
                 // Sunday: Closed
@@ -258,7 +259,8 @@ namespace SP24MVCGroup01.Data
                 // Saturday: 11 AM - 4 PM
                 schedule = new BusinessSchedule(DayOfWeek.Saturday, new TimeSpan(11, 00, 00), new TimeSpan(16, 00, 00), business.BusinessID);
                 database.BusinessSchedule.Add(schedule);
-
+                database.SaveChanges();
+                
                 // MOMO SNACK'S / MOUNTAIN HALAL RESTAURANT
                 business = database.Business.Where(a => a.BusinessName == "Momo Snack's").FirstOrDefault();
                 // Sunday: 2 PM - 11 PM
@@ -271,11 +273,12 @@ namespace SP24MVCGroup01.Data
                 };
                 database.BusinessSchedule.Add(schedule);
                 // Tuesday: 5 PM - 12 AM
-                schedule = new BusinessSchedule(DayOfWeek.Tuesday, new TimeSpan(17, 00, 00), new TimeSpan(24, 00, 00), business.BusinessID);
+                schedule = new BusinessSchedule(DayOfWeek.Tuesday, new TimeSpan(17, 00, 00), new TimeSpan(00, 00, 00), business.BusinessID);
                 database.BusinessSchedule.Add(schedule);
                 // Wednesday: 5 PM - 12 AM
-                schedule = new BusinessSchedule(DayOfWeek.Wednesday, new TimeSpan(17, 00, 00), new TimeSpan(24, 00, 00), business.BusinessID);
+                schedule = new BusinessSchedule(DayOfWeek.Wednesday, new TimeSpan(17, 00, 00), new TimeSpan(00, 00, 00), business.BusinessID);
                 database.BusinessSchedule.Add(schedule);
+                database.SaveChanges();
                 // Thursday: 5 PM - 3 AM (next day)
                 schedule = new BusinessSchedule(DayOfWeek.Thursday, new TimeSpan(17, 00, 00), new TimeSpan(3, 00, 00), business.BusinessID);
                 database.BusinessSchedule.Add(schedule);
@@ -285,6 +288,9 @@ namespace SP24MVCGroup01.Data
                 // Saturday: 5 PM - 3 AM (next day)
                 schedule = new BusinessSchedule(DayOfWeek.Saturday, new TimeSpan(17, 00, 00), new TimeSpan(3, 00, 00), business.BusinessID);
                 database.BusinessSchedule.Add(schedule);
+                database.SaveChanges();
+                
+                // CODE BROKE AFTER THIS LINE 
 
                 // MONARCA TAQUERIA
                 business = database.Business.Where(a => a.BusinessName == "Monarca Taqueria").FirstOrDefault();
@@ -312,6 +318,7 @@ namespace SP24MVCGroup01.Data
                 // Saturday: 11 AM to 2 AM (next day)
                 schedule = new BusinessSchedule(DayOfWeek.Saturday, new TimeSpan(11, 00, 00), new TimeSpan(2, 00, 00), business.BusinessID);
                 database.BusinessSchedule.Add(schedule);
+                database.SaveChanges();
 
                 // THE GRIND
                 business = database.Business.Where(a => a.BusinessName == "The Grind").FirstOrDefault();
@@ -336,6 +343,7 @@ namespace SP24MVCGroup01.Data
                 // Saturday: 8 AM - 4 PM
                 schedule = new BusinessSchedule(DayOfWeek.Saturday, new TimeSpan(8, 00, 00), new TimeSpan(16, 00, 00), business.BusinessID);
                 database.BusinessSchedule.Add(schedule);
+                database.SaveChanges();
 
                 // IRON HORSE TAVERN
                 business = database.Business.Where(a => a.BusinessName == "Iron Horse Tavern").FirstOrDefault();
@@ -360,6 +368,7 @@ namespace SP24MVCGroup01.Data
                 // Saturday: 11 AM - 10 PM
                 schedule = new BusinessSchedule(DayOfWeek.Saturday, new TimeSpan(11, 00, 00), new TimeSpan(22, 00, 00), business.BusinessID);
                 database.BusinessSchedule.Add(schedule);
+                database.SaveChanges();
 
                 // BUBBLE FISH
                 business = database.Business.Where(a => a.BusinessName == "Bubble Fish").FirstOrDefault();
@@ -384,6 +393,7 @@ namespace SP24MVCGroup01.Data
                 // Saturday: 11:30 AM - 9:30 PM
                 schedule = new BusinessSchedule(DayOfWeek.Saturday, new TimeSpan(11, 30, 00), new TimeSpan(21, 30, 00), business.BusinessID);
                 database.BusinessSchedule.Add(schedule);
+                database.SaveChanges();
 
                 // FRESH MINT (a little silly since they reopen after lunch time)
                 // in logic / display will need to aggregate or list both records for each day
@@ -424,6 +434,7 @@ namespace SP24MVCGroup01.Data
                 database.BusinessSchedule.Add(schedule);
                 schedule = new BusinessSchedule(DayOfWeek.Saturday, new TimeSpan(16, 30, 00), new TimeSpan(21, 30, 00), business.BusinessID);
                 database.BusinessSchedule.Add(schedule);
+                database.SaveChanges();
 
                 // MOUNTAIN STATE BREWING
                 business = database.Business.Where(a => a.BusinessName == "Mountain State Brewing").FirstOrDefault();
@@ -448,6 +459,7 @@ namespace SP24MVCGroup01.Data
                 // Saturday: 11 AM - 10 PM
                 schedule = new BusinessSchedule(DayOfWeek.Saturday, new TimeSpan(11, 00, 00), new TimeSpan(22, 00, 00), business.BusinessID);
                 database.BusinessSchedule.Add(schedule);
+                database.SaveChanges();
 
                 // VON BLAZE
                 // similar to FRESH MINT closing and reopening ...
@@ -527,8 +539,9 @@ namespace SP24MVCGroup01.Data
             if (!database.Event.Any())
             {
                 // Retrieve Colleges
-                College wvu = database.College.Where(x => x.CollegeName == "West Virginia University").FirstOrDefault();
-                College mcc = database.College.Where(x => x.CollegeName == "Mountaineer Community College").FirstOrDefault();
+                College wvu = database.College.Where(c => c.CollegeName == "West Virginia University").FirstOrDefault();
+                College mcc = database.College.Where(c => c.CollegeName == "Mountaineer Community College").FirstOrDefault();
+                College mu = database.College.Where(c => c.CollegeName == "Marshall University").FirstOrDefault(); 
 
                 // Retrieve some Businesses
                 Business piesAndPints = database.Business.Where(b => b.BusinessName == "Pies & Pints").FirstOrDefault();
@@ -536,22 +549,22 @@ namespace SP24MVCGroup01.Data
                 Business bubbleFish = database.Business.Where(b => b.BusinessName == "Bubble Fish").FirstOrDefault();
 
                 // Create a few Events for WVU
-                Event e1 = new Event(1, "WVU Homecoming Celebration", new DateTime(2025, 09, 20), new DateTime(2025, 09, 27), wvu.CollegeID);
+                Event e1 = new Event("WVU Homecoming Celebration", new DateTime(2025, 09, 20), new DateTime(2025, 09, 27), wvu.CollegeID);
                 e1.Businesses.Add(piesAndPints);
                 database.Event.Add(e1);
 
-                Event e2 = new Event(2, "Spring Fling", new DateTime(2025, 04, 10), new DateTime(2025, 04, 12), wvu.CollegeID);
+                Event e2 = new Event("Spring Fling", new DateTime(2025, 04, 10), new DateTime(2025, 04, 12), wvu.CollegeID);
                 e2.Businesses.Add(ironHorse);
                 database.Event.Add(e2);
 
                 // One Event for MCC
-                Event e3 = new Event(3, "MCC Summer Fest", new DateTime(2025, 06, 01), new DateTime(2025, 06, 02), mcc.CollegeID);
+                Event e3 = new Event("MCC Summer Fest", new DateTime(2025, 06, 01), new DateTime(2025, 06, 02), mcc.CollegeID);
                 e3.Businesses.Add(bubbleFish);
                 database.Event.Add(e3);
 
                 database.SaveChanges();
             }
-                // each Review references an existing Event
+            // each Review references an existing Event
             if (!database.Review.Any())
             {
                 Event homecoming = database.Event.Where(ev => ev.EventName == "WVU Homecoming Celebration").FirstOrDefault();
@@ -571,7 +584,7 @@ namespace SP24MVCGroup01.Data
                 database.SaveChanges();
             }
 
-                // 10) Seed Menus for some Businesses
+            // Seed Menus for some Businesses
             if (!database.Menu.Any())
             {
                 Business piesAndPints = database.Business.Where(b => b.BusinessName == "Pies & Pints").FirstOrDefault();
@@ -588,15 +601,12 @@ namespace SP24MVCGroup01.Data
 
                 database.SaveChanges();
             }
-
-                // 11) Seed a CollegeStudent and use it for PromoRedemption
-                // ------------------------------------------------------
+            // BROKEN HERE SINCE NO COLLEGESTUDENT TABLE IN CLASSLIBRARY 
+            // Seed a CollegeStudent and use it for PromoRedemption
             if (!database.CollegeStudent.Any())
             {
                 Address firstAddress = database.Address.FirstOrDefault();
 
-                // (DateOnly dob, int aID, string firstName, string lastName, 
-                //  string phoneNumber, string emailAddress, string password)
                 CollegeStudent student = new CollegeStudent(new DateOnly(2001, 5, 5), firstAddress.AID, "John", "Smith", "304-555-1234", "jsmith@email.com", "password");
                 database.CollegeStudent.Add(student);
                 database.SaveChanges();

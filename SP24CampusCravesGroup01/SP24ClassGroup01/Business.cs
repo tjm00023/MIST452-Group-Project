@@ -34,7 +34,6 @@ namespace SP24ClassGroup01
         public Address Address { get; set; }
 
         //Event Foreign Key
-        [Required]
         public int? EventID { get; set; }
         [ForeignKey(nameof(EventID))]
         public Event? Event { get; set; }
