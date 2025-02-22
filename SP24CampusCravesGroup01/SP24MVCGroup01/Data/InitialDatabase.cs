@@ -289,8 +289,6 @@ namespace SP24MVCGroup01.Data
                 schedule = new BusinessSchedule(DayOfWeek.Saturday, new TimeSpan(17, 00, 00), new TimeSpan(3, 00, 00), business.BusinessID);
                 database.BusinessSchedule.Add(schedule);
                 database.SaveChanges();
-                
-                // CODE BROKE AFTER THIS LINE 
 
                 // MONARCA TAQUERIA
                 business = database.Business.Where(a => a.BusinessName == "Monarca Taqueria").FirstOrDefault();
@@ -504,7 +502,6 @@ namespace SP24MVCGroup01.Data
                 database.SaveChanges();
             }
 
-
             if (!database.College.Any())
             {
                 Address address = database.Address.Where(a => a.Street == "1 Campus Dr").FirstOrDefault();
@@ -601,7 +598,7 @@ namespace SP24MVCGroup01.Data
 
                 database.SaveChanges();
             }
-            // BROKEN HERE SINCE NO COLLEGESTUDENT TABLE IN CLASSLIBRARY 
+
             // Seed a CollegeStudent and use it for PromoRedemption
             if (!database.CollegeStudent.Any())
             {
@@ -611,16 +608,16 @@ namespace SP24MVCGroup01.Data
                 database.CollegeStudent.Add(student);
                 database.SaveChanges();
             }
-
+            // BROKE HERE 
             if (!database.Promotion.Any())
             {
                 Business piesAndPints = database.Business.Where(b => b.BusinessName == "Pies & Pints").FirstOrDefault();
 
-                Promotion promo1 = new Promotion("BOGO Pizza", "Buy one pizza, get one 50% off", piesAndPints.BusinessID);
-                database.Promotion.Add(promo1);
+                Promotion promo = new Promotion("BOGO Pizza", "Buy one pizza, get one 50% off", piesAndPints.BusinessID);
+                database.Promotion.Add(promo);
 
-                Promotion promo2 = new Promotion("Free Drink", "Get a free drink with any large pizza", piesAndPints.BusinessID);
-                database.Promotion.Add(promo2);
+                promo = new Promotion("Free Drink", "Get a free drink with any large pizza", piesAndPints.BusinessID);
+                database.Promotion.Add(promo);
 
                 database.SaveChanges();
             }
