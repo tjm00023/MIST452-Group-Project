@@ -166,6 +166,43 @@ namespace SP24MVCGroup01.Data
                 database.SaveChanges();
             }
 
+            if (!database.Promotion.Any())
+            {
+                Business piesAndPints = database.Business.Where(b => b.BusinessName == "Pies & Pints").FirstOrDefault();
+
+                Promotion promo = new Promotion("BOGO Pizza", "Buy one pizza, get one 50% off", piesAndPints.BusinessID);
+                database.Promotion.Add(promo);
+
+                promo = new Promotion("Free Drink", "Get a free drink with any large pizza", piesAndPints.BusinessID);
+                database.Promotion.Add(promo);
+
+                database.SaveChanges();
+            }
+
+            // Seed a CollegeStudent and use it for PromoRedemption
+            if (!database.CollegeStudent.Any())
+            {
+                Address firstAddress = database.Address.FirstOrDefault();
+
+                CollegeStudent student = new CollegeStudent(new DateOnly(2001, 5, 5), firstAddress.AID, "John", "Smith", "304-555-1234", "jsmith@email.com", "password");
+                database.CollegeStudent.Add(student);
+                database.SaveChanges();
+            }
+
+            if (!database.PromoRedemption.Any())
+            {
+                CollegeStudent student = database.CollegeStudent.FirstOrDefault();
+                Promotion promo = database.Promotion.FirstOrDefault();
+
+                // PromoRedemption requires:
+                //   - GUID (string) => student.Id
+                //   - PromoID => promo.PromoID
+                PromoRedemption redemption = new PromoRedemption(student.Id, promo.PromoID);
+                database.PromoRedemption.Add(redemption);
+
+                database.SaveChanges();
+            }
+
             if (!database.Maintenance.Any())
             {
                 AppUser appUser = database.AppUser.Where(a => a.LastName == "AppAdmin").FirstOrDefault();
@@ -595,43 +632,6 @@ namespace SP24MVCGroup01.Data
 
                 Menu m3 = new Menu("Bubble Tea Menu", bubbleFish.BusinessID);
                 database.Menu.Add(m3);
-
-                database.SaveChanges();
-            }
-
-            // Seed a CollegeStudent and use it for PromoRedemption
-            if (!database.CollegeStudent.Any())
-            {
-                Address firstAddress = database.Address.FirstOrDefault();
-
-                CollegeStudent student = new CollegeStudent(new DateOnly(2001, 5, 5), firstAddress.AID, "John", "Smith", "304-555-1234", "jsmith@email.com", "password");
-                database.CollegeStudent.Add(student);
-                database.SaveChanges();
-            }
-            // BROKE HERE 
-            if (!database.Promotion.Any())
-            {
-                Business piesAndPints = database.Business.Where(b => b.BusinessName == "Pies & Pints").FirstOrDefault();
-
-                Promotion promo = new Promotion("BOGO Pizza", "Buy one pizza, get one 50% off", piesAndPints.BusinessID);
-                database.Promotion.Add(promo);
-
-                promo = new Promotion("Free Drink", "Get a free drink with any large pizza", piesAndPints.BusinessID);
-                database.Promotion.Add(promo);
-
-                database.SaveChanges();
-            }
-
-            if (!database.PromoRedemption.Any())
-            {
-                CollegeStudent student = database.CollegeStudent.FirstOrDefault();
-                Promotion promo = database.Promotion.FirstOrDefault();
-
-                    // PromoRedemption requires:
-                    //   - GUID (string) => student.Id
-                    //   - PromoID => promo.PromoID
-                PromoRedemption redemption = new PromoRedemption(student.Id, promo.PromoID);
-                database.PromoRedemption.Add(redemption);
 
                 database.SaveChanges();
             }
