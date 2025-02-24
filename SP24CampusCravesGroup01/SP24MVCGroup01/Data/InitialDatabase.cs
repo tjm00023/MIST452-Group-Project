@@ -585,16 +585,64 @@ namespace SP24MVCGroup01.Data
             if (!database.Menu.Any())
             {
                 Business piesAndPints = database.Business.Where(b => b.BusinessName == "Pies & Pints").FirstOrDefault();
-                Business bubbleFish = database.Business.Where(b => b.BusinessName == "Bubble Fish").FirstOrDefault();
-
                 Menu m1 = new Menu("Main Pizza Menu", piesAndPints.BusinessID);
                 database.Menu.Add(m1);
-
                 Menu m2 = new Menu("Happy Hour Specials", piesAndPints.BusinessID);
                 database.Menu.Add(m2);
 
+                Business bubbleFish = database.Business.Where(b => b.BusinessName == "Bubble Fish").FirstOrDefault();
                 Menu m3 = new Menu("Bubble Tea Menu", bubbleFish.BusinessID);
                 database.Menu.Add(m3);
+                Menu m4 = new Menu("Late Night Snacks", bubbleFish.BusinessID);
+                database.Menu.Add(m4);
+
+                Business momoSnacks = database.Business.Where(b => b.BusinessName == "Momo Snack's").FirstOrDefault();
+                Menu m5 = new Menu("House Special Dumplings", momoSnacks.BusinessID);
+                database.Menu.Add(m5);
+                Menu m6 = new Menu("Late Night Munchies", momoSnacks.BusinessID);
+                database.Menu.Add(m6);
+
+                Business monarcaTaqueria = database.Business.Where(b => b.BusinessName == "Monarca Taqueria").FirstOrDefault();
+                Menu m7 = new Menu("Taco Menu", monarcaTaqueria.BusinessID);
+                database.Menu.Add(m7);
+                Menu m8 = new Menu("Breakfast Burritos", monarcaTaqueria.BusinessID);
+                database.Menu.Add(m8);
+
+                Business theGrind = database.Business.Where(b => b.BusinessName == "The Grind").FirstOrDefault();
+                Menu m9 = new Menu("Coffee & Pastries", theGrind.BusinessID);
+                database.Menu.Add(m9);
+                Menu m10 = new Menu("Lunch Paninis", theGrind.BusinessID);
+                database.Menu.Add(m10);
+
+                Business ironHorseTavern = database.Business.Where(b => b.BusinessName == "Iron Horse Tavern").FirstOrDefault();
+                Menu m11 = new Menu("Bar Menu", ironHorseTavern.BusinessID);
+                database.Menu.Add(m11);
+                Menu m12 = new Menu("Weekend Brunch", ironHorseTavern.BusinessID);
+                database.Menu.Add(m12);
+
+                Business dirtyBird = database.Business.Where(b => b.BusinessName == "Dirty Bird").FirstOrDefault();
+                Menu m13 = new Menu("Chicken Wing Menu", dirtyBird.BusinessID);
+                database.Menu.Add(m13);
+                Menu m14 = new Menu("Late Night Bites", dirtyBird.BusinessID);
+                database.Menu.Add(m14);
+
+                Business freshMint = database.Business.Where(b => b.BusinessName == "Fresh Mint").FirstOrDefault();
+                Menu m15 = new Menu("Vegan & Healthy Foods", freshMint.BusinessID);
+                database.Menu.Add(m15);
+                Menu m16 = new Menu("Smoothies & Salads", freshMint.BusinessID);
+                database.Menu.Add(m16);
+
+                Business mountainStateBrewing = database.Business.Where(b => b.BusinessName == "Mountain State Brewing").FirstOrDefault();
+                Menu m17 = new Menu("Beer & Brews", mountainStateBrewing.BusinessID);
+                database.Menu.Add(m17);
+                Menu m18 = new Menu("Pizza & Pretzels", mountainStateBrewing.BusinessID);
+                database.Menu.Add(m18);
+
+                Business vonBlaze = database.Business.Where(b => b.BusinessName == "Von Blaze").FirstOrDefault();
+                Menu m19 = new Menu("Sandwich Menu", vonBlaze.BusinessID);
+                database.Menu.Add(m19);
+                Menu m20 = new Menu("Craft Cocktails", vonBlaze.BusinessID);
+                database.Menu.Add(m20);
 
                 database.SaveChanges();
             }
