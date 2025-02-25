@@ -5,7 +5,7 @@
 
 <h1>Business Details: @Model.BusinessName</h1>
 
-<br/>
+<br />
 
 <div class="row">
     <div class="col-md-6">
@@ -26,11 +26,36 @@
             <tbody>
                 @foreach (BusinessSchedule schedule in Model.BusinessSchedules)
                 {
+                    // Converting TimeSpan to DateTime for 12hr instead of 24hr format:
+                    var openTime12hr = DateTime.Today.Add(schedule.OpenTime.Value).ToString("h:mm tt");
+                    var closeTime12hr = DateTime.Today.Add(schedule.CloseTime.Value).ToString("h:mm tt");
+
                     <tr>
                         <td>@schedule.DayOfWeek</td>
-                        <td>@schedule.OpenTime</td>
-                        <td>@schedule.CloseTime</td>
-                        @if (schedule.IsClosed == true)
+
+                        @* If closed show "--", else display the 12-hour time *@
+                        <td>
+                            @if (schedule.IsClosed)
+                            {
+                                @("--")
+                            }
+                            else
+                            {
+                                @openTime12hr
+                            }
+                        </td>
+                        <td>
+                            @if (schedule.IsClosed)
+                            {
+                                @("--")
+                            }
+                            else
+                            {
+                                @closeTime12hr
+                            }
+                        </td>
+
+                        @if (schedule.IsClosed)
                         {
                             <td>Closed</td>
                         }
@@ -38,10 +63,14 @@
                         {
                             <td>Open</td>
                         }
+
                         @if (User.IsInRole("Administrator"))
                         {
                             <td>
-                                <a class="btn btn-warning" asp-controller="BusinessSchedule" asp-action="EditBusinessSchedule" asp-route-businessScheduleID="@schedule.BSID">
+                                <a class="btn btn-warning"
+                                   asp-controller="BusinessSchedule"
+                                   asp-action="EditBusinessSchedule"
+                                   asp-route-businessScheduleID="@schedule.BSID">
                                     <i class="bi bi-pencil-square"></i>
                                 </a>
                             </td>
@@ -51,6 +80,7 @@
             </tbody>
         </table>
     </div>
+</div>
     <div class="col-md-6">
         <h2>Address</h2>
         <div class="d-flex justify-content-between align-items-center">
