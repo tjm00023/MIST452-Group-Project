@@ -7,13 +7,10 @@ namespace SP24MVCGroup01.ViewModel
     {
         //Search Criteria
         //Inputs
-        public string? Rating { get; set; }
-        public string? ReviewMessage { get; set; }
-        public DateTime? ReviewDateTime { get; set; }
-        public  Event? Event { get; set; }
-        public Business? Business { get; set; }
-        public CollegeStudent? CollegeStudent { get; set; }
+        public ReviewRating? ReviewRating { get; set; }
+        public int? EventID { get; set; }
+        public int? BusinessID { get; set; }
         //Result
-        public List<Review> Reviews { get; set; }
+        public List<Review> SearchResult { get; set; }
     }
 }

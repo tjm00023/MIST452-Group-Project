@@ -15,5 +15,11 @@ namespace SP24MVCGroup01.Models
         {
             return this.database.Review.Include(r => r.Event).Include(r => r.Business).Include(r => r.CollegeStudent).ToList();
         }
+        public int AddReview(Review review)
+        {
+            this.database.Review.Add(review);
+            this.database.SaveChanges();
+            return review.ReviewID;
+        }
     }
 }

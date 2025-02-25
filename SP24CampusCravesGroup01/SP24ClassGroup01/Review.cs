@@ -13,7 +13,7 @@ namespace SP24ClassGroup01
         [Key]
         public int ReviewID { get; set; }
         [Required]
-        public string Rating { get; set; }
+        public ReviewRating ReviewRating { get; set; } = ReviewRating.Five;
         [Required]
         public string ReviewMessage { get; set; }
         [Required]
@@ -32,9 +32,8 @@ namespace SP24ClassGroup01
         public string GUID { get; set; }
         [ForeignKey(nameof(GUID))]
         public CollegeStudent CollegeStudent { get; set; }
-        public Review(string rating, string reviewMessage, DateTime reviewDateTime, string gUID)
+        public Review( string reviewMessage, DateTime reviewDateTime, string gUID)
         {
-            this.Rating = rating;
             this.ReviewMessage = reviewMessage;
             this.ReviewDateTime = reviewDateTime;
             this.GUID = gUID;
@@ -44,5 +43,15 @@ namespace SP24ClassGroup01
         {
             
         }
+
+        
+    }
+    public enum ReviewRating
+    {
+        Five = 5,
+        Four = 4,
+        Three = 3,
+        Two = 2,
+        One = 1
     }
 }
