@@ -565,16 +565,17 @@ namespace SP24MVCGroup01.Data
             if (!database.Review.Any())
             {
                 Event homecoming = database.Event.Where(ev => ev.EventName == "WVU Homecoming Celebration").FirstOrDefault();
-                Review review = new Review("5 Stars", "Amazing event! Had a blast!", DateTime.Now);
+                CollegeStudent student = database.CollegeStudent.Where(c => c.LastName == "Customer").FirstOrDefault();
+                Review review = new Review("5 Stars", "Amazing event! Had a blast!", DateTime.Now, student.Id);
                 review.EventID = homecoming.EventID;
                 database.Review.Add(review);
 
-                review = new Review("4 Stars", "Very fun, but a bit crowded.", DateTime.Now.AddHours(-2));
+                review = new Review("4 Stars", "Very fun, but a bit crowded.", DateTime.Now.AddHours(-2),student.Id);
                 review.EventID = homecoming.EventID;
                 database.Review.Add(review);
 
                 Event springFling = database.Event.Where(ev => ev.EventName == "Spring Fling").FirstOrDefault();
-                review = new Review("3 Stars", "It was okay, needed more vendors.", DateTime.Now.AddDays(-1));
+                review = new Review("3 Stars", "It was okay, needed more vendors.", DateTime.Now.AddDays(-1), student.Id);
                 review.EventID = springFling.EventID;
                 database.Review.Add(review);
 

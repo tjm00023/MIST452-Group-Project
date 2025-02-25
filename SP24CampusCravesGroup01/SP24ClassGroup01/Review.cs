@@ -20,16 +20,24 @@ namespace SP24ClassGroup01
         public DateTime ReviewDateTime { get; set; }
 
         //Event Foreign Key
-        [Required]
         public int EventID { get; set; }
         [ForeignKey(nameof(EventID))]
         public Event Event { get; set; }
-
-        public Review(string rating, string reviewMessage, DateTime reviewDateTime)
+        //Business Foreign key
+        public int BusinessID { get; set; }
+        [ForeignKey(nameof(BusinessID))]
+        public Business Business { get; set; }
+        //Student Foreign key
+        [Required]
+        public string GUID { get; set; }
+        [ForeignKey(nameof(GUID))]
+        public CollegeStudent CollegeStudent { get; set; }
+        public Review(string rating, string reviewMessage, DateTime reviewDateTime, string gUID)
         {
             this.Rating = rating;
             this.ReviewMessage = reviewMessage;
             this.ReviewDateTime = reviewDateTime;
+            this.GUID = gUID;
         }
 
         public Review()
