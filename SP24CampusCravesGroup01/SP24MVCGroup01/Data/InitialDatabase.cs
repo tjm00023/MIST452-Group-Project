@@ -396,16 +396,17 @@ namespace SP24MVCGroup01.Data
                 // FRESH MINT (a little silly since they reopen after lunch time)
                 // in logic / display will need to aggregate or list both records for each day
                 business = database.Business.Where(a => a.BusinessName == "Fresh Mint").FirstOrDefault();
+                
+                // Sunday: 11:30 AM - 2:30 PM and 4:30 PM - 9:00 PM
+                schedule = new BusinessSchedule(DayOfWeek.Sunday, new TimeSpan(11, 30, 00), new TimeSpan(14, 30, 00), business.BusinessID);
+                database.BusinessSchedule.Add(schedule);
+                schedule = new BusinessSchedule(DayOfWeek.Sunday, new TimeSpan(16, 30, 00), new TimeSpan(21, 00, 00), business.BusinessID);
+                database.BusinessSchedule.Add(schedule);
                 // Monday: Closed
                 schedule = new BusinessSchedule(DayOfWeek.Monday, TimeSpan.Zero, TimeSpan.Zero, business.BusinessID)
                 {
                     IsClosed = true
                 };
-                database.BusinessSchedule.Add(schedule);
-                // Sunday: 11:30 AM - 2:30 PM and 4:30 PM - 9:00 PM
-                schedule = new BusinessSchedule(DayOfWeek.Sunday, new TimeSpan(11, 30, 00), new TimeSpan(14, 30, 00), business.BusinessID);
-                database.BusinessSchedule.Add(schedule);
-                schedule = new BusinessSchedule(DayOfWeek.Sunday, new TimeSpan(16, 30, 00), new TimeSpan(21, 00, 00), business.BusinessID);
                 database.BusinessSchedule.Add(schedule);
                 // Tuesday: 11:30 AM - 2:30 PM and 4:30 PM - 9:00 PM
                 schedule = new BusinessSchedule(DayOfWeek.Tuesday, new TimeSpan(11, 30, 00), new TimeSpan(14, 30, 00), business.BusinessID);
