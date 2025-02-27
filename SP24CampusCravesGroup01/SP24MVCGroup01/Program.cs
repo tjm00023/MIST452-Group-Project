@@ -25,6 +25,7 @@ builder.Services.AddTransient<IMenuRepo, MenuRepo>();
 builder.Services.AddTransient<IBusinessScheduleRepo, BusinessScheduleRepo>();
 
 builder.Services.AddTransient<IAppUserRepo, AppUserRepo>();
+builder.Services.AddTransient<IEventRepo, EventRepo>();
 
 
 

@@ -1,0 +1,108 @@
+﻿@model SearchEventViewModel
+
+@{
+    ViewData["Title"] = "Search Events";
+}
+
+<h1>Search Events</h1>
+
+@* Search Form *@
+<form asp-controller="Event" asp-action="SearchEvent" method="post">
+    <div class="row">
+        <div class="col-md-4">
+            <div class="form-group">
+                @* Input field for event name *@
+                <label class="control-label">Event Name</label>
+                <input class="form-control" asp-for="EventName" />
+            </div>
+        </div>
+    </div>
+
+    <div class="row">
+        <div class="col-md-4">
+            <div class="form-group">
+                @* Input field for start date *@
+                <label class="control-label">Start Date</label>
+                <input type="date" class="form-control" asp-for="StartDate" />
+            </div>
+        </div>
+    </div>
+
+    <br />
+
+    @* Submit button for searching events *@
+    <div>
+        <button type="submit" class="btn btn-primary">Search</button>
+    </div>
+</form>
+
+@* Display search results if available *@
+@if (Model.SearchResult != null)
+{
+    @if (Model.SearchResult.Any())
+    {
+        <br />
+        <br />
+        <br />
+
+        @* Table to display search results *@
+        <table class="table table-bordered table-striped">
+            <thead>
+                <tr>
+                    <th>Event ID</th>
+                    <th>Event Name</th>
+                    <th>Start Date</th>
+                    <th>End Date</th>
+                    <th>College ID</th>
+
+                    @* Show actions only for administrators *@
+                    @if (User.IsInRole("Administrator"))
+                    {
+                        <th>Actions</th>
+                    }
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var eventObj in Model.SearchResult)
+                {
+                    <tr>
+                        <td>@eventObj.EventID</td>
+                        <td>@eventObj.EventName</td>
+                        <td>@eventObj.StartDate.ToShortDateString()</td>
+                        <td>@eventObj.EndDate.ToShortDateString()</td>
+                        <td>@eventObj.CollegeID</td>
+
+                        @* Show edit/delete buttons only for administrators *@
+                        @if (User.IsInRole("Administrator"))
+                        {
+                            <td>
+                                @* Edit Event Button *@
+                                <a class="btn btn-warning"
+                                   asp-controller="Event"
+                                   asp-action="EditEvent"
+                                   asp-route-eventID="@eventObj.EventID">
+                                    <i class="bi bi-pencil-square"></i>
+                                </a>
+
+                                @* Delete Event Button *@
+                                <a class="btn btn-danger"
+                                   asp-controller="Event"
+                                   asp-action="ConfirmDeleteEvent"
+                                   asp-route-eventID="@eventObj.EventID">
+                                    <i class="bi bi-trash"></i>
+                                </a>
+                            </td>
+                        }
+                    </tr>
+                }
+            </tbody>
+        </table>
+    }
+    else
+    {
+        @* Display message if no search results are found *@
+        <p>The search returned no results!</p>
+    }
+}
+
+

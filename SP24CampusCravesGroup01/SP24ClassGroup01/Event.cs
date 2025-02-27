@@ -27,6 +27,8 @@ namespace SP24ClassGroup01
         //Lists
         public List<Business> Businesses { get; set; } = new List<Business>();
 
+        public List<EventSchedule> EventSchedules { get; set; } = new List<EventSchedule>();
+
         //College Foreign Key
         [Required]
         public int CollegeID { get; set; }
