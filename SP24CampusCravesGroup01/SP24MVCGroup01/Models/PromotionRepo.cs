@@ -31,5 +31,10 @@ namespace SP24MVCGroup01.Models
             this.database.Promotion.Update(promotion);
             this.database.SaveChanges();
         }
+        public void DeletePromotion(Promotion promotion)
+        {
+            this.database.Promotion.Remove(promotion);
+            this.database.SaveChanges();
+        }
     }
 }

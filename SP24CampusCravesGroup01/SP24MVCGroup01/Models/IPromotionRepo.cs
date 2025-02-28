@@ -11,5 +11,7 @@ namespace SP24MVCGroup01.Models
         public Promotion FindPromotion(int promoID);
 
         public void EditPromotion(Promotion promotion);
+
+        public void DeletePromotion(Promotion promotion);
     }
 }

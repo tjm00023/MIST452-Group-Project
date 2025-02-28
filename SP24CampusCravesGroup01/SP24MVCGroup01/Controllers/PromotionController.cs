@@ -87,5 +87,27 @@ namespace SP24MVCGroup01.Controllers
                 return View(viewModel);
             }
         }
+
+        [HttpGet]
+        [Authorize(Roles = "BusinessAdmin")]
+        public IActionResult ConfirmDeletePromotion(int promotionID)
+        {
+            Promotion promotion = this.iPromotionRepo.FindPromotion(promotionID);
+            PromotionViewModel viewModel = new PromotionViewModel();
+            viewModel.PromoID = promotion.PromoID;
+            viewModel.PromoTitle = promotion.PromoTitle;
+            viewModel.PromoDetails = promotion.PromoDetails;
+            
+            return View(viewModel);
+        }
+
+        [HttpPost]
+        [Authorize(Roles = "BusinessAdmin")]
+        public IActionResult DeletePromotion(int promotionID)
+        {
+            Promotion promotion = this.iPromotionRepo.FindPromotion(promotionID);
+            this.iPromotionRepo.DeletePromotion(promotion);
+            return RedirectToAction("Index");
+        }
     }
 }

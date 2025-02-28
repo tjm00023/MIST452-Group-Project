@@ -94,6 +94,22 @@ namespace SP24TestGroup01
             Assert.Equal(expectedError, result[0].ErrorMessage);
         }
 
+        [Fact]
+        public void ShouldDeleteBusiness()
+        {
+            //Arrange
+            Promotion promotion = new Promotion("Test", "Test Details", 1);
+            promotion.PromoID = 1;
+            this.mockPromotionRepo.Setup(m => m.FindPromotion(promotion.BusinessID)).Returns(promotion);
+            //Act
+            this.controller.DeletePromotion(promotion.PromoID);
+
+
+            //Assert
+            this.mockPromotionRepo.Verify(m => m.DeletePromotion(promotion), Times.Once);
+        }
+
+
         //Mock Promotion Data
         public List<Promotion> CreateMockPromotions()
         {
