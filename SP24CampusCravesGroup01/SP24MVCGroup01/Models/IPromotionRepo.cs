@@ -9,5 +9,7 @@ namespace SP24MVCGroup01.Models
         public List<Promotion> ListAllPromotions();
 
         public Promotion FindPromotion(int promoID);
+
+        public void EditPromotion(Promotion promotion);
     }
 }

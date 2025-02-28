@@ -26,5 +26,10 @@ namespace SP24MVCGroup01.Models
         {
             return this.database.Promotion.Include(p => p.Business).Where(p => p.PromoID == promoID).FirstOrDefault();
         }
+        public void EditPromotion(Promotion promotion)
+        {
+            this.database.Promotion.Update(promotion);
+            this.database.SaveChanges();
+        }
     }
 }

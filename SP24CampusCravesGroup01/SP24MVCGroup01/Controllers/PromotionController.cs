@@ -49,5 +49,43 @@ namespace SP24MVCGroup01.Controllers
                 return View(viewModel);
             }
         }
+
+        [HttpGet]
+        [Authorize(Roles = "BusinessAdmin")]
+        public IActionResult EditPromotion(int promoID)
+        {
+            Promotion promotion = this.iPromotionRepo.FindPromotion(promoID);
+            PromotionViewModel viewModel = new PromotionViewModel();
+
+            viewModel.PromoID = promotion.PromoID;
+            viewModel.PromoTitle = promotion.PromoTitle;
+            viewModel.PromoDetails = promotion.PromoDetails;
+
+            return View(viewModel);
+        }
+
+        [HttpPost]
+        [Authorize(Roles = "BusinessAdmin")]
+        public IActionResult EditPromotion(PromotionViewModel viewModel)
+        {
+            if (ModelState.IsValid)
+            {
+                //Find Existing Record
+                Promotion promotion = this.iPromotionRepo.FindPromotion(viewModel.PromoID.Value);
+
+                //Update values
+                promotion.PromoTitle = viewModel.PromoTitle;
+                promotion.PromoDetails = viewModel.PromoDetails;
+                
+
+                //Save Changes
+                this.iPromotionRepo.EditPromotion(promotion);
+                return RedirectToAction("Index");
+            }
+            else
+            {
+                return View(viewModel);
+            }
+        }
     }
 }

@@ -42,6 +42,33 @@ namespace SP24TestGroup01
             this.mockPromotionRepo.Verify(m => m.AddPromotion(It.IsAny<Promotion>()), Times.Once());
 
         }
+
+        [Fact]
+        public void ShouldEditPromotion()
+        {
+            //Arrange
+            PromotionViewModel viewModel = new PromotionViewModel();
+            viewModel.PromoID = 1;
+            viewModel.PromoTitle = "Test";
+            viewModel.PromoDetails = "Test";
+          
+            this.mockPromotionRepo.Setup(b => b.ListAllPromotions()).Returns(CreateMockPromotions());
+
+            Promotion oldPromotion = new Promotion("old", "old", 1);
+            oldPromotion.PromoID = 1;
+
+            this.mockPromotionRepo.Setup(b => b.FindPromotion(oldPromotion.PromoID)).Returns(oldPromotion);
+
+            //Act
+            this.controller.EditPromotion(viewModel);
+
+            //Assert
+            this.mockPromotionRepo.Verify(b => b.EditPromotion(It.IsAny<Promotion>()), Times.Once);
+
+            Assert.Equal(viewModel.PromoTitle, oldPromotion.PromoTitle);
+            Assert.Equal(viewModel.PromoDetails, oldPromotion.PromoDetails);
+        }
+
         [Fact]
         public void ShouldNotAddEditPromotion()
         {
