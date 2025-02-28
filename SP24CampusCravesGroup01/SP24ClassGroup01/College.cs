@@ -26,6 +26,7 @@ namespace SP24ClassGroup01
         //Lists
         public List<Event> Events { get; set; } = new List<Event>();
         public List<CollegeStudent> CollegeStudents { get; set; } = new List<CollegeStudent>();
+        public List<CollegeAdmin> CollegeAdmins { get; set; } = new List<CollegeAdmin>();
 
         public College(string collegeName, string collegeColors)
         {
