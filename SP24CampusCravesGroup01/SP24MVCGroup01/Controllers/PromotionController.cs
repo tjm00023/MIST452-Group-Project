@@ -27,6 +27,7 @@ namespace SP24MVCGroup01.Controllers
         [Authorize(Roles = "BusinessAdmin")]
         public IActionResult AddPromotion(PromotionViewModel viewModel)
         {
+            //Added to remind about checking for existing Promotions
             List<Promotion> existingPromotions = this.iPromotionRepo.ListAllPromotions();
 
             //PRECHECKS
@@ -97,7 +98,7 @@ namespace SP24MVCGroup01.Controllers
             viewModel.PromoID = promotion.PromoID;
             viewModel.PromoTitle = promotion.PromoTitle;
             viewModel.PromoDetails = promotion.PromoDetails;
-            
+            viewModel.BusinessID = promotion.BusinessID;
             return View(viewModel);
         }
 

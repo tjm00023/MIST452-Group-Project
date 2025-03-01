@@ -23,6 +23,8 @@ namespace SP24MVCGroup01.Data
                 IdentityRole role = new IdentityRole("Administrator");
                 roleManager.CreateAsync(role).Wait();
 
+                //Need to add role for CollegeAdmin
+
                 role = new IdentityRole("BusinessAdmin");
                 roleManager.CreateAsync(role).Wait();
 
@@ -41,6 +43,8 @@ namespace SP24MVCGroup01.Data
                     "Test.Administrator1@test.com", "Test.Administrator1");
                 userManager.CreateAsync(user).Wait();
                 userManager.AddToRoleAsync(user, "Administrator").Wait();
+
+                //Need to add test user for College Admin
 
                 user = new AppUser("Test", "BusinessAdmin", "1234567890",
                     "Test.BusinessAdmin1@test.com", "Test.BusinessAdmin1");
