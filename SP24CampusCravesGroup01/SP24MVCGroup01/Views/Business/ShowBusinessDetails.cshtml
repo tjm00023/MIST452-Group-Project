@@ -1,6 +1,8 @@
 ﻿@model Business
 @{
     ViewData["Title"] = "Show Business Details";
+    // Group schedules by DayOfWeek
+    var groupedSchedules = Model.BusinessSchedules.GroupBy(s => s.DayOfWeek).OrderBy(g => g.Key).ToList();
 }
 
 <h1>Business Details: @Model.BusinessName</h1>
@@ -24,58 +26,68 @@
                 </tr>
             </thead>
             <tbody>
-                @foreach (BusinessSchedule schedule in Model.BusinessSchedules)
+                @foreach (var group in groupedSchedules)
                 {
-                    // Converting TimeSpan to DateTime for 12hr instead of 24hr format:
-                    var openTime12hr = DateTime.Today.Add(schedule.OpenTime.Value).ToString("h:mm tt");
-                    var closeTime12hr = DateTime.Today.Add(schedule.CloseTime.Value).ToString("h:mm tt");
-
-                    <tr>
-                        <td>@schedule.DayOfWeek</td>
-
-                        @* If closed show "--", else display the 12-hour time *@
-                        <td>
-                            @if (schedule.IsClosed)
+                    int shiftCount = group.Count();
+                    bool isFirstShift = true;
+                    foreach (var sched in group.OrderBy(s => s.OpenTime))
+                    {
+                        <tr>
+                            @* For the first shift in the group, output the day cell with a rowspan *@
+                            @if (isFirstShift)
                             {
-                                @("--")
+                                <td rowspan="@shiftCount">@group.Key</td>
                             }
-                            else
-                            {
-                                @openTime12hr
-                            }
-                        </td>
-                        <td>
-                            @if (schedule.IsClosed)
-                            {
-                                @("--")
-                            }
-                            else
-                            {
-                                @closeTime12hr
-                            }
-                        </td>
-
-                        @if (schedule.IsClosed)
-                        {
-                            <td>Closed</td>
-                        }
-                        else
-                        {
-                            <td>Open</td>
-                        }
-
-                        @if (User.IsInRole("Administrator"))
-                        {
                             <td>
-                                <a class="btn btn-warning"
-                                   asp-controller="BusinessSchedule"
-                                   asp-action="EditBusinessSchedule"
-                                   asp-route-businessScheduleID="@schedule.BSID">
-                                    <i class="bi bi-pencil-square"></i>
-                                </a>
+                                @* used to hide open/close time if business is closed on that day *@
+                                @* @if (sched.IsClosed)
+                                {
+                                @("--")
+                                }
+                                else
+                                { *@
+                                @DateTime.Today.Add(sched.OpenTime.Value).ToString("h:mm tt")
+                                @* } *@
                             </td>
+                            <td>
+                                @* used to hide open/close time if business is closed on that day *@
+                                @* @if (sched.IsClosed)
+                                {
+                                @("--")
+                                }
+                                else
+                                { *@
+                                @DateTime.Today.Add(sched.CloseTime.Value).ToString("h:mm tt")
+                                @* } *@
+                            </td>
+                            <td>
+                                @(sched.IsClosed ? "Closed" : "Open")
+                            </td>
+                            @if (User.IsInRole("Administrator"))
+                            {
+                                @if (isFirstShift)
+                                {
+                                    <td rowspan="@shiftCount" class="text-center">
+                                        <a class="btn btn-warning"
+                                           asp-controller="BusinessSchedule"
+                                           asp-action="EditBusinessDaySchedule"
+                                           asp-route-businessId="@Model.BusinessID"
+                                           asp-route-day="@( (int)group.Key)">
+                                            <i class="bi bi-pencil-square"></i>
+                                        </a>
+                                        @*
+                                        ^^ line 72, need to pass day of week as an int in order for edit
+                                        button to redirect to the correct edit page
+                                        *@
+                                    </td>
+                                }
+                            }
+                        </tr>
+                        if (isFirstShift)
+                        {
+                            isFirstShift = false;
                         }
-                    </tr>
+                    }
                 }
             </tbody>
         </table>
@@ -111,7 +123,6 @@
         </div>
         <div id="map" style="height: 300px;"></div>
     </div>
-
 </div>
 
 <br />
@@ -178,7 +189,6 @@
         }
     </div>
 
-
     <div class="col-md-6">
         <h4>Account Owner(s) Details</h4>
         <ul>
@@ -193,8 +203,6 @@
         </ul>
     </div>
 </div>
-
-
 
 <link rel="stylesheet" href="https://atlas.microsoft.com/sdk/css/atlas.min.css?api-version=2.0" />
 <script src="https://atlas.microsoft.com/sdk/js/atlas.min.js?api-version=2.0"></script>
@@ -215,12 +223,12 @@
         datasource = new atlas.source.DataSource();
         map.sources.add(datasource);
 
-        
+
         var marker = new atlas.HtmlMarker({
             position: [businessMapMarker.Longitude, businessMapMarker.Latitude],
             htmlContent: `<div style="padding: 5px; background-color: ${businessMapMarker.Color}; border-radius: 5px; max-width: 150px; text-align: center; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">
-                        <span style="color: white; font-size: 14px;">${businessMapMarker.Label}</span>
-                      </div>`
+                            <span style="color: white; font-size: 14px;">${businessMapMarker.Label}</span>
+                          </div>`
         })
         map.markers.add(marker);
     })
