@@ -1,31 +1,103 @@
-﻿@model BusinessScheduleViewModel
+﻿@model SP24MVCGroup01.ViewModel.BusinessScheduleViewModel
 @{
     ViewData["Title"] = "Edit Business Schedule";
 }
 
 <h2>Edit Business Schedule For @Model.DayOfWeek</h2>
 
-<form asp-controller="BusinessSchedule" asp-action="EditBusinessSchedule" method="post">
-    <input asp-for="BusinessID" type="hidden" />
-    <input asp-for="BSID" type="hidden" />
-    <div class="row">
-        <div class="col-md-6">
-            <div class="form-group">
-                <label class="control-lable">Open Time Time</label>
-                <input class="form-control" type="time" asp-for="OpenTime" />
+<form asp-controller="BusinessSchedule" asp-action="EditBusinessDaySchedule" method="post">
+    <input type="hidden" asp-for="BusinessID" />
+    <div id="shiftsContainer">
+        @for (int i = 0; i < Model.Shifts.Count; i++)
+        {
+            <div class="shift-entry" data-index="@i">
+                <h4>
+                    Shift <span class="shift-number">@(i + 1)</span>
+                    <button type="button" class="btn btn-danger btn-sm remove-shift">Remove</button>
+                </h4>
+                <!-- Hidden field to mark deletion -->
+                <input type="hidden" asp-for="Shifts[@i].IsDeleted" class="is-deleted" value="false" />
+                @if (Model.Shifts[i].BSID.HasValue)
+                {
+                    <input type="hidden" asp-for="Shifts[@i].BSID" />
+                }
+                <div class="form-group">
+                    <label asp-for="Shifts[@i].OpenTime"></label>
+                    <input asp-for="Shifts[@i].OpenTime" type="time" class="form-control" />
+                    <span asp-validation-for="Shifts[@i].OpenTime" class="text-danger"></span>
+                </div>
+                <div class="form-group">
+                    <label asp-for="Shifts[@i].CloseTime"></label>
+                    <input asp-for="Shifts[@i].CloseTime" type="time" class="form-control" />
+                    <span asp-validation-for="Shifts[@i].CloseTime" class="text-danger"></span>
+                </div>
+                <div class="form-check">
+                    <input asp-for="Shifts[@i].IsClosed" type="checkbox" class="form-check-input" />
+                    <label asp-for="Shifts[@i].IsClosed" class="form-check-label">Closed</label>
+                    <span asp-validation-for="Shifts[@i].IsClosed" class="text-danger"></span>
+                </div>
+                <hr />
             </div>
-        </div>
-        <div class="col-md-6">
-            <div class="form-group">
-                <label class="control-lable">End Date Time</label>
-                <input class="form-control" type="time" asp-for="CloseTime" />
-            </div>
-        </div>
-        <div class="form-check">
-            <input asp-for="IsClosed" type="checkbox" class="form-check-input" />
-            <label asp-for="IsClosed" class="form-check-label">Closed</label>
-            <span asp-validation-for="IsClosed" class="text-danger"></span>
-        </div>
+        }
     </div>
+    <button type="button" id="addShiftBtn" class="btn btn-secondary">Add Another Shift</button>
+    <br /><br />
     <button type="submit" class="btn btn-primary">Save Schedule</button>
 </form>
+
+@section Scripts {
+    <script>
+        document.getElementById("addShiftBtn").addEventListener("click", function () {
+            var container = document.getElementById("shiftsContainer");
+            // Use the first visible shift-entry as template.
+            var template = container.querySelector(".shift-entry:not([style*='display: none'])") || container.getElementsByClassName("shift-entry")[0];
+            var shiftEntries = container.getElementsByClassName("shift-entry");
+            var newIndex = shiftEntries.length;  // new index is the new count
+
+            var newShift = template.cloneNode(true);
+            // Replace indices in the cloned HTML (for proper model binding)
+            newShift.innerHTML = newShift.innerHTML.replace(/\[\d+\]/g, "[" + newIndex + "]");
+
+            // Clear input values in the cloned block and ensure it's visible
+            var inputs = newShift.querySelectorAll("input");
+            inputs.forEach(function (input) {
+                if (input.type === "checkbox") {
+                    input.checked = false;
+                } else {
+                    input.value = "";
+                }
+            });
+            newShift.style.display = "block";
+            // Reset the hidden IsDeleted field to "false"
+            var isDeletedInput = newShift.querySelector(".is-deleted");
+            if (isDeletedInput) {
+                isDeletedInput.value = "false";
+            }
+
+            // Update the shift number displayed in the header.
+            var headerNumberSpan = newShift.querySelector(".shift-number");
+            if (headerNumberSpan) {
+                headerNumberSpan.innerText = (newIndex + 1).toString();
+            }
+
+            container.appendChild(newShift);
+        });
+    </script>
+    <script>
+        document.addEventListener("click", function (e) {
+            if (e.target && e.target.classList.contains("remove-shift")) {
+                // Find the parent shift-entry
+                var shiftEntry = e.target.closest(".shift-entry");
+                if (shiftEntry) {
+                    // Set the hidden field value for IsDeleted to true
+                    var isDeletedInput = shiftEntry.querySelector(".is-deleted");
+                    if (isDeletedInput) {
+                        isDeletedInput.value = "true";
+                    }
+                    // Hide the shift entry from the UI
+                    shiftEntry.style.display = "none";
+                }
+            }
+        });
+    </script>
+}

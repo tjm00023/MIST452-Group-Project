@@ -35,5 +35,19 @@ namespace SP24MVCGroup01.Models
             this.database.SaveChanges();
         }
 
+        public List<BusinessSchedule> GetSchedulesForDay(int businessId, DayOfWeek day)
+        {
+            return this.database.BusinessSchedule.Where(bs => bs.BusinessID == businessId && bs.DayOfWeek == day).ToList();
+        }
+
+        public void DeleteBusinessSchedule(int bsid)
+        {
+            var schedule = this.database.BusinessSchedule.FirstOrDefault(s => s.BSID == bsid);
+            if (schedule != null)
+            {
+                this.database.BusinessSchedule.Remove(schedule);
+                this.database.SaveChanges();
+            }
+        }
     }
 }

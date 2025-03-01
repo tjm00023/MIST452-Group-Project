@@ -1,10 +1,14 @@
-﻿@model BusinessScheduleViewModel
+﻿@model SP24MVCGroup01.ViewModel.BusinessScheduleViewModel
 @{
     ViewData["Title"] = "Add Business Schedule";
+    // Ensure there is at least one shift
+    if (!Model.Shifts.Any())
+    {
+        Model.Shifts.Add(new SP24MVCGroup01.ViewModel.ShiftViewModel());
+    }
 }
 
 <h1>Add Business Schedule</h1>
-
 
 <form asp-action="AddBusinessSchedule" method="post">
     <div class="form-group">
@@ -19,52 +23,58 @@
         <span asp-validation-for="DayOfWeek" class="text-danger"></span>
     </div>
 
-    <div class="form-group">
-        <label asp-for="OpenTime"></label>
-        <input asp-for="OpenTime" type="time" class="form-control" />
-        <span asp-validation-for="OpenTime" class="text-danger"></span>
+    <div id="shiftsContainer">
+        @for (int i = 0; i < Model.Shifts.Count; i++)
+        {
+            <div class="shift-group" data-index="@i">
+                <h4>Shift @(i + 1)</h4>
+                <div class="form-group">
+                    <label asp-for="Shifts[@i].OpenTime"></label>
+                    <input asp-for="Shifts[@i].OpenTime" type="time" class="form-control" />
+                    <span asp-validation-for="Shifts[@i].OpenTime" class="text-danger"></span>
+                </div>
+                <div class="form-group">
+                    <label asp-for="Shifts[@i].CloseTime"></label>
+                    <input asp-for="Shifts[@i].CloseTime" type="time" class="form-control" />
+                    <span asp-validation-for="Shifts[@i].CloseTime" class="text-danger"></span>
+                </div>
+                <div class="form-check">
+                    <input asp-for="Shifts[@i].IsClosed" type="checkbox" class="form-check-input" />
+                    <label asp-for="Shifts[@i].IsClosed" class="form-check-label">Closed</label>
+                    <span asp-validation-for="Shifts[@i].IsClosed" class="text-danger"></span>
+                </div>
+                <hr />
+            </div>
+        }
     </div>
 
-    <div class="form-group">
-        <label asp-for="CloseTime"></label>
-        <input asp-for="CloseTime" type="time" class="form-control" />
-        <span asp-validation-for="CloseTime" class="text-danger"></span>
-    </div>
-
-    <div class="form-check">
-        <input asp-for="IsClosed" type="checkbox" class="form-check-input" />
-        <label asp-for="IsClosed" class="form-check-label">Closed</label>
-        <span asp-validation-for="IsClosed" class="text-danger"></span>
-    </div>
-
+    <button type="button" id="addShiftBtn" class="btn btn-secondary">Add Another Shift</button>
+    <br /><br />
     <button type="submit" class="btn btn-primary">Save Schedule</button>
 </form>
 
 @section Scripts {
-    @{
-        await Html.RenderPartialAsync("_ValidationScriptsPartial");
-    }
+    <script>
+        // When the "Add Another Shift" button is clicked, clone the last shift input group.
+        document.getElementById("addShiftBtn").addEventListener("click", function () {
+            var container = document.getElementById("shiftsContainer");
+            var shiftGroups = container.getElementsByClassName("shift-group");
+            var newIndex = shiftGroups.length;
+            // Clone the last shift-group
+            var lastShift = shiftGroups[shiftGroups.length - 1];
+            var newShift = lastShift.cloneNode(true);
+            // Update all occurrences of an index inside square brackets (e.g. [0]) to the new index
+            newShift.innerHTML = newShift.innerHTML.replace(/\[\d+\]/g, "[" + newIndex + "]");
+            // Clear values in the cloned inputs
+            var inputs = newShift.querySelectorAll("input");
+            inputs.forEach(function (input) {
+                if (input.type === "checkbox") {
+                    input.checked = false;
+                } else {
+                    input.value = "";
+                }
+            });
+            container.appendChild(newShift);
+        });
+    </script>
 }
-<script>
-    document.addEventListener("DOMContentLoaded", function () {
-        const isClosedCheckbox = document.querySelector("#IsClosed");
-        const openTimeInput = document.querySelector("#OpenTime");
-        const closeTimeInput = document.querySelector("#CloseTime");
-
-        function toggleTimeInputs() {
-            if (isClosedCheckbox.checked) {
-                openTimeInput.disabled = true;
-                closeTimeInput.disabled = true;
-            } else {
-                openTimeInput.disabled = false;
-                closeTimeInput.disabled = false;
-            }
-        }
-
-        // Run on load
-        toggleTimeInputs();
-
-        // Add event listener
-        isClosedCheckbox.addEventListener("change", toggleTimeInputs);
-    });
-</script>
