@@ -18,6 +18,14 @@ namespace SP24ClassGroup01
         [Required]
         public string PromoDetails { get; set; }
 
+        // New things to think about adding
+
+        // Discount Amount
+        // Discounted Item(s)
+        // Available Uses/Claims/ Times this promotion can be claimed
+        // Available Date (Maybe user wants to pre-add a promotion to be available by a certain date)
+        // Expiration Date
+
         //Business Foreign Key
         [Required]
         public int BusinessID { get; set; }
