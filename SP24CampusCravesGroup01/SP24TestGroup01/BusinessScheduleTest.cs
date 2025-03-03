@@ -57,7 +57,7 @@ namespace SP24TestGroup01
             this.mockBusinessScheduleRepo.Setup(b => b.FindBusinessSchedule(1)).Returns(oldSchedule);
 
             // Act: Call the POST action for editing the day's schedule
-            var result = this.controller.EditBusinessDaySchedule(viewModel);
+            IActionResult result = this.controller.EditBusinessSchedule(viewModel);
 
             // Assert:
             // Verify that the repository's edit method was called exactly once
@@ -92,7 +92,7 @@ namespace SP24TestGroup01
 
             // Act:
             // Call the POST action.
-            IActionResult result = controller.EditBusinessDaySchedule(viewModel);
+            IActionResult result = controller.EditBusinessSchedule(viewModel);
 
             // Assert:
             // Verify that the repository's Add method was called once
@@ -121,7 +121,7 @@ namespace SP24TestGroup01
             };
 
             // Act: Call the POST action.
-            IActionResult result = controller.EditBusinessDaySchedule(viewModel);
+            IActionResult result = controller.EditBusinessSchedule(viewModel);
 
             // Assert: Verify that the repository's Delete method was called with BSID = 51
             mockBusinessScheduleRepo.Verify(repo => repo.DeleteBusinessSchedule(51), Times.Once);

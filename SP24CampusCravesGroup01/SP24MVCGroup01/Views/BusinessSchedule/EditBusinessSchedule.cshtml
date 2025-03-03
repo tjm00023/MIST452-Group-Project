@@ -5,7 +5,7 @@
 
 <h2>Edit Business Schedule For @Model.DayOfWeek</h2>
 
-<form asp-controller="BusinessSchedule" asp-action="EditBusinessDaySchedule" method="post">
+<form asp-controller="BusinessSchedule" asp-action="EditBusinessSchedule" method="post">
     <input type="hidden" asp-for="BusinessID" />
     <div id="shiftsContainer">
         @for (int i = 0; i < Model.Shifts.Count; i++)
@@ -49,10 +49,14 @@
     <script>
         document.getElementById("addShiftBtn").addEventListener("click", function () {
             var container = document.getElementById("shiftsContainer");
-            // Use the first visible shift-entry as template.
-            var template = container.querySelector(".shift-entry:not([style*='display: none'])") || container.getElementsByClassName("shift-entry")[0];
-            var shiftEntries = container.getElementsByClassName("shift-entry");
-            var newIndex = shiftEntries.length;  // new index is the new count
+            // Count only visible shift entries (not hidden ones)
+            var visibleShifts = container.querySelectorAll(".shift-entry:not([style*='display: none'])");
+            var newIndex = visibleShifts.length;  // new index is the count of currently visible shifts
+
+            // Use the first visible shift-entry as a template.
+            var template = visibleShifts.length > 0
+                ? visibleShifts[0]
+                : container.getElementsByClassName("shift-entry")[0];
 
             var newShift = template.cloneNode(true);
             // Replace indices in the cloned HTML (for proper model binding)
@@ -73,13 +77,11 @@
             if (isDeletedInput) {
                 isDeletedInput.value = "false";
             }
-
             // Update the shift number displayed in the header.
             var headerNumberSpan = newShift.querySelector(".shift-number");
             if (headerNumberSpan) {
                 headerNumberSpan.innerText = (newIndex + 1).toString();
             }
-
             container.appendChild(newShift);
         });
     </script>

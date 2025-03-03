@@ -35,31 +35,6 @@ namespace SP24MVCGroup01.Data
                 database.SaveChanges();
             }
 
-            if (!database.AppUser.Any())
-            {
-                AppUser user = new AppUser("Test", "Administrator", "1234567890",
-                    "Test.Administrator1@test.com", "Test.Administrator1");
-                userManager.CreateAsync(user).Wait();
-                userManager.AddToRoleAsync(user, "Administrator").Wait();
-
-                user = new AppUser("Test", "BusinessAdmin", "1234567890",
-                    "Test.BusinessAdmin1@test.com", "Test.BusinessAdmin1");
-                userManager.CreateAsync(user).Wait();
-                userManager.AddToRoleAsync(user, "BusinessAdmin").Wait();
-
-                user = new AppUser("Test", "Customer", "1234567890",
-                    "Test.CollegeStudent1@test.com", "Test.CollegeStudent1");
-                userManager.CreateAsync(user).Wait();
-                userManager.AddToRoleAsync(user, "CollegeStudent").Wait();
-
-                user = new AppAdmin("Test", "AppAdmin", "1234567890",
-                    "Test.AppAdmin1@test.com", "Test.AppAdmin1");
-                userManager.CreateAsync(user).Wait();
-                userManager.AddToRoleAsync(user, "AppAdmin").Wait();
-
-                database.SaveChanges();
-            }
-
             if (!database.Address.Any())
             {
                 Address address = new Address("1002 Suncrest Town Centre Drive", "Morgantown", "WV", "26505", "USA");
@@ -90,6 +65,10 @@ namespace SP24MVCGroup01.Data
                 database.Address.Add(address);
 
                 address = new Address("1 Wall St", "Morgantown", "WV", "26505", "USA");
+                database.Address.Add(address);
+
+                //Addresses for CollegeStudent 
+                address = new Address("461 High St", "Morgantown", "WV", "26505", "USA");
                 database.Address.Add(address);
 
                 // Address for Colleges 
@@ -162,6 +141,68 @@ namespace SP24MVCGroup01.Data
 
                 business = new Business("Von Blaze", address.AID);
                 database.Business.Add(business);
+
+                database.SaveChanges();
+            }
+
+            if (!database.College.Any())
+            {
+                Address address = database.Address.Where(a => a.Street == "1 Campus Dr").FirstOrDefault();
+                College college = new College("West Virginia University", "Gold and Blue");
+                college.AID = address.AID;
+                database.College.Add(college);
+
+                address = database.Address.Where(a => a.Street == "123 College Way").FirstOrDefault();
+                college = new College("Mountaineer Community College", "Black and Red");
+                college.AID = address.AID;
+                database.College.Add(college);
+
+                address = database.Address.Where(a => a.Street == "1 John Marshall Dr").FirstOrDefault();
+                college = new College("Marshall University", "Green and White");
+                college.AID = address.AID;
+                database.College.Add(college);
+
+                address = database.Address.Where(a => a.Street == "301 N King St").FirstOrDefault();
+                college = new College("Shepherd University", "Blue and Gold");
+                college.AID = address.AID;
+                database.College.Add(college);
+
+                address = database.Address.Where(a => a.Street == "100 Vermillion St").FirstOrDefault();
+                college = new College("Concord University", "Maroon and Gray");
+                college.AID = address.AID;
+                database.College.Add(college);
+
+                database.SaveChanges();
+            }
+
+            if (!database.AppUser.Any())
+            {
+                AppUser user = new AppUser("Test", "Administrator", "1234567890",
+                    "Test.Administrator1@test.com", "Test.Administrator1");
+                userManager.CreateAsync(user).Wait();
+                userManager.AddToRoleAsync(user, "Administrator").Wait();
+
+                user = new BusinessAdmin(1, "Test", "BusinessAdmin", "1234567890",
+                    "Test.BusinessAdmin1@test.com", "Test.BusinessAdmin1");
+                userManager.CreateAsync(user).Wait();
+                userManager.AddToRoleAsync(user, "BusinessAdmin").Wait();
+
+                Address firstAddress = database.Address.FirstOrDefault();
+                College college = database.College.FirstOrDefault();
+                user = new CollegeStudent(new DateOnly(2000, 1, 1), firstAddress.AID, "Test", "Customer", "1234567890",
+                    "Test.CollegeStudent1@test.com", "Test.CollegeStudent1", college.CollegeID);
+                userManager.CreateAsync(user).Wait();
+                userManager.AddToRoleAsync(user, "CollegeStudent").Wait();
+
+                user = new AppAdmin("Test", "AppAdmin", "1234567890",
+                    "Test.AppAdmin1@test.com", "Test.AppAdmin1");
+                userManager.CreateAsync(user).Wait();
+                userManager.AddToRoleAsync(user, "AppAdmin").Wait();
+
+                user = new CollegeAdmin(1, "Test", "CollegeAdmin", "1234567890",
+                    "Test.CollegeAdmin1@test.com", "Test.CollegeAdmin1");
+                userManager.CreateAsync(user).Wait();
+                userManager.AddToRoleAsync(user, "CollegeAdmin");
 
                 database.SaveChanges();
             }
@@ -503,36 +544,6 @@ namespace SP24MVCGroup01.Data
                 database.SaveChanges();
             }
 
-            if (!database.College.Any())
-            {
-                Address address = database.Address.Where(a => a.Street == "1 Campus Dr").FirstOrDefault();
-                College college = new College("West Virginia University", "Gold and Blue");
-                college.AID = address.AID;
-                database.College.Add(college);
-
-                address = database.Address.Where(a => a.Street == "123 College Way").FirstOrDefault();
-                college = new College("Mountaineer Community College", "Black and Red");
-                college.AID = address.AID;
-                database.College.Add(college);
-
-                address = database.Address.Where(a => a.Street == "1 John Marshall Dr").FirstOrDefault();
-                college = new College("Marshall University", "Green and White");
-                college.AID = address.AID;
-                database.College.Add(college);
-
-                address = database.Address.Where(a => a.Street == "301 N King St").FirstOrDefault();
-                college = new College("Shepherd University", "Blue and Gold");
-                college.AID = address.AID;
-                database.College.Add(college);
-
-                address = database.Address.Where(a => a.Street == "100 Vermillion St").FirstOrDefault();
-                college = new College("Concord University", "Maroon and Gray");
-                college.AID = address.AID;
-                database.College.Add(college);
-
-                database.SaveChanges();
-            }
-
             // Seed Some Events (linked to Colleges; possibly link to multiple Businesses)
             if (!database.Event.Any())
             {
@@ -661,18 +672,6 @@ namespace SP24MVCGroup01.Data
                 database.SaveChanges();
             }
 
-            // Seed a CollegeStudent and use it for PromoRedemption
-            if (!database.CollegeStudent.Any())
-            {
-                Address firstAddress = database.Address.FirstOrDefault();
-                College college = database.College.FirstOrDefault();
-
-                CollegeStudent student = new CollegeStudent(new DateOnly(2001, 5, 5), firstAddress.AID, "John", "Smith", "304-555-1234", "jsmith@email.com", "password", college.CollegeID);
-                database.CollegeStudent.Add(student);
-                database.SaveChanges();
-            }
-
-            // HERE 
             if (!database.PromoRedemption.Any())
             {
                 CollegeStudent student = database.CollegeStudent.FirstOrDefault();
@@ -686,7 +685,6 @@ namespace SP24MVCGroup01.Data
 
                 database.SaveChanges();
             }
-
         }
     }
 }

@@ -13,46 +13,9 @@ namespace SP24MVCGroup01.Models.Controllers
         {
             this.iBusinessScheduleRepo = businessScheduleRepo;
         }
-        // get edit method for old viewmodel
-        //[HttpGet]
-        //public IActionResult EditBusinessSchedule(int businessScheduleID)
-        //{
-        //    BusinessSchedule businessSchedule = this.iBusinessScheduleRepo.FindBusinessSchedule(businessScheduleID);
-
-        //    BusinessScheduleViewModel viewModel = new BusinessScheduleViewModel();
-        //    viewModel.BusinessID = businessSchedule.BusinessID;
-        //    viewModel.BSID = businessSchedule.BSID;
-        //    viewModel.OpenTime = businessSchedule.OpenTime;
-        //    viewModel.CloseTime = businessSchedule.CloseTime;
-        //    viewModel.IsClosed = businessSchedule.IsClosed;
-
-        //    return View(viewModel);
-        //}
-        // post edit method for old viewmodel
-        //[HttpPost]
-        //public IActionResult EditBusinessSchedule(BusinessScheduleViewModel viewModel) 
-        //{
-        //    if(ModelState.IsValid) 
-        //    {
-        //        BusinessSchedule businessSchedule = this.iBusinessScheduleRepo.FindBusinessSchedule(viewModel.BSID.Value);
-
-        //        businessSchedule.OpenTime = viewModel.OpenTime;
-        //        businessSchedule.CloseTime = viewModel.CloseTime;
-        //        businessSchedule.IsClosed = viewModel.IsClosed;
-
-        //        this.iBusinessScheduleRepo.EditBusinessSchedule(businessSchedule);
-        //        //Change Redirect to BusinessDetails when BusinessDetails done
-        //        return RedirectToAction("ShowBusinessDetails", "Business", new {businessID = viewModel.BusinessID});
-        //    }
-        //    else
-        //    {
-        //        return View(viewModel);
-        //    }
-
-        //}
 
         [HttpGet]
-        public IActionResult EditBusinessDaySchedule(int businessId, int day)
+        public IActionResult EditBusinessSchedule(int businessId, int day)
         {
             //DayOfWeek is saved as an int 0-6 in db, need to convert back to enum
             DayOfWeek dayEnum = (DayOfWeek)day;  // convert int to enum
@@ -84,7 +47,7 @@ namespace SP24MVCGroup01.Models.Controllers
         }
 
         [HttpPost]
-        public IActionResult EditBusinessDaySchedule(BusinessScheduleViewModel viewModel)
+        public IActionResult EditBusinessSchedule(BusinessScheduleViewModel viewModel)
         {
             // Remove validation errors for shifts marked as deleted
             // This fixes bug when trying to remove shifts, when trying to save it still requiring open/close time
