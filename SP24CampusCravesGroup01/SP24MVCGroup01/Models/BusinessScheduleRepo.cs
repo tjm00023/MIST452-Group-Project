@@ -42,7 +42,7 @@ namespace SP24MVCGroup01.Models
 
         public void DeleteBusinessSchedule(int bsid)
         {
-            var schedule = this.database.BusinessSchedule.FirstOrDefault(s => s.BSID == bsid);
+            BusinessSchedule schedule = this.database.BusinessSchedule.FirstOrDefault(s => s.BSID == bsid);
             if (schedule != null)
             {
                 this.database.BusinessSchedule.Remove(schedule);

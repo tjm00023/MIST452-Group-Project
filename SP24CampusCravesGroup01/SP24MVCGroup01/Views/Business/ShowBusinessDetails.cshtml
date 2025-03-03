@@ -26,6 +26,7 @@
                 </tr>
             </thead>
             <tbody>
+                @* USE BREAKPOINTS TO INVESTIGATE VAR *@
                 @foreach (var group in groupedSchedules)
                 {
                     int shiftCount = group.Count();
@@ -33,32 +34,15 @@
                     foreach (var sched in group.OrderBy(s => s.OpenTime))
                     {
                         <tr>
-                            @* For the first shift in the group, output the day cell with a rowspan *@
                             @if (isFirstShift)
                             {
                                 <td rowspan="@shiftCount">@group.Key</td>
                             }
                             <td>
-                                @* used to hide open/close time if business is closed on that day *@
-                                @* @if (sched.IsClosed)
-                                {
-                                @("--")
-                                }
-                                else
-                                { *@
                                 @DateTime.Today.Add(sched.OpenTime.Value).ToString("h:mm tt")
-                                @* } *@
                             </td>
                             <td>
-                                @* used to hide open/close time if business is closed on that day *@
-                                @* @if (sched.IsClosed)
-                                {
-                                @("--")
-                                }
-                                else
-                                { *@
                                 @DateTime.Today.Add(sched.CloseTime.Value).ToString("h:mm tt")
-                                @* } *@
                             </td>
                             <td>
                                 @(sched.IsClosed ? "Closed" : "Open")
@@ -75,10 +59,6 @@
                                            asp-route-day="@( (int)group.Key)">
                                             <i class="bi bi-pencil-square"></i>
                                         </a>
-                                        @*
-                                        ^^ line 72, need to pass day of week as an int in order for edit
-                                        button to redirect to the correct edit page
-                                        *@
                                     </td>
                                 }
                             }
@@ -192,7 +172,7 @@
     <div class="col-md-6">
         <h4>Account Owner(s) Details</h4>
         <ul>
-            @foreach (var admin in Model.BusinessAdmins)
+            @foreach (BusinessAdmin admin in Model.BusinessAdmins)
             {
                 <li>
                     Name: @admin.FullName<br />
