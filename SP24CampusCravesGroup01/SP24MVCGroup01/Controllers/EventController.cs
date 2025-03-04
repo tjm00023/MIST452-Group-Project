@@ -4,9 +4,10 @@ using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.Rendering;
 using Newtonsoft.Json;
 using SP24ClassGroup01;
+using SP24ClassGroup01.ViewModel;
 using SP24MVCGroup01.Models;
 using SP24MVCGroup01.ViewModel;
-using SP24MVCGroup01.ViewModel.SP24ClassGroup01.ViewModel;
+
 
 namespace SP24MVCGroup01.Controllers
 {
@@ -65,8 +66,7 @@ namespace SP24MVCGroup01.Controllers
         {
             Event eventObj = iEventRepo.FindEvent(eventID);
             if (eventObj == null) return NotFound();
-
-            var viewModel = new SearchEventViewModel
+            SearchEventViewModel viewModel = new SearchEventViewModel
             {
                 EventID = eventObj.EventID,
                 EventName = eventObj.EventName,
@@ -75,8 +75,10 @@ namespace SP24MVCGroup01.Controllers
                 LocationDetails = eventObj.LocationDetails
             };
 
-            return View("DeleteEvent", viewModel);
+
+            return View(viewModel);
         }
+
 
         // Delete Event - POST (Admin Only)
         [HttpPost]
@@ -155,6 +157,7 @@ namespace SP24MVCGroup01.Controllers
             eventObj.StartDate = model.StartDate;
             eventObj.EndDate = model.EndDate;
             eventObj.CollegeID = model.CollegeID;
+            eventObj.BusinessID = model.BusinessID;
             eventObj.LocationDetails = model.LocationDetails;
 
             iEventRepo.EditEvent(eventObj);

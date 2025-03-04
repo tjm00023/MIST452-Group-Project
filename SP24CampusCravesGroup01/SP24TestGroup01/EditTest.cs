@@ -4,7 +4,8 @@ using SP24MVCGroup01.Models;
 using SP24MVCGroup01.ViewModel;
 using System.ComponentModel.DataAnnotations;
 using SP24ClassGroup01;
-using SP24MVCGroup01.ViewModel.SP24ClassGroup01.ViewModel;
+using SP24ClassGroup01.ViewModel;
+
 
 namespace SP24TestGroup01
 {
@@ -67,13 +68,12 @@ namespace SP24TestGroup01
         public void ShouldNotAddEventWithoutName()
         {
             // Arrange
-            EventViewModel viewModel = new EventViewModel
-            {
-                EventID = 1,
-                StartDate = DateTime.Today,
-                EndDate = DateTime.Today.AddDays(1),
-                CollegeID = 1
-            };
+            EventViewModel viewModel = new EventViewModel();
+            viewModel.EventID = 1;
+            viewModel.StartDate = DateTime.Today;
+            viewModel.EndDate = DateTime.Today.AddDays(1);
+            viewModel.CollegeID = 1;
+
             string expectedError = "The EventName field is required.";
 
             // Act

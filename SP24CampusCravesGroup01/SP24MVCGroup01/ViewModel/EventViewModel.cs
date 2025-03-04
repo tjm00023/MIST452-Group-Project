@@ -1,8 +1,7 @@
 ﻿using SP24ClassGroup01;
 using System.ComponentModel.DataAnnotations;
 
-namespace SP24MVCGroup01.ViewModel
-{
+
     namespace SP24ClassGroup01.ViewModel
     {
         public class EventViewModel
@@ -31,7 +30,7 @@ namespace SP24MVCGroup01.ViewModel
             public string? EventDetails { get; set; }
 
             // College Information
-            [Required]
+            
             public int CollegeID { get; set; }
 
             public string? CollegeName { get; set; } // Used for displaying college info
@@ -39,6 +38,8 @@ namespace SP24MVCGroup01.ViewModel
             // Business Information
             public List<Business> Businesses { get; set; } = new List<Business>();
             public string? BusinessName { get; set; } // Used for displaying business name
+        
+            public int BusinessID { get; set }
 
             // Event Schedule Details
             public List<EventSchedule> EventSchedules { get; set; } = new List<EventSchedule>();
@@ -51,4 +52,3 @@ namespace SP24MVCGroup01.ViewModel
             public string? Country { get; set; }
         }
     }
-}

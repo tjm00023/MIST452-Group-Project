@@ -49,7 +49,11 @@ namespace SP24MVCGroup01.Models
 
         public List<Event> ListAllEvents()
         {
-            return this.database.Event.Include(e => e.College).ToList();
+            return this.database.Event
+            .Include(e => e.College)
+            .Include(e => e.Businesses) // Include related Business entity
+             .ToList();
+
         }
 
         public void EditEvent(Event eventObj)
