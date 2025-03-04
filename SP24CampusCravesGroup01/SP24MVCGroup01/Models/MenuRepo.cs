@@ -13,20 +13,20 @@ namespace SP24MVCGroup01.Models
             this.database = dbContext;
         }
 
-        public int AddMenu(Menu menu)
+        public int AddMenu(MenuItem menu)
         {
             this.database.Menu.Add(menu);
             this.database.SaveChanges();
             return menu.MenuID;
         }
 
-        public void DeleteMenu(Menu menu)
+        public void DeleteMenu(MenuItem menu)
         {
             this.database.Menu.Remove(menu);
             this.database.SaveChanges();
         }
 
-        public Menu FindMenu(int Menuid) 
+        public MenuItem FindMenu(int Menuid) 
         {
             return this.database.Menu.Find(Menuid);
         }

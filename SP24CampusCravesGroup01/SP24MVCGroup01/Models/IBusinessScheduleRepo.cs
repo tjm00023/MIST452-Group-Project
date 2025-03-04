@@ -4,11 +4,11 @@ namespace SP24MVCGroup01.Models
 {
     public interface IBusinessScheduleRepo
     {
-        public int AddBusinessSchedule(BusinessSchedule schedule);
+        public int AddBusinessSchedule(Schedule schedule);
         //bool ScheduleExists(int businessId, DayOfWeek day);
-        public BusinessSchedule FindBusinessSchedule(int businessScheduleID);
+        public Schedule FindBusinessSchedule(int businessScheduleID);
 
-        public void EditBusinessSchedule(BusinessSchedule businessSchedule);
+        public void EditBusinessSchedule(Schedule businessSchedule);
 
     }
 }

@@ -45,14 +45,14 @@ namespace SP24TestGroup01
             fileMock.Setup(_ => _.Length).Returns(ms.Length);
             viewModel.MenuImage = fileMock.Object;
 
-            Menu newMenu = null;
-            this.mockMenuRepo.Setup(m => m.AddMenu(It.IsAny<Menu>())).Returns(1).Callback<Menu>(m => newMenu = m);
+            MenuItem newMenu = null;
+            this.mockMenuRepo.Setup(m => m.AddMenu(It.IsAny<MenuItem>())).Returns(1).Callback<MenuItem>(m => newMenu = m);
 
             //Act
             this.controller.AddMenu(viewModel);
 
             //Assert
-            this.mockMenuRepo.Verify(m => m.AddMenu(It.IsAny<Menu>()), Times.Once);
+            this.mockMenuRepo.Verify(m => m.AddMenu(It.IsAny<MenuItem>()), Times.Once);
         }
         [Fact]
         public void ShouldNotAddMenuBecauseViewModelInvalid()
@@ -62,8 +62,8 @@ namespace SP24TestGroup01
             viewModel.MenuName= "Test";
             
             viewModel.BusinessID = 1;
-            Menu newMenu = null;
-            this.mockMenuRepo.Setup(m => m.AddMenu(It.IsAny<Menu>())).Returns(1).Callback<Menu>(m => newMenu = m);
+            MenuItem newMenu = null;
+            this.mockMenuRepo.Setup(m => m.AddMenu(It.IsAny<MenuItem>())).Returns(1).Callback<MenuItem>(m => newMenu = m);
             string expectedError = "Menu Picture is required";
 
             //Act
@@ -81,7 +81,7 @@ namespace SP24TestGroup01
         {
             //Arrange
             int menuID = 1;
-            Menu menu = new Menu("test", 1);
+            MenuItem menu = new MenuItem("test", 1);
             this.mockMenuRepo.Setup(m => m.FindMenu(menuID)).Returns(menu);
 
             //Act

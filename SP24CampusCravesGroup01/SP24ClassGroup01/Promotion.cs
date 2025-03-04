@@ -17,14 +17,18 @@ namespace SP24ClassGroup01
         public string PromoTitle { get; set; }
         [Required]
         public string PromoDetails { get; set; }
-
-        // New things to think about adding
-
-        // Discount Amount
-        // Discounted Item(s)
-        // Available Uses/Claims/ Times this promotion can be claimed
-        // Available Date (Maybe user wants to pre-add a promotion to be available by a certain date)
-        // Expiration Date
+        [Required]
+        // This is for the amount of the discount the promotion offers
+        public int PromoAmount { get; set; }
+        [Required]
+        // This is the number of times a promotion can be claimed
+        public int PromoUses { get; set; }
+        [Required]
+        // This will let Businesses set when a promo will go active
+        public DateTime AvailableDateTime { get; set; }
+        [Required]
+        // This is when the promo will expire
+        public DateTime ExpirationDateTime { get; set; }
 
         //Business Foreign Key
         [Required]
@@ -32,10 +36,18 @@ namespace SP24ClassGroup01
         [ForeignKey(nameof(BusinessID))]
         public Business Business { get; set; }
 
-        public Promotion(string promoTitle, string promoDetails, int businessID)
+        public List<PromoRedemption> PromoRedemptions { get; set; } = new List<PromoRedemption>();
+
+        public List<PromoItem> PromoItems { get; set; } = new List<PromoItem>();
+
+        public Promotion(string promoTitle, string promoDetails, int promoAmount, int promoUses, DateTime availableDateTime, DateTime expirationDateTIme, int businessID)
         {
             this.PromoTitle = promoTitle;
             this.PromoDetails = promoDetails;
+            this.PromoAmount = promoAmount;
+            this.PromoUses = promoUses;
+            this.AvailableDateTime = availableDateTime;
+            this.ExpirationDateTime = expirationDateTIme;
             this.BusinessID = businessID;
         }
 

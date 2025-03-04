@@ -120,7 +120,7 @@ namespace SP24MVCGroup01.Controllers
 
                 foreach (DayOfWeek dayOfWeek in Enum.GetValues(typeof(DayOfWeek)))
                 {
-                    BusinessSchedule schedule = new BusinessSchedule
+                    Schedule schedule = new Schedule
                     {
                         BusinessID = businessID,
                         DayOfWeek = dayOfWeek,

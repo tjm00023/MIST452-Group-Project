@@ -16,7 +16,7 @@ namespace SP24MVCGroup01.Models.Controllers
         [HttpGet]
         public IActionResult EditBusinessSchedule(int businessScheduleID)
         {
-            BusinessSchedule businessSchedule = this.iBusinessScheduleRepo.FindBusinessSchedule(businessScheduleID);
+            Schedule businessSchedule = this.iBusinessScheduleRepo.FindBusinessSchedule(businessScheduleID);
 
             BusinessScheduleViewModel viewModel = new BusinessScheduleViewModel();
             viewModel.BusinessID = businessSchedule.BusinessID;
@@ -32,7 +32,7 @@ namespace SP24MVCGroup01.Models.Controllers
         {
             if(ModelState.IsValid) 
             {
-                BusinessSchedule businessSchedule = this.iBusinessScheduleRepo.FindBusinessSchedule(viewModel.BSID.Value);
+                Schedule businessSchedule = this.iBusinessScheduleRepo.FindBusinessSchedule(viewModel.BSID.Value);
 
                 businessSchedule.OpenTime = viewModel.OpenTime;
                 businessSchedule.CloseTime = viewModel.CloseTime;

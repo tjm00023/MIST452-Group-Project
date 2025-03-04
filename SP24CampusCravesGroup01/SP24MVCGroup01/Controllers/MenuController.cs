@@ -44,7 +44,7 @@ namespace SP24MVCGroup01.Models.Controllers
                         using (var memoryStream = new MemoryStream())
                         {
                             viewModel.MenuImage.CopyTo(memoryStream);
-                            Menu menu = new Menu(viewModel.MenuName, viewModel.BusinessID);
+                            MenuItem menu = new MenuItem(viewModel.MenuName, viewModel.BusinessID);
                             menu.MenuBytes = memoryStream.ToArray();
 
                             // Save in the database
@@ -74,7 +74,7 @@ namespace SP24MVCGroup01.Models.Controllers
         public IActionResult ConfirmDeleteMenu(int menuID)
         {
             //Find Existing Record
-            Menu menu = this.iMenuRepo.FindMenu(menuID);
+            MenuItem menu = this.iMenuRepo.FindMenu(menuID);
 
             MenuViewModel viewModel = new MenuViewModel();
 
@@ -94,7 +94,7 @@ namespace SP24MVCGroup01.Models.Controllers
         {
 
             //Find Existing Record
-            Menu menu = this.iMenuRepo.FindMenu(menuID);
+            MenuItem menu = this.iMenuRepo.FindMenu(menuID);
 
                 this.iMenuRepo.DeleteMenu(menu);
                 return RedirectToAction("ShowBusinessDetails", "Business", new {BusinessID = menu.BusinessID});

@@ -19,6 +19,12 @@ namespace SP24ClassGroup01
         [Required]
         public DateTime? EndDate { get; set; }
 
+        [Required]
+        public DateTime CreationDateTime { get; set; } = DateTime.Now;
+
+        [Required]
+        public MaintenanceStatus Status { get; set; } = MaintenanceStatus.Scheduled;
+
        
         //Foreign Key
         [Required]
@@ -36,6 +42,15 @@ namespace SP24ClassGroup01
         public Maintenance()
         {
             
+        }
+
+        public enum MaintenanceStatus
+        {
+            Scheduled,
+            InProgress,
+            Delayed,
+            Complete,
+            Rescheduled
         }
     }
 }

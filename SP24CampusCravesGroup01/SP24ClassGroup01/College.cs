@@ -15,7 +15,11 @@ namespace SP24ClassGroup01
         [Required]
         public string CollegeName { get; set; }
         [Required]
-        public string CollegeColors { get; set; }
+        public string PrimaryColor { get; set; }
+        [Required]
+        public string SecondaryColor { get; set; }
+
+        public string TertiaryColor { get; set; }
 
         //Address Foreign Key
         [Required]
@@ -27,11 +31,11 @@ namespace SP24ClassGroup01
         public List<Event> Events { get; set; } = new List<Event>();
         public List<CollegeStudent> CollegeStudents { get; set; } = new List<CollegeStudent>();
 
-        public College(string collegeName, string collegeColors)
+        public College(string collegeName, string primaryColor, string secondaryColor)
         {
             this.CollegeName = collegeName;
-            this.CollegeColors = collegeColors;
-            this.Events = new List<Event>();
+            this.PrimaryColor = primaryColor;
+            this.SecondaryColor = secondaryColor;
         }
 
         public College()

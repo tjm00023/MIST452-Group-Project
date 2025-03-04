@@ -33,7 +33,7 @@ namespace SP24TestGroup01
             viewModel.BSID = 1;
             viewModel.BusinessID = 1;
 
-            BusinessSchedule oldSchedule = new BusinessSchedule(DayOfWeek.Sunday, new TimeSpan(9, 0, 0), new TimeSpan(5, 0, 0), 1);
+            Schedule oldSchedule = new Schedule(DayOfWeek.Sunday, new TimeSpan(9, 0, 0), new TimeSpan(5, 0, 0), 1);
             oldSchedule.BSID = 1;
             this.mockBusinessScheduleRepo.Setup(b => b.FindBusinessSchedule(oldSchedule.BSID)).Returns(oldSchedule);
 
@@ -42,7 +42,7 @@ namespace SP24TestGroup01
 
 
             //Assert
-            this.mockBusinessScheduleRepo.Verify(b => b.EditBusinessSchedule(It.IsAny<BusinessSchedule>()), Times.Once);
+            this.mockBusinessScheduleRepo.Verify(b => b.EditBusinessSchedule(It.IsAny<Schedule>()), Times.Once);
             Assert.Equal(viewModel.BusinessID, oldSchedule.BusinessID);
             Assert.Equal(viewModel.OpenTime, oldSchedule.OpenTime);
             Assert.Equal(viewModel.CloseTime, oldSchedule.CloseTime);
