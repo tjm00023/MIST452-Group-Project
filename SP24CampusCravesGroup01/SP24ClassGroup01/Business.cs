@@ -1,4 +1,5 @@
-﻿using System;
+﻿using Newtonsoft.Json;
+using System;
 using System.Collections.Generic;
 using System.ComponentModel.DataAnnotations;
 using System.ComponentModel.DataAnnotations.Schema;
@@ -34,6 +35,7 @@ namespace SP24ClassGroup01
         public List<BusinessAdmin> BusinessAdmins { get; set; } = new List<BusinessAdmin>();
 
         public List<Promotion> Promotions { get; set; } = new List<Promotion>();
+        public List<Review> Reviews { get; set; } = new List<Review>();
 
         public List<Order> Orders { get; set; } = new List<Order>();
 

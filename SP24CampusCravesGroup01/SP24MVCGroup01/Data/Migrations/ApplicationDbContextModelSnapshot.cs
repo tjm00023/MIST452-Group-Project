@@ -495,8 +495,15 @@ namespace SP24MVCGroup01.Data.Migrations
 
                     SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("ReviewID"));
 
+                    b.Property<int>("BusinessID")
+                        .HasColumnType("int");
+
                     b.Property<int>("EventID")
                         .HasColumnType("int");
+
+                    b.Property<string>("GUID")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(450)");
 
                     b.Property<string>("Rating")
                         .IsRequired()
@@ -511,7 +518,11 @@ namespace SP24MVCGroup01.Data.Migrations
 
                     b.HasKey("ReviewID");
 
+                    b.HasIndex("BusinessID");
+
                     b.HasIndex("EventID");
+
+                    b.HasIndex("GUID");
 
                     b.ToTable("Review");
                 });
@@ -743,11 +754,27 @@ namespace SP24MVCGroup01.Data.Migrations
 
             modelBuilder.Entity("SP24ClassGroup01.Review", b =>
                 {
+                    b.HasOne("SP24ClassGroup01.Business", "Business")
+                        .WithMany("Reviews")
+                        .HasForeignKey("BusinessID")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
                     b.HasOne("SP24ClassGroup01.Event", "Event")
                         .WithMany()
                         .HasForeignKey("EventID")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
+
+                    b.HasOne("SP24ClassGroup01.CollegeStudent", "CollegeStudent")
+                        .WithMany("Reviews")
+                        .HasForeignKey("GUID")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("Business");
+
+                    b.Navigation("CollegeStudent");
 
                     b.Navigation("Event");
                 });
@@ -811,6 +838,8 @@ namespace SP24MVCGroup01.Data.Migrations
                     b.Navigation("Menus");
 
                     b.Navigation("Promotions");
+
+                    b.Navigation("Reviews");
                 });
 
             modelBuilder.Entity("SP24ClassGroup01.College", b =>
@@ -828,6 +857,11 @@ namespace SP24MVCGroup01.Data.Migrations
             modelBuilder.Entity("SP24ClassGroup01.AppAdmin", b =>
                 {
                     b.Navigation("Maintenances");
+                });
+
+            modelBuilder.Entity("SP24ClassGroup01.CollegeStudent", b =>
+                {
+                    b.Navigation("Reviews");
                 });
 #pragma warning restore 612, 618
         }
