@@ -22,10 +22,10 @@ namespace SP24ClassGroup01
         public string BusinessPhoneNumber { get; set; }
 
         [Required]
-        public BusinessType TypeOfBusiness { get; set; }
+        public BusinessType BusinessType { get; set; }
 
         [Required]
-        public CuisineType Cuisine { get; set; }
+        public CuisineType CuisineType { get; set; }
 
         //Lists
         public List<MenuItem> Menus { get; set; } = new List<MenuItem>();
@@ -35,7 +35,6 @@ namespace SP24ClassGroup01
         public List<BusinessAdmin> BusinessAdmins { get; set; } = new List<BusinessAdmin>();
 
         public List<Promotion> Promotions { get; set; } = new List<Promotion>();
-        public List<Review> Reviews { get; set; } = new List<Review>();
 
         public List<Order> Orders { get; set; } = new List<Order>();
 
@@ -49,43 +48,41 @@ namespace SP24ClassGroup01
         [ForeignKey(nameof(AID))]
         public Address Address { get; set; }
 
-        public Business(string businessName, string businessPhoneNumber, BusinessType businessType, CuisineType cuisine, int aID)
+        public Business(string businessName, string businessPhoneNumber, BusinessType businessType, CuisineType cuisineType, int aID)
         {
             this.BusinessName = businessName;
             this.BusinessPhoneNumber = businessPhoneNumber;
-            this.TypeOfBusiness = businessType;
-            this.Cuisine = cuisine;
+            this.BusinessType = businessType;
+            this.CuisineType = cuisineType;
             this.AID = aID;
         }
         public Business()
         {
 
         }
+    }
+    public enum BusinessType
+    {
+        Restaurant,
+        Bar,
+        Club
+    }
 
-        public enum BusinessType
-        {
-            Restaurant,
-            Bar,
-            Club
-        }
-
-        public enum CuisineType
-        {
-            Italian,
-            Chinese,
-            Indian,
-            American,
-            Mexican,
-            Japanese,
-            French,
-            Mediterranean,
-            Thai,
-            Vietnamese,
-            Korean,
-            Spanish,
-            MiddleEastern,
-            Seafood
-        }
-
+    public enum CuisineType
+    {
+        Italian,
+        Chinese,
+        Indian,
+        American,
+        Mexican,
+        Japanese,
+        French,
+        Mediterranean,
+        Thai,
+        Vietnamese,
+        Korean,
+        Spanish,
+        MiddleEastern,
+        Seafood
     }
 }

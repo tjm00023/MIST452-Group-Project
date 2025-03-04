@@ -13,7 +13,7 @@ namespace SP24ClassGroup01
         [Key]
         public int ReviewID { get; set; }
         [Required]
-        public ReviewRating ReviewRating { get; set; } = ReviewRating.Five;
+        public ReviewRating ReviewRating { get; set; }
         [Required]
         public string ReviewMessage { get; set; }
         [Required]
@@ -23,7 +23,6 @@ namespace SP24ClassGroup01
         public int EventID { get; set; }
         [ForeignKey(nameof(EventID))]
         public Event Event { get; set; }
-
 
         //Business Foreign key
         public int BusinessID { get; set; }
@@ -35,19 +34,18 @@ namespace SP24ClassGroup01
         [ForeignKey(nameof(Id))]
         public CollegeStudent CollegeStudent { get; set; }
 
-        public Review(string reviewMessage, DateTime reviewDateTime, string Id)
+        public Review(ReviewRating rating, string reviewMessage, DateTime reviewDateTime, string id)
         {
+            this.ReviewRating = rating;
             this.ReviewMessage = reviewMessage;
             this.ReviewDateTime = reviewDateTime;
-            this.GUID = gUID;
+            this.Id = id;
         }
 
         public Review()
         {
             
         }
-
-        
     }
     public enum ReviewRating
     {

@@ -14,6 +14,9 @@ namespace SP24ClassGroup01
         public int MenuItemID { get; set; }
 
         [Required]
+        public MenuItemType MenuItemType { get; set; }
+
+        [Required]
         public string MenuItemName { get; set; }
         [Required]
         public string Description { get; set; }
@@ -49,8 +52,9 @@ namespace SP24ClassGroup01
 
         public List<PromoItem> PromoItems { get; set; } = new List<PromoItem>();
 
-        public MenuItem(string menuItemName, string description, double price, int businessID)
+        public MenuItem(MenuItemType menuItemType ,string menuItemName, string description, double price, int businessID)
         {
+            this.MenuItemType = menuItemType;
             this.MenuItemName = menuItemName;
             this.Description = description;
             this.Price = price;
@@ -61,5 +65,19 @@ namespace SP24ClassGroup01
         {
             
         }
+    }
+    public enum MenuItemType
+    {
+        Breakfast,
+        Lunch,
+        Dinner,
+        Appetizer,
+        Drink,
+        Alcoholic,
+        Side,
+        Kids,
+        Dessert,
+        Vegan,
+        GlutenFree
     }
 }
