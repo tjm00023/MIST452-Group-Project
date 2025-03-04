@@ -83,6 +83,7 @@ namespace SP24ClassGroup01
         Korean,
         Spanish,
         MiddleEastern,
-        Seafood
+        Seafood,
+        Taiwanese
     }
 }
