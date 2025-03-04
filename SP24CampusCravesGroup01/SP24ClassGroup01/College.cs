@@ -31,11 +31,12 @@ namespace SP24ClassGroup01
         public List<Event> Events { get; set; } = new List<Event>();
         public List<CollegeStudent> CollegeStudents { get; set; } = new List<CollegeStudent>();
 
-        public College(string collegeName, string primaryColor, string secondaryColor)
+        public College(string collegeName, string primaryColor, string secondaryColor, int aID)
         {
             this.CollegeName = collegeName;
             this.PrimaryColor = primaryColor;
             this.SecondaryColor = secondaryColor;
+            this.AID = aID;
         }
 
         public College()
