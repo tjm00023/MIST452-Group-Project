@@ -2,7 +2,56 @@
 @{
     ViewData["Title"] = "Show Business Details";
     // Group schedules by DayOfWeek
-    var groupedSchedules = Model.BusinessSchedules.GroupBy(s => s.DayOfWeek).OrderBy(g => g.Key).ToList();
+    // Create a list to hold the schedules grouped by day.
+    List<BusinessScheduleViewModel> daySchedules = new List<BusinessScheduleViewModel>();
+
+    // Define an array of all days of the week.
+    DayOfWeek[] daysOfWeek = new DayOfWeek[]
+    {
+        DayOfWeek.Sunday,
+        DayOfWeek.Monday,
+        DayOfWeek.Tuesday,
+        DayOfWeek.Wednesday,
+        DayOfWeek.Thursday,
+        DayOfWeek.Friday,
+        DayOfWeek.Saturday
+    };
+
+    // Iterating through each day in the week
+    foreach (DayOfWeek dayOfWeek in daysOfWeek)
+    {
+        // Filter schedules for the current day using a manual loop.
+        List<BusinessSchedule> schedulesForDay = new List<BusinessSchedule>();
+        foreach (BusinessSchedule schedule in Model.BusinessSchedules)
+        {
+            if (schedule.DayOfWeek == dayOfWeek)
+            {
+                schedulesForDay.Add(schedule);
+            }
+        }
+
+        // If there are any schedules for this day, create a view model for it.
+        if (schedulesForDay.Count > 0)
+        {
+            BusinessScheduleViewModel schedules = new BusinessScheduleViewModel();
+            schedules.DayOfWeek = dayOfWeek;
+            schedules.BusinessID = Model.BusinessID;
+            schedules.BusinessName = Model.BusinessName;
+            schedules.Shifts = new List<ShiftViewModel>();
+
+            // Populate the list of shifts for this day.
+            foreach (BusinessSchedule schedule in schedulesForDay)
+            {
+                ShiftViewModel shift = new ShiftViewModel();
+                shift.BSID = schedule.BSID;
+                shift.OpenTime = schedule.OpenTime;
+                shift.CloseTime = schedule.CloseTime;
+                shift.IsClosed = schedule.IsClosed;
+                schedules.Shifts.Add(shift);
+            }
+            daySchedules.Add(schedules);
+        }
+    }
 }
 
 <h1>Business Details: @Model.BusinessName</h1>
@@ -26,26 +75,25 @@
                 </tr>
             </thead>
             <tbody>
-                @* USE BREAKPOINTS TO INVESTIGATE VAR *@
-                @foreach (var group in groupedSchedules)
+                @foreach (BusinessScheduleViewModel daySchedule in daySchedules)
                 {
-                    int shiftCount = group.Count();
+                    int shiftCount = daySchedule.Shifts.Count;
                     bool isFirstShift = true;
-                    foreach (var sched in group.OrderBy(s => s.OpenTime))
+                    foreach (ShiftViewModel shift in daySchedule.Shifts.OrderBy(s => s.OpenTime))
                     {
                         <tr>
                             @if (isFirstShift)
                             {
-                                <td rowspan="@shiftCount">@group.Key</td>
+                                <td rowspan="@shiftCount">@daySchedule.DayOfWeek</td>
                             }
                             <td>
-                                @DateTime.Today.Add(sched.OpenTime.Value).ToString("h:mm tt")
+                                @DateTime.Today.Add(shift.OpenTime.Value).ToString("h:mm tt")
                             </td>
                             <td>
-                                @DateTime.Today.Add(sched.CloseTime.Value).ToString("h:mm tt")
+                                @DateTime.Today.Add(shift.CloseTime.Value).ToString("h:mm tt")
                             </td>
                             <td>
-                                @(sched.IsClosed ? "Closed" : "Open")
+                                @(shift.IsClosed ? "Closed" : "Open")
                             </td>
                             @if (User.IsInRole("Administrator"))
                             {
@@ -56,7 +104,7 @@
                                            asp-controller="BusinessSchedule"
                                            asp-action="EditBusinessSchedule"
                                            asp-route-businessId="@Model.BusinessID"
-                                           asp-route-day="@( (int)group.Key)">
+                                           asp-route-day="@( (int)daySchedule.DayOfWeek)">
                                             <i class="bi bi-pencil-square"></i>
                                         </a>
                                     </td>

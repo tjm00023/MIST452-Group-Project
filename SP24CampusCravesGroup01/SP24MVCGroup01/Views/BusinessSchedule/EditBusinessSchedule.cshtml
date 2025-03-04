@@ -7,6 +7,7 @@
 
 <form asp-controller="BusinessSchedule" asp-action="EditBusinessSchedule" method="post">
     <input type="hidden" asp-for="BusinessID" />
+    <input type="hidden" asp-for="DayOfWeek" />
     <div id="shiftsContainer">
         @for (int i = 0; i < Model.Shifts.Count; i++)
         {
@@ -15,7 +16,6 @@
                     Shift <span class="shift-number">@(i + 1)</span>
                     <button type="button" class="btn btn-danger btn-sm remove-shift">Remove</button>
                 </h4>
-                <!-- Hidden field to mark deletion -->
                 <input type="hidden" asp-for="Shifts[@i].IsDeleted" class="is-deleted" value="false" />
                 @if (Model.Shifts[i].BSID.HasValue)
                 {

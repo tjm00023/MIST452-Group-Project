@@ -1,8 +1,6 @@
 ﻿using Microsoft.AspNetCore.Mvc;
-using Microsoft.CodeAnalysis.CSharp.Syntax;
 using SP24ClassGroup01;
 using SP24MVCGroup01.ViewModel;
-using System.Xml.Schema;
 
 namespace SP24MVCGroup01.Models.Controllers
 {
@@ -45,8 +43,7 @@ namespace SP24MVCGroup01.Models.Controllers
         [HttpPost]
         public IActionResult EditBusinessSchedule(BusinessScheduleViewModel viewModel)
         {
-            // Remove validation errors for shifts marked as deleted
-            // This fixes bug when trying to remove shifts, when trying to save it still requiring open/close time
+            // This fixes bug when trying to remove shifts, trying to save it the form still asking for an open/close time
             for (int i = 0; i < viewModel.Shifts.Count; i++)
             {
                 if (viewModel.Shifts[i].IsDeleted)
@@ -56,6 +53,12 @@ namespace SP24MVCGroup01.Models.Controllers
                 }
             }
 
+            if (viewModel.Shifts.All(s => s.IsDeleted))
+            {
+                // display error if user tries to delete the last shift of a day without any other shifts
+                // or else that day would be removed from the ShowBusinessDetails page
+                ModelState.AddModelError("Shifts[0].OpenTime", "You cannot delete the only shift for a day. Please leave at least one shift or modify the existing shift.");
+            }
             if (ModelState.IsValid)
             {
                 // iterate through existing shifts for current business

@@ -32,20 +32,20 @@ namespace SP24TestGroup01
             viewModel.BusinessID = 1;
             viewModel.DayOfWeek = DayOfWeek.Sunday;
             viewModel.Shifts = new List<ShiftViewModel>();
-
-            ShiftViewModel sViewModel = new ShiftViewModel();
-            sViewModel.BSID = 1;
-            sViewModel.OpenTime = new TimeSpan(1, 0, 0);
-            sViewModel.CloseTime = new TimeSpan(11, 0, 0);
-            sViewModel.IsClosed = false;
-            sViewModel.IsDeleted = false;
-
+            //add a shift to the view model
+            ShiftViewModel shiftViewModel = new ShiftViewModel();
+            shiftViewModel.BSID = 1;
+            shiftViewModel.OpenTime = new TimeSpan(1, 0, 0);
+            shiftViewModel.CloseTime = new TimeSpan(11, 0, 0);
+            shiftViewModel.IsClosed = false;
+            shiftViewModel.IsDeleted = false;
+            viewModel.Shifts.Add(shiftViewModel);
             // Create an existing BusinessSchedule entity that simulates what is in the database
             // Note: Although BSID is 1, its existing open / close times are different
             BusinessSchedule oldSchedule = new BusinessSchedule();
             oldSchedule.DayOfWeek = DayOfWeek.Sunday;
             oldSchedule.OpenTime = new TimeSpan(9, 0, 0);
-            oldSchedule.CloseTime = new TimeSpan(5, 0, 0);
+            oldSchedule.CloseTime = new TimeSpan(17, 0, 0);
             oldSchedule.BSID = 1;
             oldSchedule.IsClosed = false;
 
@@ -75,13 +75,13 @@ namespace SP24TestGroup01
             viewModel.DayOfWeek = DayOfWeek.Sunday;
             viewModel.Shifts = new List<ShiftViewModel>();
 
-            ShiftViewModel sViewModel = new ShiftViewModel();
-            sViewModel.BSID = null;
-            sViewModel.OpenTime = new TimeSpan(15, 0, 0);
-            sViewModel.CloseTime = new TimeSpan(18, 0, 0);
-            sViewModel.IsClosed = false;
-            sViewModel.IsDeleted = false;
-
+            ShiftViewModel shiftViewModel = new ShiftViewModel();
+            shiftViewModel.BSID = null;
+            shiftViewModel.OpenTime = new TimeSpan(15, 0, 0);
+            shiftViewModel.CloseTime = new TimeSpan(18, 0, 0);
+            shiftViewModel.IsClosed = false;
+            shiftViewModel.IsDeleted = false;
+            viewModel.Shifts.Add(shiftViewModel);
             // Act:
             // Call the POST action.
             IActionResult result = controller.EditBusinessSchedule(viewModel);
@@ -99,13 +99,36 @@ namespace SP24TestGroup01
 
             viewModel.BusinessID = 8;
             viewModel.DayOfWeek = DayOfWeek.Sunday;
-            ShiftViewModel sViewModel = new ShiftViewModel();
+            viewModel.Shifts = new List<ShiftViewModel>();
 
-            sViewModel.BSID = 51;
-            sViewModel.OpenTime = new TimeSpan(11, 30, 0);
-            sViewModel.CloseTime = new TimeSpan(14, 30, 0);
-            sViewModel.IsClosed = false;
-            sViewModel.IsDeleted = true;
+            ShiftViewModel shiftViewModelToDelete = new ShiftViewModel();
+
+            shiftViewModelToDelete.BSID = 51;
+            shiftViewModelToDelete.OpenTime = new TimeSpan(11, 30, 0);
+            shiftViewModelToDelete.CloseTime = new TimeSpan(14, 30, 0);
+            shiftViewModelToDelete.IsClosed = false;
+            shiftViewModelToDelete.IsDeleted = true;
+            viewModel.Shifts.Add(shiftViewModelToDelete);
+
+            ShiftViewModel shiftViewModelToKeep = new ShiftViewModel();
+
+            shiftViewModelToKeep.BSID = 52;
+            shiftViewModelToKeep.OpenTime = new TimeSpan(12, 30, 0);
+            shiftViewModelToKeep.CloseTime = new TimeSpan(15, 30, 0);
+            shiftViewModelToKeep.IsClosed = false;
+            shiftViewModelToKeep.IsDeleted = false;
+            viewModel.Shifts.Add(shiftViewModelToKeep);
+
+            // Setup repo to return a valid business schedule for deletion
+            BusinessSchedule existingSchedule = new BusinessSchedule();
+
+            existingSchedule.BSID = 51;
+            existingSchedule.DayOfWeek = DayOfWeek.Sunday;
+            existingSchedule.OpenTime = new TimeSpan(11, 30, 0);
+            existingSchedule.CloseTime = new TimeSpan(14, 30, 0);
+            existingSchedule.IsClosed = false;
+
+            mockBusinessScheduleRepo.Setup(repo => repo.FindBusinessSchedule(51)).Returns(existingSchedule);
 
             // Act: Call the POST action.
             IActionResult result = controller.EditBusinessSchedule(viewModel);
