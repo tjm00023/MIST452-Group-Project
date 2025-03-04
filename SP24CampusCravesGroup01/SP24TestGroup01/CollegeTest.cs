@@ -64,13 +64,13 @@ namespace SP24TestGroup01
         {
             List<College> collegeLists = new List<College>();
 
-            College collegeList = new College("TestCollege1", 1);
+            College collegeList = new College("TestCollege1", "Blue and Gold", 1);
             collegeList.CollegeID = 1;
             Address address = new Address("Beechurst Ave", "Morgantown", "WV", "26505", "USA");
             collegeList.Address = address;
             collegeLists.Add(collegeList);
 
-            collegeList = new College("TestCollege2", 2);
+            collegeList = new College("TestCollege2", "Blue and Gold", 2);
             collegeList.CollegeID = 2;
             address = new Address("Chestnut St", "Pittsburgh", "PA", "15106", "USA");
             collegeList.Address = address;

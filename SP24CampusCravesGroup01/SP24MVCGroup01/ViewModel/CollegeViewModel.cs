@@ -2,9 +2,7 @@
 
 namespace SP24MVCGroup01.ViewModel
 {
-    public class CollegeViewModel
-    {
-        public class BusinessViewModel
+        public class CollegeViewModel
         {
             public int? CollegeID { get; set; }
 
@@ -35,5 +33,4 @@ namespace SP24MVCGroup01.ViewModel
 
             public string? PhoneNumber { get; set; }
         }
-    }
 }

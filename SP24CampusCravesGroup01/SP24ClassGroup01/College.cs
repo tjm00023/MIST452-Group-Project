@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.ComponentModel.DataAnnotations;
 using System.ComponentModel.DataAnnotations.Schema;
 using System.Linq;
+using System.Security.Cryptography;
 using System.Text;
 using System.Threading.Tasks;
 
@@ -28,11 +29,12 @@ namespace SP24ClassGroup01
         public List<CollegeStudent> CollegeStudents { get; set; } = new List<CollegeStudent>();
         public List<CollegeAdmin> CollegeAdmins { get; set; } = new List<CollegeAdmin>();
 
-        public College(string collegeName, string collegeColors)
+        public College(string collegeName, string collegeColors, int aID)
         {
             this.CollegeName = collegeName;
             this.CollegeColors = collegeColors;
             this.Events = new List<Event>();
+            this.AID = aID;
         }
 
         public College()
