@@ -6,9 +6,9 @@ namespace SP24MVCGroup01.Models
     {
         public int AddBusinessSchedule(Schedule schedule);
         //bool ScheduleExists(int businessId, DayOfWeek day);
-        public Schedule FindBusinessSchedule(int businessScheduleID);
+        public Schedule FindBusinessSchedule(int scheduleID);
 
-        public void EditBusinessSchedule(Schedule businessSchedule);
+        public void EditBusinessSchedule(Schedule schedule);
 
     }
 }

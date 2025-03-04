@@ -13,7 +13,6 @@ namespace SP24ClassGroup01
         [Required]
         public DateOnly DoB {  get; set; }
 
-        public List<Review> Reviews { get; set; } = new List<Review>();
         //Foreign Key
         public int AID { get; set; }
         [ForeignKey(nameof(AID))]

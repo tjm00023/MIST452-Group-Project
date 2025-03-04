@@ -4,8 +4,8 @@ namespace SP24MVCGroup01.Models
 {
     public interface IMenuRepo
     {
-        public int AddMenu(MenuItem menu);
-        MenuItem FindMenu(int MenuID);
-        public void DeleteMenu(MenuItem menu); 
+        public int AddMenuItem(MenuItem menuItem);
+        MenuItem FindMenuItem(int menuItemID);
+        public void DeleteMenuItem(MenuItem menuItem); 
     }
 }

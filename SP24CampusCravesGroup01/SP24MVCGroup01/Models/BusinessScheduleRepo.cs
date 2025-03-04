@@ -14,9 +14,9 @@ namespace SP24MVCGroup01.Models
 
         public int AddBusinessSchedule(Schedule schedule)
         {
-            this.database.BusinessSchedule.Add(schedule);
+            this.database.Schedule.Add(schedule);
             this.database.SaveChanges();
-            return schedule.BSID;
+            return schedule.ScheduleID;
         }
 
         //public bool ScheduleExists(int businessId, DayOfWeek day)
@@ -25,13 +25,13 @@ namespace SP24MVCGroup01.Models
         //               .Any(schedule => schedule.BusinessID == businessId && schedule.DayOfWeek == day);
         //}
 
-        public Schedule FindBusinessSchedule(int businessScheduleID)
+        public Schedule FindBusinessSchedule(int scheduleID)
         {
-            return this.database.BusinessSchedule.Where(b => b.BSID == businessScheduleID).FirstOrDefault();
+            return this.database.Schedule.Where(b => b.ScheduleID == scheduleID).FirstOrDefault();
         }
-        public void EditBusinessSchedule(Schedule businessSchedule)
+        public void EditBusinessSchedule(Schedule schedule)
         {
-            this.database.BusinessSchedule.Update(businessSchedule);
+            this.database.Schedule.Update(schedule);
             this.database.SaveChanges();
         }
 
