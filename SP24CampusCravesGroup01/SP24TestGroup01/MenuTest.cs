@@ -15,22 +15,22 @@ namespace SP24TestGroup01
 {
     public class MenuTest
     {
-        private Mock<IMenuRepo> mockMenuRepo;
+        private Mock<IMenuItemRepo> mockMenuRepo;
         private Mock<IBusinessRepo> mockBusinessRepo;
-        private MenuController controller;
+        private MenuItemController controller;
 
         public MenuTest()
         {
-            this.mockMenuRepo = new Mock<IMenuRepo>();
+            this.mockMenuRepo = new Mock<IMenuItemRepo>();
             this.mockBusinessRepo = new Mock<IBusinessRepo>();
-            this.controller = new MenuController(mockMenuRepo.Object, mockBusinessRepo.Object);
+            this.controller = new MenuItemController(mockMenuRepo.Object, mockBusinessRepo.Object);
         }
 
         [Fact]
         public void ShouldAddMenu()
         {
             //Arrange
-            MenuViewModel viewModel = new MenuViewModel();
+            MenuItemViewModel viewModel = new MenuItemViewModel();
             viewModel.MenuName = "Test";
             
             viewModel.BusinessID = 1;
@@ -58,7 +58,7 @@ namespace SP24TestGroup01
         public void ShouldNotAddMenuBecauseViewModelInvalid()
         {
             //Arrange
-            MenuViewModel viewModel = new MenuViewModel();
+            MenuItemViewModel viewModel = new MenuItemViewModel();
             viewModel.MenuName= "Test";
             
             viewModel.BusinessID = 1;

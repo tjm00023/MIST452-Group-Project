@@ -33,10 +33,10 @@ namespace SP24MVCGroup01.Controllers
             if (ModelState.IsValid)
             {
                 // Get GUID for the current user
-                viewModel.GUID = this.iAppUserRepo.GetAppUserId();
+                viewModel.Id = this.iAppUserRepo.GetAppUserId();
 
                 // Create PromoRedemption object
-                PromoRedemption redemption = new PromoRedemption(viewModel.GUID, viewModel.PromoID.Value);
+                PromoRedemption redemption = new PromoRedemption(viewModel.ExpirationDate, viewModel.Id, viewModel.PromoID.Value);
 
                 // Process redemption
                 this.iPromoRedemptionRepo.ClaimPromotion(redemption);

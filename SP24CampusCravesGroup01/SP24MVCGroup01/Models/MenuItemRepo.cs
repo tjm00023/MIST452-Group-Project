@@ -3,12 +3,11 @@ using SP24MVCGroup01.Data;
 
 namespace SP24MVCGroup01.Models
 {
-    public class MenuRepo : IMenuRepo
+    public class MenuItemRepo : IMenuItemRepo
     {
-
         private ApplicationDbContext database;
 
-        public MenuRepo(ApplicationDbContext dbContext)
+        public MenuItemRepo(ApplicationDbContext dbContext)
         {
             this.database = dbContext;
         }
@@ -17,7 +16,7 @@ namespace SP24MVCGroup01.Models
         {
             this.database.MenuItem.Add(menuItem);
             this.database.SaveChanges();
-            return menu.MenuItemID;
+            return menuItem.MenuItemID;
         }
 
         public void DeleteMenuItem(MenuItem menuItem)

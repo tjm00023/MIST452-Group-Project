@@ -15,7 +15,7 @@ namespace SP24ClassGroup01
         public int PromoRedemptionID { get; set; }
         [Required]
         // When the claimed Promo will expire for an individual user
-        public DateOnly ExpirationDate { get; set; }
+        public DateTime ExpirationDate { get; set; }
         [Required]
         public bool IsClaimed { get; set; } = false;
 
@@ -42,7 +42,7 @@ namespace SP24ClassGroup01
         //Stores and gets the Hashed version of the RedemptionCode
         public string HashedRedemptionCode { get; set; }
 
-        public PromoRedemption(DateOnly expiration, string id, int promoID)
+        public PromoRedemption(DateTime expiration, string id, int promoID)
         {
             this.ExpirationDate = expiration;
             this.Id = id;

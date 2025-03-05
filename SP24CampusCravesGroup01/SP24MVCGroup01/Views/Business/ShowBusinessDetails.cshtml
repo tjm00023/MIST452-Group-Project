@@ -24,7 +24,7 @@
                 </tr>
             </thead>
             <tbody>
-                @foreach (Schedule schedule in Model.BusinessSchedules)
+                @foreach (Schedule schedule in Model.Schedules)
                 {
                     <tr>
                         <td>@schedule.DayOfWeek</td>
@@ -41,7 +41,7 @@
                         @if (User.IsInRole("Administrator"))
                         {
                             <td>
-                                <a class="btn btn-warning" asp-controller="BusinessSchedule" asp-action="EditBusinessSchedule" asp-route-businessScheduleID="@schedule.BSID">
+                                <a class="btn btn-warning" asp-controller="Schedule" asp-action="EditSchedule" asp-route-businessScheduleID="@schedule.ScheduleID">
                                     <i class="bi bi-pencil-square"></i>
                                 </a>
                             </td>
@@ -98,7 +98,7 @@
             </a>
             <br />
         }
-        @if (Model.Menus == null || !Model.Menus.Any())
+        @if (Model.MenuItems == null || !Model.MenuItems.Any())
         {
             <p>No Menus Have Been Added Yet</p>
         }
@@ -106,14 +106,14 @@
         {
             <div id="menuCarousel" class="carousel slide" data-bs-ride="carousel">
                 <div class="carousel-inner">
-                    @for (int i = 0; i < Model.Menus.Count; i++)
+                    @for (int i = 0; i < Model.MenuItems.Count; i++)
                     {
-                        var menu = Model.Menus[i];
+                        var menu = Model.MenuItems[i];
                         <div class="carousel-item @(i == 0 ? "active" : "")">
-                            <h4>@menu.MenuName</h4>
-                            @if (menu.MenuBase64 != null)
+                            <h4>@menu.MenuItemName</h4>
+                            @if (menu.MenuItemBase64 != null)
                             {
-                                <img src="@menu.MenuBase64" class="d-block w-100" style="height: 500px; object-fit: cover;" alt="@menu.MenuName" />
+                                <img src="@menu.MenuItemBase64" class="d-block w-100" style="height: 500px; object-fit: cover;" alt="@menu.MenuItemName" />
                             }
                             @if (User.IsInRole("Administrator"))
                             {
@@ -121,7 +121,7 @@
                                     <a class="btn btn-danger"
                                        asp-controller="Menu"
                                        asp-action="ConfirmDeleteMenu"
-                                       asp-route-menuID="@menu.MenuID">
+                                       asp-route-menuID="@menu.MenuItemID">
                                         <i class="bi bi-trash"></i> Delete
                                     </a>
                                 </div>
@@ -131,10 +131,10 @@
                 </div>
 
                 <div class="menu-pagination text-center mt-2">
-                    <span id="menuCount">1 / @Model.Menus.Count</span>
+                    <span id="menuCount">1 / @Model.MenuItems.Count</span>
                 </div>
 
-                @if (Model.Menus.Count > 1)
+                @if (Model.MenuItems.Count > 1)
                 {
                     <button class="carousel-control-prev" type="button" data-bs-target="#menuCarousel" data-bs-slide="prev">
                         <span class="carousel-control-prev-icon" aria-hidden="true"></span>
@@ -222,7 +222,7 @@
         if (carousel) {
             carousel.addEventListener('slid.bs.carousel', function (event) {
                 const activeIndex = event.to + 1; // Bootstrap event gives zero-based index
-                const totalMenus = @Model.Menus.Count;
+                const totalMenus = @Model.MenuItems.Count;
                 menuCountElement.textContent = `${activeIndex} / ${totalMenus}`;
             });
         }

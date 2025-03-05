@@ -28,7 +28,7 @@ namespace SP24ClassGroup01
         public CuisineType CuisineType { get; set; }
 
         //Lists
-        public List<MenuItem> Menus { get; set; } = new List<MenuItem>();
+        public List<MenuItem> MenuItems { get; set; } = new List<MenuItem>();
         
         public List<Schedule> Schedules { get; set; } = new List<Schedule>();
         

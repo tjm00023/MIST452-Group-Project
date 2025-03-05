@@ -3,16 +3,16 @@ using SP24MVCGroup01.Data;
 
 namespace SP24MVCGroup01.Models
 {
-    public class BusinessScheduleRepo : IBusinessScheduleRepo
+    public class ScheduleRepo : IScheduleRepo
     {
         private ApplicationDbContext database;
 
-        public BusinessScheduleRepo(ApplicationDbContext dbContext)
+        public ScheduleRepo(ApplicationDbContext dbContext)
         {
             this.database = dbContext;
         }
 
-        public int AddBusinessSchedule(Schedule schedule)
+        public int AddSchedule(Schedule schedule)
         {
             this.database.Schedule.Add(schedule);
             this.database.SaveChanges();
@@ -25,15 +25,15 @@ namespace SP24MVCGroup01.Models
         //               .Any(schedule => schedule.BusinessID == businessId && schedule.DayOfWeek == day);
         //}
 
-        public Schedule FindBusinessSchedule(int scheduleID)
+        public Schedule FindSchedule(int scheduleID)
         {
-            return this.database.Schedule.Where(b => b.ScheduleID == scheduleID).FirstOrDefault();
+            return this.database.Schedule.Where(
+                b => b.ScheduleID == scheduleID).FirstOrDefault();
         }
-        public void EditBusinessSchedule(Schedule schedule)
+        public void EditSchedule(Schedule schedule)
         {
             this.database.Schedule.Update(schedule);
             this.database.SaveChanges();
         }
-
     }
 }

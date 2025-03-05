@@ -8,7 +8,10 @@ namespace SP24MVCGroup01.ViewModel
         public int? PromoID { get; set; }
 
         [Required]
-        public string? GUID { get; set; }
+        public string? Id { get; set; }
+
+        [Required]
+        public DateTime ExpirationDate { get; set; }
 
 
     }

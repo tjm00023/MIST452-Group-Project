@@ -36,7 +36,9 @@ namespace SP24MVCGroup01.Controllers
                 //ADD
                 //Create new object
 
-                Promotion promotion = new Promotion(viewModel.PromoTitle, viewModel.PromoDetails, viewModel.BusinessID);
+                Promotion promotion = new Promotion(viewModel.PromoTitle, viewModel.PromoDetails,
+                                                    viewModel.PromoValue, viewModel.PromoUses,
+                                                    viewModel.AvailableDate, viewModel.ExpireDate, viewModel.BusinessID);
 
                 //Save in the database
                 int businessID = this.iPromotionRepo.AddPromotion(promotion);

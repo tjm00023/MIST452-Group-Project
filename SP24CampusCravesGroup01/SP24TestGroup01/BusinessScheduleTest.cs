@@ -13,20 +13,20 @@ namespace SP24TestGroup01
 {
     public class BusinessScheduleTest
     {
-        private Mock<IBusinessScheduleRepo> mockBusinessScheduleRepo;
-        private BusinessScheduleController controller;
+        private Mock<IScheduleRepo> mockBusinessScheduleRepo;
+        private ScheduleController controller;
 
         public BusinessScheduleTest()
         {
-            this.mockBusinessScheduleRepo = new Mock<IBusinessScheduleRepo>();
-            this.controller = new BusinessScheduleController(this.mockBusinessScheduleRepo.Object);
+            this.mockBusinessScheduleRepo = new Mock<IScheduleRepo>();
+            this.controller = new ScheduleController(this.mockBusinessScheduleRepo.Object);
         }
 
         [Fact]
         public void ShouldEditBusinessSchedule()
         {
             //Arrange
-            BusinessScheduleViewModel viewModel = new BusinessScheduleViewModel();
+            ScheduleViewModel viewModel = new ScheduleViewModel();
             viewModel.OpenTime = new TimeSpan(1, 0, 0);
             viewModel.CloseTime = new TimeSpan(11, 0, 0);
             viewModel.IsClosed = false;

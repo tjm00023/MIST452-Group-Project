@@ -19,7 +19,7 @@ namespace SP24TestGroup01
         private Mock<IBusinessRepo> mockBusinessRepo;
         private Mock<IAppUserRepo> mockAppUserRepo;
         private Mock<IAddressRepo> mockAddressRepo;
-        private Mock<IBusinessScheduleRepo> mockBusinessScheduleRepo;
+        private Mock<IScheduleRepo> mockBusinessScheduleRepo;
         
         private BusinessController controller;
 
@@ -27,7 +27,7 @@ namespace SP24TestGroup01
         {
             this.mockBusinessRepo = new Mock<IBusinessRepo>();
             this.mockAppUserRepo = new Mock<IAppUserRepo>();
-            this.mockBusinessScheduleRepo = new Mock<IBusinessScheduleRepo>();
+            this.mockBusinessScheduleRepo = new Mock<IScheduleRepo>();
             this.mockAddressRepo = new Mock<IAddressRepo>();
             this.controller = new BusinessController(this.mockBusinessRepo.Object, this.mockAddressRepo.Object, this.mockBusinessScheduleRepo.Object, this.mockAppUserRepo.Object);
         }

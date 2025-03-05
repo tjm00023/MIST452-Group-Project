@@ -13,5 +13,14 @@ namespace SP24MVCGroup01.ViewModel
         public string PromoDetails { get; set; }
 
         public int BusinessID { get; set; }
+
+        [Required]
+        public int PromoUses { get; set; }
+        [Required]
+        public int PromoValue { get; set; }
+        [Required]
+        public DateTime AvailableDate { get; set; }
+        [Required]
+        public DateTime ExpireDate { get; set; }
     }
 }

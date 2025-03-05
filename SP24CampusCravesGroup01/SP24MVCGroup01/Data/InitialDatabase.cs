@@ -505,28 +505,23 @@ namespace SP24MVCGroup01.Data
             if (!database.College.Any())
             {
                 Address address = database.Address.Where(a => a.Street == "1 Campus Dr").FirstOrDefault();
-                College college = new College("West Virginia University", "Gold and Blue");
-                college.AID = address.AID;
+                College college = new College("West Virginia University", "#F6A800", "#003F87", address.AID);  // Gold and Blue hex codes
                 database.College.Add(college);
 
                 address = database.Address.Where(a => a.Street == "123 College Way").FirstOrDefault();
-                college = new College("Mountaineer Community College", "Black and Red");
-                college.AID = address.AID;
+                college = new College("Mountaineer Community College", "#000000", "#FF0000", address.AID); // Black and Red hex codes
                 database.College.Add(college);
 
                 address = database.Address.Where(a => a.Street == "1 John Marshall Dr").FirstOrDefault();
-                college = new College("Marshall University", "Green and White");
-                college.AID = address.AID;
+                college = new College("Marshall University", "#007847", "#FFFFFF", address.AID); // Green and White hex codes
                 database.College.Add(college);
 
                 address = database.Address.Where(a => a.Street == "301 N King St").FirstOrDefault();
-                college = new College("Shepherd University", "Blue and Gold");
-                college.AID = address.AID;
+                college = new College("Shepherd University", "#003B5C", "#FDBB30", address.AID); // Blue and Gold hex codes
                 database.College.Add(college);
 
                 address = database.Address.Where(a => a.Street == "100 Vermillion St").FirstOrDefault();
-                college = new College("Concord University", "Maroon and Gray");
-                college.AID = address.AID;
+                college = new College("Concord University", "#9E2A2F", "#D1D3D4", address.AID); // Maroon and Gray hex codes
                 database.College.Add(college);
 
                 database.SaveChanges();
@@ -537,26 +532,26 @@ namespace SP24MVCGroup01.Data
             {
                 // Retrieve Colleges
                 College wvu = database.College.Where(c => c.CollegeName == "West Virginia University").FirstOrDefault();
-                College mcc = database.College.Where(c => c.CollegeName == "Mountaineer Community College").FirstOrDefault();
-                College mu = database.College.Where(c => c.CollegeName == "Marshall University").FirstOrDefault(); 
+                // College mcc = database.College.Where(c => c.CollegeName == "Mountaineer Community College").FirstOrDefault();
+                // College mu = database.College.Where(c => c.CollegeName == "Marshall University").FirstOrDefault(); 
 
                 // Retrieve some Businesses
-                Business piesAndPints = database.Business.Where(b => b.BusinessName == "Pies & Pints").FirstOrDefault();
+                // Business piesAndPints = database.Business.Where(b => b.BusinessName == "Pies & Pints").FirstOrDefault();
                 Business ironHorse = database.Business.Where(b => b.BusinessName == "Iron Horse Tavern").FirstOrDefault();
                 Business bubbleFish = database.Business.Where(b => b.BusinessName == "Bubble Fish").FirstOrDefault();
 
                 // Create a few Events for WVU
-                Event e1 = new Event("WVU Homecoming Celebration", new DateTime(2025, 09, 20), new DateTime(2025, 09, 27), wvu.CollegeID);
-                e1.Businesses.Add(piesAndPints);
+                Event e1 = new Event("WVU Homecoming Celebration", new DateTime(2025, 09, 20), new DateTime(2025, 09, 27));
+                e1.CollegeID = wvu.CollegeID;
                 database.Event.Add(e1);
 
-                Event e2 = new Event("Spring Fling", new DateTime(2025, 04, 10), new DateTime(2025, 04, 12), wvu.CollegeID);
-                e2.Businesses.Add(ironHorse);
+                Event e2 = new Event("Spring Fling", new DateTime(2025, 04, 10), new DateTime(2025, 04, 12));
+                e2.BusinessID = ironHorse.BusinessID;
                 database.Event.Add(e2);
 
                 // One Event for MCC
-                Event e3 = new Event("MCC Summer Fest", new DateTime(2025, 06, 01), new DateTime(2025, 06, 02), mcc.CollegeID);
-                e3.Businesses.Add(bubbleFish);
+                Event e3 = new Event("MCC Summer Fest", new DateTime(2025, 06, 01), new DateTime(2025, 06, 02));
+                e3.BusinessID = bubbleFish.BusinessID;
                 database.Event.Add(e3);
 
                 database.SaveChanges();
@@ -566,16 +561,16 @@ namespace SP24MVCGroup01.Data
             {
                 Event homecoming = database.Event.Where(ev => ev.EventName == "WVU Homecoming Celebration").FirstOrDefault();
                 CollegeStudent student = database.CollegeStudent.Where(c => c.LastName == "Customer").FirstOrDefault();
-                Review review = new Review("Amazing event! Had a blast!", DateTime.Now, student.Id);
+                Review review = new Review(ReviewRating.Four, "Amazing event! Had a blast!", DateTime.Now, student.Id);
                 review.EventID = homecoming.EventID;
                 database.Review.Add(review);
 
-                review = new Review("Very fun, but a bit crowded.", DateTime.Now.AddHours(-2),student.Id);
+                review = new Review(ReviewRating.Five, "Very fun, but a bit crowded.", DateTime.Now.AddHours(-2),student.Id);
                 review.EventID = homecoming.EventID;
                 database.Review.Add(review);
 
                 Event springFling = database.Event.Where(ev => ev.EventName == "Spring Fling").FirstOrDefault();
-                review = new Review("It was okay, needed more vendors.", DateTime.Now.AddDays(-1), student.Id);
+                review = new Review(ReviewRating.Five, "It was okay, needed more vendors.", DateTime.Now.AddDays(-1), student.Id);
                 review.EventID = springFling.EventID;
                 database.Review.Add(review);
 
@@ -583,67 +578,67 @@ namespace SP24MVCGroup01.Data
             }
 
             // Seed Menus for some Businesses
-            if (!database.Menu.Any())
+            if (!database.MenuItem.Any())
             {
                 Business piesAndPints = database.Business.Where(b => b.BusinessName == "Pies & Pints").FirstOrDefault();
-                MenuItem m1 = new MenuItem("Main Pizza Menu", piesAndPints.BusinessID);
-                database.Menu.Add(m1);
-                MenuItem m2 = new MenuItem("Happy Hour Specials", piesAndPints.BusinessID);
-                database.Menu.Add(m2);
+                MenuItem m1 = new MenuItem(MenuItemType.Lunch, "Pizza", "This is pizza.", 12.99, piesAndPints.BusinessID);
+                database.MenuItem.Add(m1);
+                MenuItem m2 = new MenuItem(MenuItemType.Alcoholic, "Beer", "This is beer. 21+", 2.99, piesAndPints.BusinessID);
+                database.MenuItem.Add(m2);
 
                 Business bubbleFish = database.Business.Where(b => b.BusinessName == "Bubble Fish").FirstOrDefault();
-                MenuItem m3 = new MenuItem("Bubble Tea Menu", bubbleFish.BusinessID);
-                database.Menu.Add(m3);
-                MenuItem m4 = new MenuItem("Late Night Snacks", bubbleFish.BusinessID);
-                database.Menu.Add(m4);
+                MenuItem m3 = new MenuItem(MenuItemType.Dessert, "Bubble Tea Menu", "This is bubble tea.", 5.99, bubbleFish.BusinessID);
+                database.MenuItem.Add(m3);
+                MenuItem m4 = new MenuItem(MenuItemType.Dessert, "Late Night Snacks", "Tasty late night snacks.", 7.99, bubbleFish.BusinessID);
+                database.MenuItem.Add(m4);
 
                 Business momoSnacks = database.Business.Where(b => b.BusinessName == "Momo Snack's").FirstOrDefault();
-                MenuItem m5 = new MenuItem("House Special Dumplings", momoSnacks.BusinessID);
-                database.Menu.Add(m5);
-                MenuItem m6 = new MenuItem("Late Night Munchies", momoSnacks.BusinessID);
-                database.Menu.Add(m6);
+                MenuItem m5 = new MenuItem(MenuItemType.Appetizer, "House Special Dumplings", "Signature dumplings.", 8.99, momoSnacks.BusinessID);
+                database.MenuItem.Add(m5);
+                MenuItem m6 = new MenuItem(MenuItemType.Dessert, "Late Night Munchies", "Snacks for the late hours.", 6.99, momoSnacks.BusinessID);
+                database.MenuItem.Add(m6);
 
                 Business monarcaTaqueria = database.Business.Where(b => b.BusinessName == "Monarca Taqueria").FirstOrDefault();
-                MenuItem m7 = new MenuItem("Taco Menu", monarcaTaqueria.BusinessID);
-                database.Menu.Add(m7);
-                MenuItem m8 = new MenuItem("Breakfast Burritos", monarcaTaqueria.BusinessID);
-                database.Menu.Add(m8);
+                MenuItem m7 = new MenuItem(MenuItemType.Lunch, "Taco Menu", "Authentic tacos.", 10.99, monarcaTaqueria.BusinessID);
+                database.MenuItem.Add(m7);
+                MenuItem m8 = new MenuItem(MenuItemType.Lunch, "Breakfast Burritos", "Hearty breakfast burritos.", 9.99, monarcaTaqueria.BusinessID);
+                database.MenuItem.Add(m8);
 
                 Business theGrind = database.Business.Where(b => b.BusinessName == "The Grind").FirstOrDefault();
-                MenuItem m9 = new MenuItem("Coffee & Pastries", theGrind.BusinessID);
-                database.Menu.Add(m9);
-                MenuItem m10 = new MenuItem("Lunch Paninis", theGrind.BusinessID);
-                database.Menu.Add(m10);
+                MenuItem m9 = new MenuItem(MenuItemType.Breakfast, "Coffee & Pastries", "Freshly brewed coffee and pastries.", 4.99, theGrind.BusinessID);
+                database.MenuItem.Add(m9);
+                MenuItem m10 = new MenuItem(MenuItemType.Lunch, "Lunch Paninis", "Paninis for lunch.", 7.99, theGrind.BusinessID);
+                database.MenuItem.Add(m10);
 
                 Business ironHorseTavern = database.Business.Where(b => b.BusinessName == "Iron Horse Tavern").FirstOrDefault();
-                MenuItem m11 = new MenuItem("Bar Menu", ironHorseTavern.BusinessID);
-                database.Menu.Add(m11);
-                MenuItem m12 = new MenuItem("Weekend Brunch", ironHorseTavern.BusinessID);
-                database.Menu.Add(m12);
+                MenuItem m11 = new MenuItem(MenuItemType.Alcoholic, "Bar Menu", "Menu for the bar.", 11.99, ironHorseTavern.BusinessID);
+                database.MenuItem.Add(m11);
+                MenuItem m12 = new MenuItem(MenuItemType.Breakfast, "Weekend Brunch", "Brunch for weekends.", 12.99, ironHorseTavern.BusinessID);
+                database.MenuItem.Add(m12);
 
                 Business dirtyBird = database.Business.Where(b => b.BusinessName == "Dirty Bird").FirstOrDefault();
-                MenuItem m13 = new MenuItem("Chicken Wing Menu", dirtyBird.BusinessID);
-                database.Menu.Add(m13);
-                MenuItem m14 = new MenuItem("Late Night Bites", dirtyBird.BusinessID);
-                database.Menu.Add(m14);
+                MenuItem m13 = new MenuItem(MenuItemType.Lunch, "Chicken Wing Menu", "Delicious chicken wings.", 9.99, dirtyBird.BusinessID);
+                database.MenuItem.Add(m13);
+                MenuItem m14 = new MenuItem(MenuItemType.Dessert, "Late Night Bites", "Bites for the late night.", 5.99, dirtyBird.BusinessID);
+                database.MenuItem.Add(m14);
 
                 Business freshMint = database.Business.Where(b => b.BusinessName == "Fresh Mint").FirstOrDefault();
-                MenuItem m15 = new MenuItem("Vegan & Healthy Foods", freshMint.BusinessID);
-                database.Menu.Add(m15);
-                MenuItem m16 = new MenuItem("Smoothies & Salads", freshMint.BusinessID);
-                database.Menu.Add(m16);
+                MenuItem m15 = new MenuItem(MenuItemType.Vegan, "Vegan & Healthy Foods", "Fresh vegan options.", 10.99, freshMint.BusinessID);
+                database.MenuItem.Add(m15);
+                MenuItem m16 = new MenuItem(MenuItemType.Lunch, "Smoothies & Salads", "Healthy smoothies and salads.", 6.99, freshMint.BusinessID);
+                database.MenuItem.Add(m16);
 
                 Business mountainStateBrewing = database.Business.Where(b => b.BusinessName == "Mountain State Brewing").FirstOrDefault();
-                MenuItem m17 = new MenuItem("Beer & Brews", mountainStateBrewing.BusinessID);
-                database.Menu.Add(m17);
-                MenuItem m18 = new MenuItem("Pizza & Pretzels", mountainStateBrewing.BusinessID);
-                database.Menu.Add(m18);
+                MenuItem m17 = new MenuItem(MenuItemType.Alcoholic, "Beer & Brews", "Beer and brews.", 8.99, mountainStateBrewing.BusinessID);
+                database.MenuItem.Add(m17);
+                MenuItem m18 = new MenuItem(MenuItemType.Lunch, "Pizza & Pretzels", "Pizza and pretzels combo.", 9.99, mountainStateBrewing.BusinessID);
+                database.MenuItem.Add(m18);
 
                 Business vonBlaze = database.Business.Where(b => b.BusinessName == "Von Blaze").FirstOrDefault();
-                MenuItem m19 = new MenuItem("Sandwich Menu", vonBlaze.BusinessID);
-                database.Menu.Add(m19);
-                MenuItem m20 = new MenuItem("Craft Cocktails", vonBlaze.BusinessID);
-                database.Menu.Add(m20);
+                MenuItem m19 = new MenuItem(MenuItemType.Lunch, "Sandwich Menu", "Fresh sandwiches.", 7.99, vonBlaze.BusinessID);
+                database.MenuItem.Add(m19);
+                MenuItem m20 = new MenuItem(MenuItemType.Alcoholic, "Craft Cocktails", "Handcrafted cocktails.", 6.99, vonBlaze.BusinessID);
+                database.MenuItem.Add(m20);
 
                 database.SaveChanges();
             }
@@ -652,10 +647,10 @@ namespace SP24MVCGroup01.Data
             {
                 Business piesAndPints = database.Business.Where(b => b.BusinessName == "Pies & Pints").FirstOrDefault();
 
-                Promotion promo = new Promotion("BOGO Pizza", "Buy one pizza, get one 50% off", piesAndPints.BusinessID);
+                Promotion promo = new Promotion("BOGO Pizza", "Buy one pizza, get one 50% off", 50, 25, new DateTime(2025, 3, 1, 12, 00, 00), new DateTime(2025, 4, 1, 12, 00, 00), piesAndPints.BusinessID);
                 database.Promotion.Add(promo);
 
-                promo = new Promotion("Free Drink", "Get a free drink with any large pizza", piesAndPints.BusinessID);
+                promo = new Promotion("Free Drink", "Get a free drink with any large pizza", 100, 25, new DateTime(2025, 3, 1, 12, 00, 00), new DateTime(2025, 4, 1, 12, 00, 00), piesAndPints.BusinessID);
                 database.Promotion.Add(promo);
 
                 database.SaveChanges();
@@ -681,12 +676,11 @@ namespace SP24MVCGroup01.Data
                 // PromoRedemption requires:
                 //   - GUID (string) => student.Id
                 //   - PromoID => promo.PromoID
-                PromoRedemption redemption = new PromoRedemption(student.Id, promo.PromoID);
+                PromoRedemption redemption = new PromoRedemption(DateTime.Now.AddDays(30) ,student.Id, promo.PromoID);
                 database.PromoRedemption.Add(redemption);
 
                 database.SaveChanges();
             }
-
         }
     }
 }

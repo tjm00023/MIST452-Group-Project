@@ -2,7 +2,7 @@
 
 namespace SP24MVCGroup01.Models
 {
-    public interface IMenuRepo
+    public interface IMenuItemRepo
     {
         public int AddMenuItem(MenuItem menuItem);
         MenuItem FindMenuItem(int menuItemID);
