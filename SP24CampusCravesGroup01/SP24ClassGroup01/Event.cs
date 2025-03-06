@@ -16,17 +16,13 @@ namespace SP24ClassGroup01
         [Required]
         public string EventName { get; set; }
         [Required]
-        public DateTime StartDate { get; set; }
-        [Required]
-        public DateTime EndDate { get; set; }
-        
-        public string? EventDetails { get; set; }
+        public string EventDetails { get; set; }
 
         public int BusinessID { get; set; }
         [ForeignKey(nameof(BusinessID))]
         public Business Business { get; set; }
 
-        //College Foreign Key
+        // College Foreign Key
         public int CollegeID { get; set; }
         [ForeignKey(nameof(CollegeID))]
         public College College { get; set; }
@@ -35,11 +31,13 @@ namespace SP24ClassGroup01
         [ForeignKey(nameof(AID))]
         public Address Address { get; set; }
 
-        public Event(string eventName, DateTime startDate, DateTime endDate)
+        public List<Schedule> Schedules { get; set; } = new List<Schedule>();
+        public List<Review> Reviews { get; set; } = new List<Review>();
+
+        public Event(string eventName, string eventDetails)
         {
             this.EventName = eventName;
-            this.StartDate = startDate;
-            this.EndDate = endDate;
+            this.EventDetails = eventDetails;
         }
 
         public Event()

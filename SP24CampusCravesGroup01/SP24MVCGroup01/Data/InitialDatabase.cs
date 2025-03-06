@@ -541,16 +541,16 @@ namespace SP24MVCGroup01.Data
                 Business bubbleFish = database.Business.Where(b => b.BusinessName == "Bubble Fish").FirstOrDefault();
 
                 // Create a few Events for WVU
-                Event e1 = new Event("WVU Homecoming Celebration", new DateTime(2025, 09, 20), new DateTime(2025, 09, 27));
+                Event e1 = new Event("WVU Homecoming Celebration", "This is the details for WVU Homecoming.");
                 e1.CollegeID = wvu.CollegeID;
                 database.Event.Add(e1);
 
-                Event e2 = new Event("Spring Fling", new DateTime(2025, 04, 10), new DateTime(2025, 04, 12));
+                Event e2 = new Event("Spring Fling", "This is the details.");
                 e2.BusinessID = ironHorse.BusinessID;
                 database.Event.Add(e2);
 
                 // One Event for MCC
-                Event e3 = new Event("MCC Summer Fest", new DateTime(2025, 06, 01), new DateTime(2025, 06, 02));
+                Event e3 = new Event("MCC Summer Fest", "This is the details.");
                 e3.BusinessID = bubbleFish.BusinessID;
                 database.Event.Add(e3);
 
