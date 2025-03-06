@@ -51,10 +51,14 @@ namespace SP24TestGroup01
             viewModel.PromoID = 1;
             viewModel.PromoTitle = "Test";
             viewModel.PromoDetails = "Test";
-          
+            viewModel.PromoValue = 25;
+            viewModel.PromoUses = 25;
+            viewModel.AvailableDate = new DateTime(2024, 3, 1, 12, 00, 00);
+            viewModel.ExpireDate = new DateTime(2024, 4, 1, 12, 00, 00);
+
             this.mockPromotionRepo.Setup(b => b.ListAllPromotions()).Returns(CreateMockPromotions());
 
-            Promotion oldPromotion = new Promotion("old", "old", 1);
+            Promotion oldPromotion = new Promotion("old", "old", 50, 50, new DateTime(2025, 3, 5, 12, 00, 00), new DateTime(2025, 4, 3, 12, 00, 00), 1);
             oldPromotion.PromoID = 1;
 
             this.mockPromotionRepo.Setup(b => b.FindPromotion(oldPromotion.PromoID)).Returns(oldPromotion);
@@ -67,6 +71,10 @@ namespace SP24TestGroup01
 
             Assert.Equal(viewModel.PromoTitle, oldPromotion.PromoTitle);
             Assert.Equal(viewModel.PromoDetails, oldPromotion.PromoDetails);
+            Assert.Equal(viewModel.PromoValue, oldPromotion.PromoAmount);
+            Assert.Equal(viewModel.PromoUses, oldPromotion.PromoUses);
+            Assert.Equal(viewModel.AvailableDate, oldPromotion.AvailableDateTime);
+            Assert.Equal(viewModel.ExpireDate, oldPromotion.ExpirationDateTime);
         }
 
         [Fact]
@@ -79,6 +87,10 @@ namespace SP24TestGroup01
             //viewModel.PromoTitle = "Test";
 
             viewModel.PromoDetails = "This is a test promotion details";
+            viewModel.PromoValue = 25;
+            viewModel.PromoUses = 25;
+            viewModel.AvailableDate = new DateTime(2024, 3, 1, 12, 00, 00);
+            viewModel.ExpireDate = new DateTime(2024, 4, 1, 12, 00, 00);
             viewModel.BusinessID = 1;
 
             this.mockPromotionRepo.Setup(b => b.ListAllPromotions()).Returns(CreateMockPromotions());
@@ -98,7 +110,7 @@ namespace SP24TestGroup01
         public void ShouldDeleteBusiness()
         {
             //Arrange
-            Promotion promotion = new Promotion("Test", "Test Details", 1);
+            Promotion promotion = new Promotion("Test", "Test Details", 1, 1, DateTime.Now, DateTime.Now.AddDays(5), 1);
             promotion.PromoID = 1;
             this.mockPromotionRepo.Setup(m => m.FindPromotion(promotion.BusinessID)).Returns(promotion);
             //Act
@@ -115,13 +127,13 @@ namespace SP24TestGroup01
         {
             List<Promotion> promotions = new List<Promotion>();
 
-            Promotion promotion = new Promotion("Test Promo 1", "This is test promo 1", 1);
+            Promotion promotion = new Promotion("Test Promo 1", "This is test promo 1", 1, 1, DateTime.Now, DateTime.Now.AddDays(1), 1);
             promotions.Add(promotion);
 
-            promotion = new Promotion("Test Promo 2", "This is test promo 2", 1);
+            promotion = new Promotion("Test Promo 2", "This is test promo 2", 1, 1, DateTime.Now, DateTime.Now.AddDays(1), 1);
             promotions.Add(promotion);
 
-            promotion = new Promotion("Test Promo 3", "This is test promo 3", 2);
+            promotion = new Promotion("Test Promo 3", "This is test promo 3", 1, 1, DateTime.Now, DateTime.Now.AddDays(1), 2);
             promotions.Add(promotion);
 
             return promotions;

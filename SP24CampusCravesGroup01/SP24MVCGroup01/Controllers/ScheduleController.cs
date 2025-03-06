@@ -29,7 +29,7 @@ namespace SP24MVCGroup01.Models.Controllers
             return View(viewModel);
         }
         [HttpPost]
-        public IActionResult EditBusinessSchedule(ScheduleViewModel viewModel) 
+        public IActionResult EditSchedule(ScheduleViewModel viewModel) 
         {
             if(ModelState.IsValid) 
             {

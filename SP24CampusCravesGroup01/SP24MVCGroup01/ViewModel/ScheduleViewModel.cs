@@ -16,9 +16,6 @@ namespace SP24MVCGroup01.ViewModel
         public int? BusinessID { get; set; }
         public string? BusinessName { get; set; }
         public int? EventID { get; set; }
-        public string? EventName
-        {
-            get; set;
-        }
+        public string? EventName { get; set; }
     }
 }

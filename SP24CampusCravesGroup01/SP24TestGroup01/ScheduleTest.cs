@@ -13,36 +13,36 @@ namespace SP24TestGroup01
 {
     public class ScheduleTest
     {
-        private Mock<IScheduleRepo> mockBusinessScheduleRepo;
+        private Mock<IScheduleRepo> mockScheduleRepo;
         private ScheduleController controller;
 
         public ScheduleTest()
         {
-            this.mockBusinessScheduleRepo = new Mock<IScheduleRepo>();
-            this.controller = new ScheduleController(this.mockBusinessScheduleRepo.Object);
+            this.mockScheduleRepo = new Mock<IScheduleRepo>();
+            this.controller = new ScheduleController(this.mockScheduleRepo.Object);
         }
 
         [Fact]
-        public void ShouldEditBusinessSchedule()
+        public void ShouldEditSchedule()
         {
             //Arrange
             ScheduleViewModel viewModel = new ScheduleViewModel();
             viewModel.OpenTime = new TimeSpan(1, 0, 0);
             viewModel.CloseTime = new TimeSpan(11, 0, 0);
             viewModel.IsClosed = false;
-            viewModel.BSID = 1;
+            viewModel.ScheduleID = 1;
             viewModel.BusinessID = 1;
 
-            Schedule oldSchedule = new Schedule(DayOfWeek.Sunday, new TimeSpan(9, 0, 0), new TimeSpan(5, 0, 0), 1);
-            oldSchedule.BSID = 1;
-            this.mockBusinessScheduleRepo.Setup(b => b.FindBusinessSchedule(oldSchedule.BSID)).Returns(oldSchedule);
+            Schedule oldSchedule = new Schedule(DayOfWeek.Sunday, new TimeSpan(9, 0, 0), new TimeSpan(5, 0, 0), Schedule.ScheduleType.Business);
+            oldSchedule.ScheduleID = 1;
+            this.mockScheduleRepo.Setup(b => b.FindSchedule(oldSchedule.ScheduleID)).Returns(oldSchedule);
 
             //Act
-            this.controller.EditBusinessSchedule(viewModel);
+            this.controller.EditSchedule(viewModel);
 
 
             //Assert
-            this.mockBusinessScheduleRepo.Verify(b => b.EditBusinessSchedule(It.IsAny<Schedule>()), Times.Once);
+            this.mockScheduleRepo.Verify(b => b.EditSchedule(It.IsAny<Schedule>()), Times.Once);
             Assert.Equal(viewModel.BusinessID, oldSchedule.BusinessID);
             Assert.Equal(viewModel.OpenTime, oldSchedule.OpenTime);
             Assert.Equal(viewModel.CloseTime, oldSchedule.CloseTime);
