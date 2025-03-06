@@ -35,6 +35,7 @@ namespace SP24TestGroup01
 
             Schedule oldSchedule = new Schedule(DayOfWeek.Sunday, new TimeSpan(9, 0, 0), new TimeSpan(5, 0, 0), Schedule.ScheduleType.Business);
             oldSchedule.ScheduleID = 1;
+            oldSchedule.BusinessID = 1;
             this.mockScheduleRepo.Setup(b => b.FindSchedule(oldSchedule.ScheduleID)).Returns(oldSchedule);
 
             //Act

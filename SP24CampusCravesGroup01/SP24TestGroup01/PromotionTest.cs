@@ -53,12 +53,12 @@ namespace SP24TestGroup01
             viewModel.PromoDetails = "Test";
             viewModel.PromoValue = 25;
             viewModel.PromoUses = 25;
-            viewModel.AvailableDate = new DateTime(2024, 3, 1, 12, 00, 00);
-            viewModel.ExpireDate = new DateTime(2024, 4, 1, 12, 00, 00);
+            viewModel.AvailableDate = new DateTime(2025, 3, 1, 12, 00, 00);
+            viewModel.ExpireDate = new DateTime(2025, 4, 1, 12, 00, 00);
 
             this.mockPromotionRepo.Setup(b => b.ListAllPromotions()).Returns(CreateMockPromotions());
 
-            Promotion oldPromotion = new Promotion("old", "old", 50, 50, new DateTime(2025, 3, 5, 12, 00, 00), new DateTime(2025, 4, 3, 12, 00, 00), 1);
+            Promotion oldPromotion = new Promotion("old", "old", 50, 50, new DateTime(2024, 3, 5, 12, 00, 00), new DateTime(2024, 4, 3, 12, 00, 00), 1);
             oldPromotion.PromoID = 1;
 
             this.mockPromotionRepo.Setup(b => b.FindPromotion(oldPromotion.PromoID)).Returns(oldPromotion);
