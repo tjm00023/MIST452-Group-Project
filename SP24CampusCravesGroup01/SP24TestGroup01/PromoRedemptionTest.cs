@@ -30,10 +30,8 @@ namespace SP24TestGroup01
         {
             //Arrange
             PromoRedemptionViewModel viewModel = new PromoRedemptionViewModel();
-            viewModel.GUID = "Test";
             viewModel.PromoID = 1;
-
-
+            viewModel.Id = "Test";
 
             //Act
             this.controller.ClaimPromotion(viewModel);
@@ -48,10 +46,10 @@ namespace SP24TestGroup01
             //Arrange
             PromoRedemptionViewModel viewModel = new PromoRedemptionViewModel();
             //Commented out to test model state
-            //viewModel.GUID = "Test";
+            //viewModel.Id = "Test";
             viewModel.PromoID = 1;
 
-            string expectedError = "The GUID field is required.";
+            string expectedError = "The Id field is required.";
 
             //Act
             List<ValidationResult> result = new List<ValidationResult>();

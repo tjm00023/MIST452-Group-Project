@@ -12,7 +12,5 @@ namespace SP24MVCGroup01.ViewModel
 
         [Required]
         public DateTime ExpirationDate { get; set; }
-
-
     }
 }
