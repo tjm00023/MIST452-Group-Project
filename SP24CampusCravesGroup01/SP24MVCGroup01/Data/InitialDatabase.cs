@@ -732,6 +732,7 @@ namespace SP24MVCGroup01.Data
 
                 CollegeStudent student = new CollegeStudent(new DateOnly(2001, 5, 5), firstAddress.AID, "John", "Smith", "304-555-1234", "jsmith@email.com", "password", college.CollegeID);
                 database.CollegeStudent.Add(student);
+                college.CollegeID = student.CollegeID;
                 database.SaveChanges();
             }
 
@@ -752,6 +753,7 @@ namespace SP24MVCGroup01.Data
                 Event springFling = database.Event.Where(ev => ev.EventName == "Spring Fling").FirstOrDefault();
                 review = new Review(ReviewRating.Five, "It was okay, needed more vendors.", DateTime.Now.AddDays(-1), student.Id);
                 review.EventID = springFling.EventID;
+                review.BusinessID = review.BusinessID;
                 database.Review.Add(review);
 
                 database.SaveChanges();
