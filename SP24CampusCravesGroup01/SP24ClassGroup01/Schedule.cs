@@ -24,11 +24,11 @@ namespace SP24ClassGroup01
         // This lets us differ between schedules for businesses and events
         public ScheduleType Type { get; set; }
 
-        public int BusinessID { get; set; }
+        public int? BusinessID { get; set; }
         [ForeignKey(nameof(BusinessID))]
         public Business Business {  get; set; }
 
-        public int EventID { get; set; }
+        public int? EventID { get; set; }
         [ForeignKey(nameof(EventID))]
         public Event Event { get; set; }
 

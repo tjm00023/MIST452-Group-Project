@@ -20,12 +20,12 @@ namespace SP24ClassGroup01
         public DateTime ReviewDateTime { get; set; }
 
         //Event Foreign Key
-        public int EventID { get; set; }
+        public int? EventID { get; set; }
         [ForeignKey(nameof(EventID))]
         public Event Event { get; set; }
 
         //Business Foreign key
-        public int BusinessID { get; set; }
+        public int? BusinessID { get; set; }
         [ForeignKey(nameof(BusinessID))]
         public Business Business { get; set; }
         //Student Foreign key

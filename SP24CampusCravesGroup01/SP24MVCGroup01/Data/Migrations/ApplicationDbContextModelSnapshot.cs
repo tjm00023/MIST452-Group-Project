@@ -281,48 +281,21 @@ namespace SP24MVCGroup01.Data.Migrations
                         .IsRequired()
                         .HasColumnType("nvarchar(max)");
 
-                    b.Property<int?>("EventID")
+                    b.Property<string>("BusinessPhoneNumber")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<int>("BusinessType")
+                        .HasColumnType("int");
+
+                    b.Property<int>("CuisineType")
                         .HasColumnType("int");
 
                     b.HasKey("BusinessID");
 
                     b.HasIndex("AID");
 
-                    b.HasIndex("EventID");
-
                     b.ToTable("Business");
-                });
-
-            modelBuilder.Entity("SP24ClassGroup01.BusinessSchedule", b =>
-                {
-                    b.Property<int>("BSID")
-                        .ValueGeneratedOnAdd()
-                        .HasColumnType("int");
-
-                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("BSID"));
-
-                    b.Property<int>("BusinessID")
-                        .HasColumnType("int");
-
-                    b.Property<TimeSpan?>("CloseTime")
-                        .IsRequired()
-                        .HasColumnType("time");
-
-                    b.Property<int>("DayOfWeek")
-                        .HasColumnType("int");
-
-                    b.Property<bool>("IsClosed")
-                        .HasColumnType("bit");
-
-                    b.Property<TimeSpan?>("OpenTime")
-                        .IsRequired()
-                        .HasColumnType("time");
-
-                    b.HasKey("BSID");
-
-                    b.HasIndex("BusinessID");
-
-                    b.ToTable("BusinessSchedule");
                 });
 
             modelBuilder.Entity("SP24ClassGroup01.College", b =>
@@ -336,12 +309,19 @@ namespace SP24MVCGroup01.Data.Migrations
                     b.Property<int>("AID")
                         .HasColumnType("int");
 
-                    b.Property<string>("CollegeColors")
+                    b.Property<string>("CollegeName")
                         .IsRequired()
                         .HasColumnType("nvarchar(max)");
 
-                    b.Property<string>("CollegeName")
+                    b.Property<string>("PrimaryColor")
                         .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("SecondaryColor")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("TertiaryColor")
                         .HasColumnType("nvarchar(max)");
 
                     b.HasKey("CollegeID");
@@ -359,26 +339,28 @@ namespace SP24MVCGroup01.Data.Migrations
 
                     SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("EventID"));
 
-                    b.Property<int>("CollegeID")
+                    b.Property<int?>("AID")
                         .HasColumnType("int");
 
-                    b.Property<DateTime>("EndDate")
-                        .HasColumnType("datetime2");
+                    b.Property<int?>("BusinessID")
+                        .HasColumnType("int");
+
+                    b.Property<int?>("CollegeID")
+                        .HasColumnType("int");
 
                     b.Property<string>("EventDetails")
+                        .IsRequired()
                         .HasColumnType("nvarchar(max)");
 
                     b.Property<string>("EventName")
                         .IsRequired()
                         .HasColumnType("nvarchar(max)");
 
-                    b.Property<string>("LocationDetails")
-                        .HasColumnType("nvarchar(max)");
-
-                    b.Property<DateTime>("StartDate")
-                        .HasColumnType("datetime2");
-
                     b.HasKey("EventID");
+
+                    b.HasIndex("AID");
+
+                    b.HasIndex("BusinessID");
 
                     b.HasIndex("CollegeID");
 
@@ -393,6 +375,9 @@ namespace SP24MVCGroup01.Data.Migrations
 
                     SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("MID"));
 
+                    b.Property<DateTime>("CreationDateTime")
+                        .HasColumnType("datetime2");
+
                     b.Property<DateTime?>("EndDate")
                         .IsRequired()
                         .HasColumnType("datetime2");
@@ -400,6 +385,9 @@ namespace SP24MVCGroup01.Data.Migrations
                     b.Property<string>("Id")
                         .IsRequired()
                         .HasColumnType("nvarchar(450)");
+
+                    b.Property<int>("MaintenanceStatus")
+                        .HasColumnType("int");
 
                     b.Property<DateTime?>("StartDate")
                         .IsRequired()
@@ -412,29 +400,118 @@ namespace SP24MVCGroup01.Data.Migrations
                     b.ToTable("Maintenance");
                 });
 
-            modelBuilder.Entity("SP24ClassGroup01.Menu", b =>
+            modelBuilder.Entity("SP24ClassGroup01.MenuItem", b =>
                 {
-                    b.Property<int>("MenuID")
+                    b.Property<int>("MenuItemID")
                         .ValueGeneratedOnAdd()
                         .HasColumnType("int");
 
-                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("MenuID"));
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("MenuItemID"));
 
                     b.Property<int>("BusinessID")
                         .HasColumnType("int");
 
-                    b.Property<byte[]>("MenuBytes")
-                        .HasColumnType("varbinary(max)");
+                    b.Property<int>("Calories")
+                        .HasColumnType("int");
 
-                    b.Property<string>("MenuName")
+                    b.Property<string>("Description")
                         .IsRequired()
                         .HasColumnType("nvarchar(max)");
 
-                    b.HasKey("MenuID");
+                    b.Property<byte[]>("MenuItemBytes")
+                        .HasColumnType("varbinary(max)");
+
+                    b.Property<string>("MenuItemName")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<int>("MenuItemType")
+                        .HasColumnType("int");
+
+                    b.Property<double>("Price")
+                        .HasColumnType("float");
+
+                    b.HasKey("MenuItemID");
 
                     b.HasIndex("BusinessID");
 
-                    b.ToTable("Menu");
+                    b.ToTable("MenuItem");
+                });
+
+            modelBuilder.Entity("SP24ClassGroup01.Order", b =>
+                {
+                    b.Property<int>("OrderID")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("OrderID"));
+
+                    b.Property<int>("BusinessID")
+                        .HasColumnType("int");
+
+                    b.Property<string>("Id")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(450)");
+
+                    b.Property<double>("OrderTotal")
+                        .HasColumnType("float");
+
+                    b.HasKey("OrderID");
+
+                    b.HasIndex("BusinessID");
+
+                    b.HasIndex("Id");
+
+                    b.ToTable("Order");
+                });
+
+            modelBuilder.Entity("SP24ClassGroup01.OrderItem", b =>
+                {
+                    b.Property<int>("OrderItemID")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("OrderItemID"));
+
+                    b.Property<int>("MenuItemID")
+                        .HasColumnType("int");
+
+                    b.Property<int>("OrderID")
+                        .HasColumnType("int");
+
+                    b.Property<double>("Price")
+                        .HasColumnType("float");
+
+                    b.HasKey("OrderItemID");
+
+                    b.HasIndex("MenuItemID");
+
+                    b.HasIndex("OrderID");
+
+                    b.ToTable("OrderItem");
+                });
+
+            modelBuilder.Entity("SP24ClassGroup01.PromoItem", b =>
+                {
+                    b.Property<int>("PromoItemID")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("PromoItemID"));
+
+                    b.Property<int>("MenuItemID")
+                        .HasColumnType("int");
+
+                    b.Property<int>("PromoID")
+                        .HasColumnType("int");
+
+                    b.HasKey("PromoItemID");
+
+                    b.HasIndex("MenuItemID");
+
+                    b.HasIndex("PromoID");
+
+                    b.ToTable("PromoItem");
                 });
 
             modelBuilder.Entity("SP24ClassGroup01.PromoRedemption", b =>
@@ -445,16 +522,26 @@ namespace SP24MVCGroup01.Data.Migrations
 
                     SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("PromoRedemptionID"));
 
-                    b.Property<string>("GUID")
+                    b.Property<DateTime>("ExpirationDate")
+                        .HasColumnType("datetime2");
+
+                    b.Property<string>("HashedRedemptionCode")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("Id")
                         .IsRequired()
                         .HasColumnType("nvarchar(450)");
+
+                    b.Property<bool>("IsClaimed")
+                        .HasColumnType("bit");
 
                     b.Property<int>("PromoID")
                         .HasColumnType("int");
 
                     b.HasKey("PromoRedemptionID");
 
-                    b.HasIndex("GUID");
+                    b.HasIndex("Id");
 
                     b.HasIndex("PromoID");
 
@@ -469,7 +556,16 @@ namespace SP24MVCGroup01.Data.Migrations
 
                     SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("PromoID"));
 
+                    b.Property<DateTime>("AvailableDateTime")
+                        .HasColumnType("datetime2");
+
                     b.Property<int>("BusinessID")
+                        .HasColumnType("int");
+
+                    b.Property<DateTime>("ExpirationDateTime")
+                        .HasColumnType("datetime2");
+
+                    b.Property<int>("PromoAmount")
                         .HasColumnType("int");
 
                     b.Property<string>("PromoDetails")
@@ -479,6 +575,9 @@ namespace SP24MVCGroup01.Data.Migrations
                     b.Property<string>("PromoTitle")
                         .IsRequired()
                         .HasColumnType("nvarchar(max)");
+
+                    b.Property<int>("PromoUses")
+                        .HasColumnType("int");
 
                     b.HasKey("PromoID");
 
@@ -495,19 +594,15 @@ namespace SP24MVCGroup01.Data.Migrations
 
                     SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("ReviewID"));
 
-                    b.Property<int>("BusinessID")
+                    b.Property<int?>("BusinessID")
                         .HasColumnType("int");
 
-                    b.Property<int>("EventID")
+                    b.Property<int?>("EventID")
                         .HasColumnType("int");
 
-                    b.Property<string>("GUID")
+                    b.Property<string>("Id")
                         .IsRequired()
                         .HasColumnType("nvarchar(450)");
-
-                    b.Property<string>("Rating")
-                        .IsRequired()
-                        .HasColumnType("nvarchar(max)");
 
                     b.Property<DateTime>("ReviewDateTime")
                         .HasColumnType("datetime2");
@@ -516,15 +611,58 @@ namespace SP24MVCGroup01.Data.Migrations
                         .IsRequired()
                         .HasColumnType("nvarchar(max)");
 
+                    b.Property<int>("ReviewRating")
+                        .HasColumnType("int");
+
                     b.HasKey("ReviewID");
 
                     b.HasIndex("BusinessID");
 
                     b.HasIndex("EventID");
 
-                    b.HasIndex("GUID");
+                    b.HasIndex("Id");
 
                     b.ToTable("Review");
+                });
+
+            modelBuilder.Entity("SP24ClassGroup01.Schedule", b =>
+                {
+                    b.Property<int>("ScheduleID")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("ScheduleID"));
+
+                    b.Property<int?>("BusinessID")
+                        .HasColumnType("int");
+
+                    b.Property<TimeSpan?>("CloseTime")
+                        .IsRequired()
+                        .HasColumnType("time");
+
+                    b.Property<int>("DayOfWeek")
+                        .HasColumnType("int");
+
+                    b.Property<int?>("EventID")
+                        .HasColumnType("int");
+
+                    b.Property<bool>("IsClosed")
+                        .HasColumnType("bit");
+
+                    b.Property<TimeSpan?>("OpenTime")
+                        .IsRequired()
+                        .HasColumnType("time");
+
+                    b.Property<int>("Type")
+                        .HasColumnType("int");
+
+                    b.HasKey("ScheduleID");
+
+                    b.HasIndex("BusinessID");
+
+                    b.HasIndex("EventID");
+
+                    b.ToTable("Schedule");
                 });
 
             modelBuilder.Entity("SP24ClassGroup01.AppUser", b =>
@@ -658,24 +796,7 @@ namespace SP24MVCGroup01.Data.Migrations
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
 
-                    b.HasOne("SP24ClassGroup01.Event", "Event")
-                        .WithMany("Businesses")
-                        .HasForeignKey("EventID");
-
                     b.Navigation("Address");
-
-                    b.Navigation("Event");
-                });
-
-            modelBuilder.Entity("SP24ClassGroup01.BusinessSchedule", b =>
-                {
-                    b.HasOne("SP24ClassGroup01.Business", "Business")
-                        .WithMany("BusinessSchedules")
-                        .HasForeignKey("BusinessID")
-                        .OnDelete(DeleteBehavior.Cascade)
-                        .IsRequired();
-
-                    b.Navigation("Business");
                 });
 
             modelBuilder.Entity("SP24ClassGroup01.College", b =>
@@ -691,11 +812,21 @@ namespace SP24MVCGroup01.Data.Migrations
 
             modelBuilder.Entity("SP24ClassGroup01.Event", b =>
                 {
+                    b.HasOne("SP24ClassGroup01.Address", "Address")
+                        .WithMany("Events")
+                        .HasForeignKey("AID");
+
+                    b.HasOne("SP24ClassGroup01.Business", "Business")
+                        .WithMany("Events")
+                        .HasForeignKey("BusinessID");
+
                     b.HasOne("SP24ClassGroup01.College", "College")
                         .WithMany("Events")
-                        .HasForeignKey("CollegeID")
-                        .OnDelete(DeleteBehavior.Cascade)
-                        .IsRequired();
+                        .HasForeignKey("CollegeID");
+
+                    b.Navigation("Address");
+
+                    b.Navigation("Business");
 
                     b.Navigation("College");
                 });
@@ -711,10 +842,10 @@ namespace SP24MVCGroup01.Data.Migrations
                     b.Navigation("AppAdmin");
                 });
 
-            modelBuilder.Entity("SP24ClassGroup01.Menu", b =>
+            modelBuilder.Entity("SP24ClassGroup01.MenuItem", b =>
                 {
                     b.HasOne("SP24ClassGroup01.Business", "Business")
-                        .WithMany("Menus")
+                        .WithMany("MenuItems")
                         .HasForeignKey("BusinessID")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
@@ -722,16 +853,73 @@ namespace SP24MVCGroup01.Data.Migrations
                     b.Navigation("Business");
                 });
 
-            modelBuilder.Entity("SP24ClassGroup01.PromoRedemption", b =>
+            modelBuilder.Entity("SP24ClassGroup01.Order", b =>
                 {
+                    b.HasOne("SP24ClassGroup01.Business", "Business")
+                        .WithMany("Orders")
+                        .HasForeignKey("BusinessID")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
                     b.HasOne("SP24ClassGroup01.CollegeStudent", "CollegeStudent")
+                        .WithMany("Orders")
+                        .HasForeignKey("Id")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("Business");
+
+                    b.Navigation("CollegeStudent");
+                });
+
+            modelBuilder.Entity("SP24ClassGroup01.OrderItem", b =>
+                {
+                    b.HasOne("SP24ClassGroup01.MenuItem", "MenuItem")
+                        .WithMany("OrderItems")
+                        .HasForeignKey("MenuItemID")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.HasOne("SP24ClassGroup01.Order", "Order")
                         .WithMany()
-                        .HasForeignKey("GUID")
+                        .HasForeignKey("OrderID")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("MenuItem");
+
+                    b.Navigation("Order");
+                });
+
+            modelBuilder.Entity("SP24ClassGroup01.PromoItem", b =>
+                {
+                    b.HasOne("SP24ClassGroup01.MenuItem", "MenuItem")
+                        .WithMany("PromoItems")
+                        .HasForeignKey("MenuItemID")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
 
                     b.HasOne("SP24ClassGroup01.Promotion", "Promotion")
-                        .WithMany()
+                        .WithMany("PromoItems")
+                        .HasForeignKey("PromoID")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("MenuItem");
+
+                    b.Navigation("Promotion");
+                });
+
+            modelBuilder.Entity("SP24ClassGroup01.PromoRedemption", b =>
+                {
+                    b.HasOne("SP24ClassGroup01.CollegeStudent", "CollegeStudent")
+                        .WithMany("PromoRedemptions")
+                        .HasForeignKey("Id")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.HasOne("SP24ClassGroup01.Promotion", "Promotion")
+                        .WithMany("PromoRedemptions")
                         .HasForeignKey("PromoID")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
@@ -756,25 +944,36 @@ namespace SP24MVCGroup01.Data.Migrations
                 {
                     b.HasOne("SP24ClassGroup01.Business", "Business")
                         .WithMany("Reviews")
-                        .HasForeignKey("BusinessID")
-                        .OnDelete(DeleteBehavior.Cascade)
-                        .IsRequired();
+                        .HasForeignKey("BusinessID");
 
                     b.HasOne("SP24ClassGroup01.Event", "Event")
-                        .WithMany()
-                        .HasForeignKey("EventID")
-                        .OnDelete(DeleteBehavior.Cascade)
-                        .IsRequired();
+                        .WithMany("Reviews")
+                        .HasForeignKey("EventID");
 
                     b.HasOne("SP24ClassGroup01.CollegeStudent", "CollegeStudent")
                         .WithMany("Reviews")
-                        .HasForeignKey("GUID")
+                        .HasForeignKey("Id")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
 
                     b.Navigation("Business");
 
                     b.Navigation("CollegeStudent");
+
+                    b.Navigation("Event");
+                });
+
+            modelBuilder.Entity("SP24ClassGroup01.Schedule", b =>
+                {
+                    b.HasOne("SP24ClassGroup01.Business", "Business")
+                        .WithMany("Schedules")
+                        .HasForeignKey("BusinessID");
+
+                    b.HasOne("SP24ClassGroup01.Event", "Event")
+                        .WithMany("Schedules")
+                        .HasForeignKey("EventID");
+
+                    b.Navigation("Business");
 
                     b.Navigation("Event");
                 });
@@ -827,19 +1026,25 @@ namespace SP24MVCGroup01.Data.Migrations
                     b.Navigation("CollegeStudents");
 
                     b.Navigation("Colleges");
+
+                    b.Navigation("Events");
                 });
 
             modelBuilder.Entity("SP24ClassGroup01.Business", b =>
                 {
                     b.Navigation("BusinessAdmins");
 
-                    b.Navigation("BusinessSchedules");
+                    b.Navigation("Events");
 
-                    b.Navigation("Menus");
+                    b.Navigation("MenuItems");
+
+                    b.Navigation("Orders");
 
                     b.Navigation("Promotions");
 
                     b.Navigation("Reviews");
+
+                    b.Navigation("Schedules");
                 });
 
             modelBuilder.Entity("SP24ClassGroup01.College", b =>
@@ -851,7 +1056,23 @@ namespace SP24MVCGroup01.Data.Migrations
 
             modelBuilder.Entity("SP24ClassGroup01.Event", b =>
                 {
-                    b.Navigation("Businesses");
+                    b.Navigation("Reviews");
+
+                    b.Navigation("Schedules");
+                });
+
+            modelBuilder.Entity("SP24ClassGroup01.MenuItem", b =>
+                {
+                    b.Navigation("OrderItems");
+
+                    b.Navigation("PromoItems");
+                });
+
+            modelBuilder.Entity("SP24ClassGroup01.Promotion", b =>
+                {
+                    b.Navigation("PromoItems");
+
+                    b.Navigation("PromoRedemptions");
                 });
 
             modelBuilder.Entity("SP24ClassGroup01.AppAdmin", b =>
@@ -861,6 +1082,10 @@ namespace SP24MVCGroup01.Data.Migrations
 
             modelBuilder.Entity("SP24ClassGroup01.CollegeStudent", b =>
                 {
+                    b.Navigation("Orders");
+
+                    b.Navigation("PromoRedemptions");
+
                     b.Navigation("Reviews");
                 });
 #pragma warning restore 612, 618

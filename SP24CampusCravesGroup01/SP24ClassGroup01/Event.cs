@@ -18,16 +18,16 @@ namespace SP24ClassGroup01
         [Required]
         public string EventDetails { get; set; }
 
-        public int BusinessID { get; set; }
+        public int? BusinessID { get; set; }
         [ForeignKey(nameof(BusinessID))]
         public Business Business { get; set; }
 
         // College Foreign Key
-        public int CollegeID { get; set; }
+        public int? CollegeID { get; set; }
         [ForeignKey(nameof(CollegeID))]
         public College College { get; set; }
 
-        public int AID { get; set; }
+        public int? AID { get; set; }
         [ForeignKey(nameof(AID))]
         public Address Address { get; set; }
 

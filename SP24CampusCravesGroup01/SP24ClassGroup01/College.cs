@@ -19,7 +19,7 @@ namespace SP24ClassGroup01
         [Required]
         public string SecondaryColor { get; set; }
 
-        public string TertiaryColor { get; set; }
+        public string? TertiaryColor { get; set; }
 
         //Address Foreign Key
         [Required]

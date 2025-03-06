@@ -209,24 +209,38 @@ namespace SP24MVCGroup01.Data
                 Business business = database.Business.Where(a => a.BusinessName == "Pies & Pints").FirstOrDefault();
                 // Sunday: 11 AM - 9 PM
                 Schedule schedule = new Schedule(DayOfWeek.Sunday, new TimeSpan(11, 00, 00), new TimeSpan(21, 00, 00), Schedule.ScheduleType.Business);
+                schedule.BusinessID = business.BusinessID;
+                schedule.Business = business;
                 database.Schedule.Add(schedule);
                 // Monday: 11 AM - 9 PM
                 schedule = new Schedule(DayOfWeek.Monday, new TimeSpan(11, 00, 00), new TimeSpan(21, 00, 00), Schedule.ScheduleType.Business);
+                schedule.BusinessID = business.BusinessID;
+                schedule.Business = business;
                 database.Schedule.Add(schedule);
                 // Tuesday: 11 AM - 9 PM
                 schedule = new Schedule(DayOfWeek.Tuesday, new TimeSpan(11, 00, 00), new TimeSpan(21, 00, 00), Schedule.ScheduleType.Business);
+                schedule.BusinessID = business.BusinessID;
+                schedule.Business = business;
                 database.Schedule.Add(schedule);
                 // Wednesday: 11 AM - 9 PM
                 schedule = new Schedule(DayOfWeek.Wednesday, new TimeSpan(11, 00, 00), new TimeSpan(21, 00, 00), Schedule.ScheduleType.Business);
+                schedule.BusinessID = business.BusinessID;
+                schedule.Business = business;
                 database.Schedule.Add(schedule);
                 // Thursday: 11 AM - 9 PM
                 schedule = new Schedule(DayOfWeek.Thursday, new TimeSpan(11, 00, 00), new TimeSpan(21, 00, 00), Schedule.ScheduleType.Business);
+                schedule.BusinessID = business.BusinessID;
+                schedule.Business = business;
                 database.Schedule.Add(schedule);
                 // Friday: 11 AM - 10 PM
                 schedule = new Schedule(DayOfWeek.Friday, new TimeSpan(11, 00, 00), new TimeSpan(22, 00, 00), Schedule.ScheduleType.Business);
+                schedule.BusinessID = business.BusinessID;
+                schedule.Business = business;
                 database.Schedule.Add(schedule);
                 // Saturday: 11 AM - 10 PM
                 schedule = new Schedule(DayOfWeek.Saturday, new TimeSpan(11, 00, 00), new TimeSpan(22, 00, 00), Schedule.ScheduleType.Business);
+                schedule.BusinessID = business.BusinessID;
+                schedule.Business = business;
                 database.Schedule.Add(schedule);
                 database.SaveChanges();
                 
@@ -237,27 +251,41 @@ namespace SP24MVCGroup01.Data
                 {
                     IsClosed = true
                 };
+                schedule.BusinessID = business.BusinessID;
+                schedule.Business = business;
                 database.Schedule.Add(schedule);
                 // Monday: Closed
                 schedule = new Schedule(DayOfWeek.Monday, TimeSpan.Zero, TimeSpan.Zero, Schedule.ScheduleType.Business)
                 {
                     IsClosed = true
                 };
+                schedule.BusinessID = business.BusinessID;
+                schedule.Business = business;
                 database.Schedule.Add(schedule);
                 // Tuesday: 11 AM - 4 PM
                 schedule = new Schedule(DayOfWeek.Tuesday, new TimeSpan(11, 00, 00), new TimeSpan(16, 00, 00), Schedule.ScheduleType.Business);
+                schedule.BusinessID = business.BusinessID;
+                schedule.Business = business;
                 database.Schedule.Add(schedule);
                 // Wednesday: 11 AM - 4 PM
                 schedule = new Schedule(DayOfWeek.Wednesday, new TimeSpan(11, 00, 00), new TimeSpan(16, 00, 00), Schedule.ScheduleType.Business);
+                schedule.BusinessID = business.BusinessID;
+                schedule.Business = business;
                 database.Schedule.Add(schedule);
                 // Thursday: 11 AM - 4 PM
                 schedule = new Schedule(DayOfWeek.Thursday, new TimeSpan(11, 00, 00), new TimeSpan(16, 00, 00), Schedule.ScheduleType.Business);
+                schedule.BusinessID = business.BusinessID;
+                schedule.Business = business;
                 database.Schedule.Add(schedule);
                 // Friday: 11 AM - 4 PM
                 schedule = new Schedule(DayOfWeek.Friday, new TimeSpan(11, 00, 00), new TimeSpan(16, 00, 00), Schedule.ScheduleType.Business);
+                schedule.BusinessID = business.BusinessID;
+                schedule.Business = business;
                 database.Schedule.Add(schedule);
                 // Saturday: 11 AM - 4 PM
                 schedule = new Schedule(DayOfWeek.Saturday, new TimeSpan(11, 00, 00), new TimeSpan(16, 00, 00), Schedule.ScheduleType.Business);
+                schedule.BusinessID = business.BusinessID;
+                schedule.Business = business;
                 database.Schedule.Add(schedule);
                 database.SaveChanges();
                 
@@ -265,28 +293,41 @@ namespace SP24MVCGroup01.Data
                 business = database.Business.Where(a => a.BusinessName == "Momo Snack's").FirstOrDefault();
                 // Sunday: 2 PM - 11 PM
                 schedule = new Schedule(DayOfWeek.Sunday, new TimeSpan(14, 00, 00), new TimeSpan(23, 00, 00), Schedule.ScheduleType.Business);
+                schedule.BusinessID = business.BusinessID;
+                schedule.Business = business;
                 database.Schedule.Add(schedule);
                 // Monday: Closed
                 schedule = new Schedule(DayOfWeek.Monday, TimeSpan.Zero, TimeSpan.Zero, Schedule.ScheduleType.Business)
                 {
                     IsClosed = true
                 };
+                schedule.BusinessID = business.BusinessID;
+                schedule.Business = business;
                 database.Schedule.Add(schedule);
                 // Tuesday: 5 PM - 12 AM
                 schedule = new Schedule(DayOfWeek.Tuesday, new TimeSpan(17, 00, 00), new TimeSpan(00, 00, 00), Schedule.ScheduleType.Business);
+                schedule.BusinessID = business.BusinessID;
+                schedule.Business = business;
                 database.Schedule.Add(schedule);
                 // Wednesday: 5 PM - 12 AM
                 schedule = new Schedule(DayOfWeek.Wednesday, new TimeSpan(17, 00, 00), new TimeSpan(00, 00, 00), Schedule.ScheduleType.Business);
+                schedule.BusinessID = business.BusinessID;
+                schedule.Business = business;
                 database.Schedule.Add(schedule);
-                database.SaveChanges();
                 // Thursday: 5 PM - 3 AM (next day)
                 schedule = new Schedule(DayOfWeek.Thursday, new TimeSpan(17, 00, 00), new TimeSpan(3, 00, 00), Schedule.ScheduleType.Business);
+                schedule.BusinessID = business.BusinessID;
+                schedule.Business = business;
                 database.Schedule.Add(schedule);
                 // Friday: 5 PM - 3 AM (next day)
                 schedule = new Schedule(DayOfWeek.Friday, new TimeSpan(17, 00, 00), new TimeSpan(3, 00, 00), Schedule.ScheduleType.Business);
+                schedule.BusinessID = business.BusinessID;
+                schedule.Business = business;
                 database.Schedule.Add(schedule);
                 // Saturday: 5 PM - 3 AM (next day)
                 schedule = new Schedule(DayOfWeek.Saturday, new TimeSpan(17, 00, 00), new TimeSpan(3, 00, 00), Schedule.ScheduleType.Business);
+                schedule.BusinessID = business.BusinessID;
+                schedule.Business = business;
                 database.Schedule.Add(schedule);
                 database.SaveChanges();
 
@@ -297,24 +338,36 @@ namespace SP24MVCGroup01.Data
                 {
                     IsClosed = true
                 };
+                schedule.BusinessID = business.BusinessID;
+                schedule.Business = business;
                 database.Schedule.Add(schedule);
                 // Monday: 11 AM to 9 PM
                 schedule = new Schedule(DayOfWeek.Monday, new TimeSpan(11, 00, 00), new TimeSpan(21, 00, 00), Schedule.ScheduleType.Business);
                 database.Schedule.Add(schedule);
                 // Tuesday: 11 AM to 9 PM
                 schedule = new Schedule(DayOfWeek.Tuesday, new TimeSpan(11, 00, 00), new TimeSpan(21, 00, 00), Schedule.ScheduleType.Business);
+                schedule.BusinessID = business.BusinessID;
+                schedule.Business = business;
                 database.Schedule.Add(schedule);
                 // Wednesday: 11 AM to 9 PM
                 schedule = new Schedule(DayOfWeek.Wednesday, new TimeSpan(11, 00, 00), new TimeSpan(21, 00, 00), Schedule.ScheduleType.Business);
+                schedule.BusinessID = business.BusinessID;
+                schedule.Business = business;
                 database.Schedule.Add(schedule);
                 // Thursday: 11 AM to 9 PM
                 schedule = new Schedule(DayOfWeek.Thursday, new TimeSpan(11, 00, 00), new TimeSpan(21, 00, 00), Schedule.ScheduleType.Business);
+                schedule.BusinessID = business.BusinessID;
+                schedule.Business = business;
                 database.Schedule.Add(schedule);
                 // Friday: 11 AM to 2 AM (next day)
                 schedule = new Schedule(DayOfWeek.Friday, new TimeSpan(11, 00, 00), new TimeSpan(2, 00, 00), Schedule.ScheduleType.Business);
+                schedule.BusinessID = business.BusinessID;
+                schedule.Business = business;
                 database.Schedule.Add(schedule);
                 // Saturday: 11 AM to 2 AM (next day)
                 schedule = new Schedule(DayOfWeek.Saturday, new TimeSpan(11, 00, 00), new TimeSpan(2, 00, 00), Schedule.ScheduleType.Business);
+                schedule.BusinessID = business.BusinessID;
+                schedule.Business = business;
                 database.Schedule.Add(schedule);
                 database.SaveChanges();
 
@@ -322,24 +375,38 @@ namespace SP24MVCGroup01.Data
                 business = database.Business.Where(a => a.BusinessName == "The Grind").FirstOrDefault();
                 // Sunday: 8 AM - 4 PM
                 schedule = new Schedule(DayOfWeek.Sunday, new TimeSpan(8, 00, 00), new TimeSpan(16, 00, 00), Schedule.ScheduleType.Business);
+                schedule.BusinessID = business.BusinessID;
+                schedule.Business = business;
                 database.Schedule.Add(schedule);
                 // Monday: 7 AM - 4 PM
                 schedule = new Schedule(DayOfWeek.Monday, new TimeSpan(7, 00, 00), new TimeSpan(16, 00, 00), Schedule.ScheduleType.Business);
+                schedule.BusinessID = business.BusinessID;
+                schedule.Business = business;
                 database.Schedule.Add(schedule);
                 // Tuesday: 7 AM - 4 PM
                 schedule = new Schedule(DayOfWeek.Tuesday, new TimeSpan(7, 00, 00), new TimeSpan(16, 00, 00), Schedule.ScheduleType.Business);
+                schedule.BusinessID = business.BusinessID;
+                schedule.Business = business;
                 database.Schedule.Add(schedule);
                 // Wednesday: 7 AM - 4 PM
                 schedule = new Schedule(DayOfWeek.Wednesday, new TimeSpan(7, 00, 00), new TimeSpan(16, 00, 00), Schedule.ScheduleType.Business);
+                schedule.BusinessID = business.BusinessID;
+                schedule.Business = business;
                 database.Schedule.Add(schedule);
                 // Thursday: 7 AM - 4 PM
                 schedule = new Schedule(DayOfWeek.Thursday, new TimeSpan(7, 00, 00), new TimeSpan(16, 00, 00), Schedule.ScheduleType.Business);
+                schedule.BusinessID = business.BusinessID;
+                schedule.Business = business;
                 database.Schedule.Add(schedule);
                 // Friday: 7 AM - 4 PM
                 schedule = new Schedule(DayOfWeek.Friday, new TimeSpan(7, 00, 00), new TimeSpan(16, 00, 00), Schedule.ScheduleType.Business);
+                schedule.BusinessID = business.BusinessID;
+                schedule.Business = business;
                 database.Schedule.Add(schedule);
                 // Saturday: 8 AM - 4 PM
                 schedule = new Schedule(DayOfWeek.Saturday, new TimeSpan(8, 00, 00), new TimeSpan(16, 00, 00), Schedule.ScheduleType.Business);
+                schedule.BusinessID = business.BusinessID;
+                schedule.Business = business;
                 database.Schedule.Add(schedule);
                 database.SaveChanges();
 
@@ -347,24 +414,38 @@ namespace SP24MVCGroup01.Data
                 business = database.Business.Where(a => a.BusinessName == "Iron Horse Tavern").FirstOrDefault();
                 // Sunday: 10 AM - 8 PM
                 schedule = new Schedule(DayOfWeek.Sunday, new TimeSpan(10, 00, 00), new TimeSpan(20, 00, 00), Schedule.ScheduleType.Business);
+                schedule.BusinessID = business.BusinessID;
+                schedule.Business = business;
                 database.Schedule.Add(schedule);
                 // Monday: 11 AM - 8:30 PM
                 schedule = new Schedule(DayOfWeek.Monday, new TimeSpan(11, 00, 00), new TimeSpan(20, 30, 00), Schedule.ScheduleType.Business);
+                schedule.BusinessID = business.BusinessID;
+                schedule.Business = business;
                 database.Schedule.Add(schedule);
                 // Tuesday: 11 AM - 9 PM
                 schedule = new Schedule(DayOfWeek.Tuesday, new TimeSpan(11, 00, 00), new TimeSpan(21, 00, 00), Schedule.ScheduleType.Business);
+                schedule.BusinessID = business.BusinessID;
+                schedule.Business = business;
                 database.Schedule.Add(schedule);
                 // Wednesday: 11 AM - 9 PM
                 schedule = new Schedule(DayOfWeek.Wednesday, new TimeSpan(11, 00, 00), new TimeSpan(21, 00, 00), Schedule.ScheduleType.Business);
+                schedule.BusinessID = business.BusinessID;
+                schedule.Business = business;
                 database.Schedule.Add(schedule);
                 // Thursday: 11 AM - 9 PM
                 schedule = new Schedule(DayOfWeek.Thursday, new TimeSpan(11, 00, 00), new TimeSpan(21, 00, 00), Schedule.ScheduleType.Business);
+                schedule.BusinessID = business.BusinessID;
+                schedule.Business = business;
                 database.Schedule.Add(schedule);
                 // Friday: 11 AM - 10 PM
                 schedule = new Schedule(DayOfWeek.Friday, new TimeSpan(11, 00, 00), new TimeSpan(22, 00, 00), Schedule.ScheduleType.Business);
+                schedule.BusinessID = business.BusinessID;
+                schedule.Business = business;
                 database.Schedule.Add(schedule);
                 // Saturday: 11 AM - 10 PM
                 schedule = new Schedule(DayOfWeek.Saturday, new TimeSpan(11, 00, 00), new TimeSpan(22, 00, 00), Schedule.ScheduleType.Business);
+                schedule.BusinessID = business.BusinessID;
+                schedule.Business = business;
                 database.Schedule.Add(schedule);
                 database.SaveChanges();
 
@@ -372,24 +453,38 @@ namespace SP24MVCGroup01.Data
                 business = database.Business.Where(a => a.BusinessName == "Bubble Fish").FirstOrDefault();
                 // Sunday: 11:30 AM - 9:30 PM
                 schedule = new Schedule(DayOfWeek.Sunday, new TimeSpan(11, 30, 00), new TimeSpan(21, 30, 00), Schedule.ScheduleType.Business);
+                schedule.BusinessID = business.BusinessID;
+                schedule.Business = business;
                 database.Schedule.Add(schedule);
                 // Monday: 11:30 AM - 9:30 PM
                 schedule = new Schedule(DayOfWeek.Monday, new TimeSpan(11, 30, 00), new TimeSpan(21, 30, 00), Schedule.ScheduleType.Business);
+                schedule.BusinessID = business.BusinessID;
+                schedule.Business = business;
                 database.Schedule.Add(schedule);
                 // Tuesday: 11:30 AM - 9:30 PM
                 schedule = new Schedule(DayOfWeek.Tuesday, new TimeSpan(11, 30, 00), new TimeSpan(21, 30, 00), Schedule.ScheduleType.Business);
+                schedule.BusinessID = business.BusinessID;
+                schedule.Business = business;
                 database.Schedule.Add(schedule);
                 // Wednesday: 11:30 AM - 9:30 PM
                 schedule = new Schedule(DayOfWeek.Wednesday, new TimeSpan(11, 30, 00), new TimeSpan(21, 30, 00), Schedule.ScheduleType.Business);
+                schedule.BusinessID = business.BusinessID;
+                schedule.Business = business;
                 database.Schedule.Add(schedule);
                 // Thursday: 11:30 AM - 9:30 PM
                 schedule = new Schedule(DayOfWeek.Thursday, new TimeSpan(11, 30, 00), new TimeSpan(21, 30, 00), Schedule.ScheduleType.Business);
+                schedule.BusinessID = business.BusinessID;
+                schedule.Business = business;
                 database.Schedule.Add(schedule);
                 // Friday: 11:30 AM - 9:30 PM
                 schedule = new Schedule(DayOfWeek.Friday, new TimeSpan(11, 30, 00), new TimeSpan(21, 30, 00), Schedule.ScheduleType.Business);
+                schedule.BusinessID = business.BusinessID;
+                schedule.Business = business;
                 database.Schedule.Add(schedule);
                 // Saturday: 11:30 AM - 9:30 PM
                 schedule = new Schedule(DayOfWeek.Saturday, new TimeSpan(11, 30, 00), new TimeSpan(21, 30, 00), Schedule.ScheduleType.Business);
+                schedule.BusinessID = business.BusinessID;
+                schedule.Business = business;
                 database.Schedule.Add(schedule);
                 database.SaveChanges();
 
@@ -401,36 +496,62 @@ namespace SP24MVCGroup01.Data
                 {
                     IsClosed = true
                 };
+                schedule.BusinessID = business.BusinessID;
+                schedule.Business = business;
                 database.Schedule.Add(schedule);
                 // Sunday: 11:30 AM - 2:30 PM and 4:30 PM - 9:00 PM
                 schedule = new Schedule(DayOfWeek.Sunday, new TimeSpan(11, 30, 00), new TimeSpan(14, 30, 00), Schedule.ScheduleType.Business);
+                schedule.BusinessID = business.BusinessID;
+                schedule.Business = business;
                 database.Schedule.Add(schedule);
                 schedule = new Schedule(DayOfWeek.Sunday, new TimeSpan(16, 30, 00), new TimeSpan(21, 00, 00), Schedule.ScheduleType.Business);
+                schedule.BusinessID = business.BusinessID;
+                schedule.Business = business;
                 database.Schedule.Add(schedule);
                 // Tuesday: 11:30 AM - 2:30 PM and 4:30 PM - 9:00 PM
                 schedule = new Schedule(DayOfWeek.Tuesday, new TimeSpan(11, 30, 00), new TimeSpan(14, 30, 00), Schedule.ScheduleType.Business);
+                schedule.BusinessID = business.BusinessID;
+                schedule.Business = business;
                 database.Schedule.Add(schedule);
                 schedule = new Schedule(DayOfWeek.Tuesday, new TimeSpan(16, 30, 00), new TimeSpan(21, 00, 00), Schedule.ScheduleType.Business);
+                schedule.BusinessID = business.BusinessID;
+                schedule.Business = business;
                 database.Schedule.Add(schedule);
                 // Wednesday: 11:30 AM - 2:30 PM and 4:30 PM - 9:00 PM
                 schedule = new Schedule(DayOfWeek.Wednesday, new TimeSpan(11, 30, 00), new TimeSpan(14, 30, 00), Schedule.ScheduleType.Business);
+                schedule.BusinessID = business.BusinessID;
+                schedule.Business = business;
                 database.Schedule.Add(schedule);
                 schedule = new Schedule(DayOfWeek.Wednesday, new TimeSpan(16, 30, 00), new TimeSpan(21, 00, 00), Schedule.ScheduleType.Business);
+                schedule.BusinessID = business.BusinessID;
+                schedule.Business = business;
                 database.Schedule.Add(schedule);
                 // Thursday: 11:30 AM - 2:30 PM and 4:30 PM - 9:00 PM
                 schedule = new Schedule(DayOfWeek.Thursday, new TimeSpan(11, 30, 00), new TimeSpan(14, 30, 00), Schedule.ScheduleType.Business);
+                schedule.BusinessID = business.BusinessID;
+                schedule.Business = business;
                 database.Schedule.Add(schedule);
                 schedule = new Schedule(DayOfWeek.Thursday, new TimeSpan(16, 30, 00), new TimeSpan(21, 00, 00), Schedule.ScheduleType.Business);
+                schedule.BusinessID = business.BusinessID;
+                schedule.Business = business;
                 database.Schedule.Add(schedule);
                 // Friday: 11:30 AM - 2:30 PM and 4:30 PM - 9:30 PM
                 schedule = new Schedule(DayOfWeek.Friday, new TimeSpan(11, 30, 00), new TimeSpan(14, 30, 00), Schedule.ScheduleType.Business);
+                schedule.BusinessID = business.BusinessID;
+                schedule.Business = business;
                 database.Schedule.Add(schedule);
                 schedule = new Schedule(DayOfWeek.Friday, new TimeSpan(16, 30, 00), new TimeSpan(21, 30, 00), Schedule.ScheduleType.Business);
+                schedule.BusinessID = business.BusinessID;
+                schedule.Business = business;
                 database.Schedule.Add(schedule);
                 // Saturday: 11:30 AM - 2:30 PM and 4:30 PM - 9:30 PM
                 schedule = new Schedule(DayOfWeek.Saturday, new TimeSpan(11, 30, 00), new TimeSpan(14, 30, 00), Schedule.ScheduleType.Business);
+                schedule.BusinessID = business.BusinessID;
+                schedule.Business = business;
                 database.Schedule.Add(schedule);
                 schedule = new Schedule(DayOfWeek.Saturday, new TimeSpan(16, 30, 00), new TimeSpan(21, 30, 00), Schedule.ScheduleType.Business);
+                schedule.BusinessID = business.BusinessID;
+                schedule.Business = business;
                 database.Schedule.Add(schedule);
                 database.SaveChanges();
 
@@ -438,24 +559,38 @@ namespace SP24MVCGroup01.Data
                 business = database.Business.Where(a => a.BusinessName == "Mountain State Brewing").FirstOrDefault();
                 // Sunday: 11 AM - 9 PM
                 schedule = new Schedule(DayOfWeek.Sunday, new TimeSpan(11, 00, 00), new TimeSpan(21, 00, 00), Schedule.ScheduleType.Business);
+                schedule.BusinessID = business.BusinessID;
+                schedule.Business = business;
                 database.Schedule.Add(schedule);
                 // Monday: 11 AM - 9 PM
                 schedule = new Schedule(DayOfWeek.Monday, new TimeSpan(11, 00, 00), new TimeSpan(21, 00, 00), Schedule.ScheduleType.Business);
+                schedule.BusinessID = business.BusinessID;
+                schedule.Business = business;
                 database.Schedule.Add(schedule);
                 // Tuesday: 11 AM - 9 PM
                 schedule = new Schedule(DayOfWeek.Tuesday, new TimeSpan(11, 00, 00), new TimeSpan(21, 00, 00), Schedule.ScheduleType.Business);
+                schedule.BusinessID = business.BusinessID;
+                schedule.Business = business;
                 database.Schedule.Add(schedule);
                 // Wednesday: 11 AM - 9 PM
                 schedule = new Schedule(DayOfWeek.Wednesday, new TimeSpan(11, 00, 00), new TimeSpan(21, 00, 00), Schedule.ScheduleType.Business);
+                schedule.BusinessID = business.BusinessID;
+                schedule.Business = business;
                 database.Schedule.Add(schedule);
                 // Thursday: 11 AM - 9 PM
                 schedule = new Schedule(DayOfWeek.Thursday, new TimeSpan(11, 00, 00), new TimeSpan(21, 00, 00), Schedule.ScheduleType.Business);
+                schedule.BusinessID = business.BusinessID;
+                schedule.Business = business;
                 database.Schedule.Add(schedule);
                 // Friday: 11 AM - 10 PM
                 schedule = new Schedule(DayOfWeek.Friday, new TimeSpan(11, 00, 00), new TimeSpan(22, 00, 00), Schedule.ScheduleType.Business);
+                schedule.BusinessID = business.BusinessID;
+                schedule.Business = business;
                 database.Schedule.Add(schedule);
                 // Saturday: 11 AM - 10 PM
                 schedule = new Schedule(DayOfWeek.Saturday, new TimeSpan(11, 00, 00), new TimeSpan(22, 00, 00), Schedule.ScheduleType.Business);
+                schedule.BusinessID = business.BusinessID;
+                schedule.Business = business;
                 database.Schedule.Add(schedule);
                 database.SaveChanges();
 
@@ -466,37 +601,61 @@ namespace SP24MVCGroup01.Data
 
                 // Sunday: 10 AM - 2 PM
                 schedule = new Schedule(DayOfWeek.Sunday, new TimeSpan(10, 00, 00), new TimeSpan(14, 00, 00), Schedule.ScheduleType.Business);
+                schedule.BusinessID = business.BusinessID;
+                schedule.Business = business;
                 database.Schedule.Add(schedule);
                 // Monday: Closed
                 schedule = new Schedule(DayOfWeek.Monday, TimeSpan.Zero, TimeSpan.Zero, Schedule.ScheduleType.Business)
                 {
                     IsClosed = true
                 };
+                schedule.BusinessID = business.BusinessID;
+                schedule.Business = business;
                 database.Schedule.Add(schedule);
                 // Tuesday: 11 AM - 2 PM and 5 PM - 8 PM
                 schedule = new Schedule(DayOfWeek.Tuesday, new TimeSpan(11, 00, 00), new TimeSpan(14, 00, 00), Schedule.ScheduleType.Business);
+                schedule.BusinessID = business.BusinessID;
+                schedule.Business = business;
                 database.Schedule.Add(schedule);
                 schedule = new Schedule(DayOfWeek.Tuesday, new TimeSpan(17, 00, 00), new TimeSpan(20, 00, 00), Schedule.ScheduleType.Business);
+                schedule.BusinessID = business.BusinessID;
+                schedule.Business = business;
                 database.Schedule.Add(schedule);
                 // Wednesday: 11 AM - 2 PM and 5 PM - 8 PM
                 schedule = new Schedule(DayOfWeek.Wednesday, new TimeSpan(11, 00, 00), new TimeSpan(14, 00, 00), Schedule.ScheduleType.Business);
+                schedule.BusinessID = business.BusinessID;
+                schedule.Business = business;
                 database.Schedule.Add(schedule);
                 schedule = new Schedule(DayOfWeek.Wednesday, new TimeSpan(17, 00, 00), new TimeSpan(20, 00, 00), Schedule.ScheduleType.Business);
+                schedule.BusinessID = business.BusinessID;
+                schedule.Business = business;
                 database.Schedule.Add(schedule);
                 // Thursday: 11 AM - 2 PM and 5 PM - 9 PM
                 schedule = new Schedule(DayOfWeek.Thursday, new TimeSpan(11, 00, 00), new TimeSpan(14, 00, 00), Schedule.ScheduleType.Business);
+                schedule.BusinessID = business.BusinessID;
+                schedule.Business = business;
                 database.Schedule.Add(schedule);
                 schedule = new Schedule(DayOfWeek.Thursday, new TimeSpan(17, 00, 00), new TimeSpan(21, 00, 00), Schedule.ScheduleType.Business);
+                schedule.BusinessID = business.BusinessID;
+                schedule.Business = business;
                 database.Schedule.Add(schedule);
                 // Friday: 11 AM - 2 PM and 5 PM - 9 PM
                 schedule = new Schedule(DayOfWeek.Friday, new TimeSpan(11, 00, 00), new TimeSpan(14, 00, 00), Schedule.ScheduleType.Business);
+                schedule.BusinessID = business.BusinessID;
+                schedule.Business = business;
                 database.Schedule.Add(schedule);
                 schedule = new Schedule(DayOfWeek.Friday, new TimeSpan(17, 00, 00), new TimeSpan(21, 00, 00), Schedule.ScheduleType.Business);
+                schedule.BusinessID = business.BusinessID;
+                schedule.Business = business;
                 database.Schedule.Add(schedule);
                 // Saturday: 11 AM - 2 PM and 5 PM - 9 PM
                 schedule = new Schedule(DayOfWeek.Saturday, new TimeSpan(11, 00, 00), new TimeSpan(14, 00, 00), Schedule.ScheduleType.Business);
+                schedule.BusinessID = business.BusinessID;
+                schedule.Business = business;
                 database.Schedule.Add(schedule);
                 schedule = new Schedule(DayOfWeek.Saturday, new TimeSpan(17, 00, 00), new TimeSpan(21, 00, 00), Schedule.ScheduleType.Business);
+                schedule.BusinessID = business.BusinessID;
+                schedule.Business = business;
                 database.Schedule.Add(schedule);
 
                 database.SaveChanges();
@@ -506,22 +665,27 @@ namespace SP24MVCGroup01.Data
             {
                 Address address = database.Address.Where(a => a.Street == "1 Campus Dr").FirstOrDefault();
                 College college = new College("West Virginia University", "#F6A800", "#003F87", address.AID);  // Gold and Blue hex codes
+                college.Address = address;
                 database.College.Add(college);
 
                 address = database.Address.Where(a => a.Street == "123 College Way").FirstOrDefault();
                 college = new College("Mountaineer Community College", "#000000", "#FF0000", address.AID); // Black and Red hex codes
+                college.Address = address;
                 database.College.Add(college);
 
                 address = database.Address.Where(a => a.Street == "1 John Marshall Dr").FirstOrDefault();
                 college = new College("Marshall University", "#007847", "#FFFFFF", address.AID); // Green and White hex codes
+                college.Address = address;
                 database.College.Add(college);
 
                 address = database.Address.Where(a => a.Street == "301 N King St").FirstOrDefault();
                 college = new College("Shepherd University", "#003B5C", "#FDBB30", address.AID); // Blue and Gold hex codes
+                college.Address = address;
                 database.College.Add(college);
 
                 address = database.Address.Where(a => a.Street == "100 Vermillion St").FirstOrDefault();
                 college = new College("Concord University", "#9E2A2F", "#D1D3D4", address.AID); // Maroon and Gray hex codes
+                college.Address = address;
                 database.College.Add(college);
 
                 database.SaveChanges();
@@ -543,26 +707,42 @@ namespace SP24MVCGroup01.Data
                 // Create a few Events for WVU
                 Event e1 = new Event("WVU Homecoming Celebration", "This is the details for WVU Homecoming.");
                 e1.CollegeID = wvu.CollegeID;
+                e1.Address = wvu.Address;
                 database.Event.Add(e1);
 
                 Event e2 = new Event("Spring Fling", "This is the details.");
                 e2.BusinessID = ironHorse.BusinessID;
+                e2.Address = ironHorse.Address;
                 database.Event.Add(e2);
 
                 // One Event for MCC
                 Event e3 = new Event("MCC Summer Fest", "This is the details.");
                 e3.BusinessID = bubbleFish.BusinessID;
+                e3.Address = bubbleFish.Address;
                 database.Event.Add(e3);
 
                 database.SaveChanges();
             }
+
+            // Seed a CollegeStudent and use it for PromoRedemption
+            if (!database.CollegeStudent.Any())
+            {
+                Address firstAddress = database.Address.FirstOrDefault();
+                College college = database.College.FirstOrDefault();
+
+                CollegeStudent student = new CollegeStudent(new DateOnly(2001, 5, 5), firstAddress.AID, "John", "Smith", "304-555-1234", "jsmith@email.com", "password", college.CollegeID);
+                database.CollegeStudent.Add(student);
+                database.SaveChanges();
+            }
+
             // each Review references an existing Event
             if (!database.Review.Any())
             {
                 Event homecoming = database.Event.Where(ev => ev.EventName == "WVU Homecoming Celebration").FirstOrDefault();
-                CollegeStudent student = database.CollegeStudent.Where(c => c.LastName == "Customer").FirstOrDefault();
+                CollegeStudent student = database.CollegeStudent.Where(c => c.LastName == "Smith").FirstOrDefault();
                 Review review = new Review(ReviewRating.Four, "Amazing event! Had a blast!", DateTime.Now, student.Id);
                 review.EventID = homecoming.EventID;
+                review.Id = student.Id;
                 database.Review.Add(review);
 
                 review = new Review(ReviewRating.Five, "Very fun, but a bit crowded.", DateTime.Now.AddHours(-2),student.Id);
@@ -656,16 +836,6 @@ namespace SP24MVCGroup01.Data
                 database.SaveChanges();
             }
 
-            // Seed a CollegeStudent and use it for PromoRedemption
-            if (!database.CollegeStudent.Any())
-            {
-                Address firstAddress = database.Address.FirstOrDefault();
-                College college = database.College.FirstOrDefault();
-
-                CollegeStudent student = new CollegeStudent(new DateOnly(2001, 5, 5), firstAddress.AID, "John", "Smith", "304-555-1234", "jsmith@email.com", "password", college.CollegeID);
-                database.CollegeStudent.Add(student);
-                database.SaveChanges();
-            }
 
             // HERE 
             if (!database.PromoRedemption.Any())
