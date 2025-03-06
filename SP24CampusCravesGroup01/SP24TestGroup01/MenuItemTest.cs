@@ -13,13 +13,13 @@ using System.Threading.Tasks;
 
 namespace SP24TestGroup01
 {
-    public class MenuTest
+    public class MenuItemTest
     {
         private Mock<IMenuItemRepo> mockMenuRepo;
         private Mock<IBusinessRepo> mockBusinessRepo;
         private MenuItemController controller;
 
-        public MenuTest()
+        public MenuItemTest()
         {
             this.mockMenuRepo = new Mock<IMenuItemRepo>();
             this.mockBusinessRepo = new Mock<IBusinessRepo>();

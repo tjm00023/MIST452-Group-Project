@@ -11,12 +11,12 @@ using System.Threading.Tasks;
 
 namespace SP24TestGroup01
 {
-    public class BusinessScheduleTest
+    public class ScheduleTest
     {
         private Mock<IScheduleRepo> mockBusinessScheduleRepo;
         private ScheduleController controller;
 
-        public BusinessScheduleTest()
+        public ScheduleTest()
         {
             this.mockBusinessScheduleRepo = new Mock<IScheduleRepo>();
             this.controller = new ScheduleController(this.mockBusinessScheduleRepo.Object);
