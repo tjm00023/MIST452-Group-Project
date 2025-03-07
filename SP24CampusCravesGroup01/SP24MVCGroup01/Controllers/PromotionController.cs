@@ -36,7 +36,9 @@ namespace SP24MVCGroup01.Controllers
                 //ADD
                 //Create new object
 
-                Promotion promotion = new Promotion(viewModel.PromoTitle, viewModel.PromoDetails, viewModel.BusinessID);
+                Promotion promotion = new Promotion(viewModel.PromoTitle, viewModel.PromoDetails,
+                                                    viewModel.PromoValue, viewModel.PromoUses,
+                                                    viewModel.AvailableDate, viewModel.ExpireDate, viewModel.BusinessID);
 
                 //Save in the database
                 int businessID = this.iPromotionRepo.AddPromotion(promotion);
@@ -61,6 +63,11 @@ namespace SP24MVCGroup01.Controllers
             viewModel.PromoID = promotion.PromoID;
             viewModel.PromoTitle = promotion.PromoTitle;
             viewModel.PromoDetails = promotion.PromoDetails;
+            viewModel.PromoValue = promotion.PromoAmount;
+            viewModel.PromoUses = promotion.PromoUses;
+            viewModel.AvailableDate = promotion.AvailableDateTime;
+            viewModel.ExpireDate = promotion.ExpirationDateTime;
+            viewModel.ExpireDate = promotion.ExpirationDateTime;
 
             return View(viewModel);
         }
@@ -77,6 +84,10 @@ namespace SP24MVCGroup01.Controllers
                 //Update values
                 promotion.PromoTitle = viewModel.PromoTitle;
                 promotion.PromoDetails = viewModel.PromoDetails;
+                promotion.PromoAmount = viewModel.PromoValue;
+                promotion.PromoUses = viewModel.PromoUses;
+                promotion.AvailableDateTime = viewModel.AvailableDate;
+                promotion.ExpirationDateTime = viewModel.ExpireDate;
                 
 
                 //Save Changes

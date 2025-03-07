@@ -13,17 +13,16 @@ namespace SP24ClassGroup01
     {
         [Key]
         public int PromoRedemptionID { get; set; }
-
-        //New items to think about
-
-        //Expiration Date
-        //Uses
-        //Claimed (bool)
+        [Required]
+        // When the claimed Promo will expire for an individual user
+        public DateTime ExpirationDate { get; set; }
+        [Required]
+        public bool IsClaimed { get; set; } = false;
 
         //Student Foreign Key
         [Required]
-        public string GUID { get; set; }
-        [ForeignKey(nameof(GUID))]
+        public string Id { get; set; }
+        [ForeignKey(nameof(Id))]
         public CollegeStudent CollegeStudent { get; set; }
 
         //Promotion Foreign Key
@@ -32,20 +31,21 @@ namespace SP24ClassGroup01
         [ForeignKey(nameof(PromoID))]
         public Promotion Promotion { get; set; }
         
-        // Combines the GUID and PromoID into single "Code"
+        // Combines the Id (GUID) and PromoID into single "Code"
         public string RedemptionCode
         {
             get
             {
-                return this.GUID + "-" + this.PromoID.ToString();
+                return this.Id + "-" + this.PromoID.ToString();
             }
         }
         //Stores and gets the Hashed version of the RedemptionCode
         public string HashedRedemptionCode { get; set; }
 
-        public PromoRedemption(string guID, int promoID)
+        public PromoRedemption(DateTime expiration, string id, int promoID)
         {
-            this.GUID = guID;
+            this.ExpirationDate = expiration;
+            this.Id = id;
             this.PromoID = promoID;
             this.HashedRedemptionCode = GenerateHashedRedemptionCode();
         }

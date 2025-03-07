@@ -16,18 +16,31 @@ namespace SP24ClassGroup01
 
         [Required]
         public string BusinessName { get; set; }
-        //[Required]
-        //public string PNumber { get; set; }
+
+        [Required]
+        [DataType(DataType.PhoneNumber)]
+        public string BusinessPhoneNumber { get; set; }
+
+        [Required]
+        public BusinessType BusinessType { get; set; }
+
+        [Required]
+        public CuisineType CuisineType { get; set; }
 
         //Lists
-        public List<Menu> Menus { get; set; } = new List<Menu>();
+        public List<MenuItem> MenuItems { get; set; } = new List<MenuItem>();
         
-        public List<BusinessSchedule> BusinessSchedules { get; set; } = new List<BusinessSchedule>();
+        public List<Schedule> Schedules { get; set; } = new List<Schedule>();
         
         public List<BusinessAdmin> BusinessAdmins { get; set; } = new List<BusinessAdmin>();
 
         public List<Promotion> Promotions { get; set; } = new List<Promotion>();
+
+        public List<Order> Orders { get; set; } = new List<Order>();
+
         public List<Review> Reviews { get; set; } = new List<Review>();
+
+        public List<Event> Events { get; set; } = new List<Event>();
 
         //Address Foreign Key
         [Required]
@@ -35,22 +48,42 @@ namespace SP24ClassGroup01
         [ForeignKey(nameof(AID))]
         public Address Address { get; set; }
 
-        //Event Foreign Key
-        public int? EventID { get; set; }
-        [ForeignKey(nameof(EventID))]
-        public Event? Event { get; set; }
-
-        public Business(string businessName, /*string phoneNumber,*/ int aID, int? eventID = null)
+        public Business(string businessName, string businessPhoneNumber, BusinessType businessType, CuisineType cuisineType, int aID)
         {
             this.BusinessName = businessName;
-            //this.PNumber = phoneNumber;
+            this.BusinessPhoneNumber = businessPhoneNumber;
+            this.BusinessType = businessType;
+            this.CuisineType = cuisineType;
             this.AID = aID;
-            this.EventID = eventID;
         }
         public Business()
         {
 
         }
+    }
+    public enum BusinessType
+    {
+        Restaurant,
+        Bar,
+        Club
+    }
 
+    public enum CuisineType
+    {
+        Italian,
+        Chinese,
+        Indian,
+        American,
+        Mexican,
+        Japanese,
+        French,
+        Mediterranean,
+        Thai,
+        Vietnamese,
+        Korean,
+        Spanish,
+        MiddleEastern,
+        Seafood,
+        Taiwanese
     }
 }

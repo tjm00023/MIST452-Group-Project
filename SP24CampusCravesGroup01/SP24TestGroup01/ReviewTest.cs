@@ -43,11 +43,9 @@ namespace SP24TestGroup01
         public List<Review> CreateMockReviews() //Two made up Reviews
         {
             List<Review> reviews = new List<Review>();
-            Review review = new Review("This place was great! Had a fun time.", new DateTime(2025, 2, 1), "1625a845-fe9c-4c63-a483-02eb0f4c0e2d");
-            review.ReviewRating = ReviewRating.Five;
+            Review review = new Review(ReviewRating.Five, "This place was great! Had a fun time.", new DateTime(2025, 2, 1), "1625a845-fe9c-4c63-a483-02eb0f4c0e2d");
             reviews.Add(review);
-            review = new Review("This place was okay! Had a decent time.", new DateTime(2025, 1, 20), "a10cf134-5cc1-4184-a82f-135b1765f7df");
-            review.ReviewRating = ReviewRating.Three;
+            review = new Review(ReviewRating.Three, "This place was okay! Had a decent time.", new DateTime(2025, 1, 20), "a10cf134-5cc1-4184-a82f-135b1765f7df");
             reviews.Add(review);
 
             return reviews;
