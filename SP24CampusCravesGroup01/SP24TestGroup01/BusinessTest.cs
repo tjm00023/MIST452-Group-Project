@@ -8,6 +8,7 @@ using System;
 using System.Collections.Generic;
 using System.ComponentModel.DataAnnotations;
 using System.Linq;
+using System.Net;
 using System.Numerics;
 using System.Text;
 using System.Threading.Tasks;
@@ -19,18 +20,19 @@ namespace SP24TestGroup01
         private Mock<IBusinessRepo> mockBusinessRepo;
         private Mock<IAppUserRepo> mockAppUserRepo;
         private Mock<IAddressRepo> mockAddressRepo;
-        private Mock<IBusinessScheduleRepo> mockBusinessScheduleRepo;
-        
+        private Mock<IScheduleRepo> mockBusinessScheduleRepo;
+
         private BusinessController controller;
 
         public BusinessTest()
         {
             this.mockBusinessRepo = new Mock<IBusinessRepo>();
             this.mockAppUserRepo = new Mock<IAppUserRepo>();
-            this.mockBusinessScheduleRepo = new Mock<IBusinessScheduleRepo>();
+            this.mockBusinessScheduleRepo = new Mock<IScheduleRepo>();
             this.mockAddressRepo = new Mock<IAddressRepo>();
             this.controller = new BusinessController(this.mockBusinessRepo.Object, this.mockAddressRepo.Object, this.mockBusinessScheduleRepo.Object, this.mockAppUserRepo.Object);
         }
+
 
         //TDD - Test Driven Development 
         [Fact]
@@ -38,19 +40,16 @@ namespace SP24TestGroup01
         {
             //AAA
             //Arrange
-                SearchBusinessViewModel viewModel = new SearchBusinessViewModel();
-                viewModel.BusinessName = " TestBusiness1 ";
-                int expected = 1;
-                this.mockBusinessRepo.Setup(b => b.ListAllBusiness()).Returns(CreateMockBusiness());
-            
+            SearchBusinessViewModel viewModel = new SearchBusinessViewModel();
+            viewModel.BusinessName = "TestBusiness1";
+            int expected = 1;
+            this.mockBusinessRepo.Setup(b => b.ListAllBusiness()).Returns(CreateMockBusiness());
             //Act
-
-                this.controller.SearchBusinesses(viewModel);
+            this.controller.SearchBusinesses(viewModel);
             //Assert
-
-                Assert.Equal(expected, viewModel.SearchResult.Count);
-
+            Assert.Equal(expected, viewModel.SearchResult.Count);
         }
+
 
         [Fact]
         public void ShouldSearchBusinessesByAddressName()
@@ -65,42 +64,46 @@ namespace SP24TestGroup01
             this.controller.SearchBusinesses(viewModel);
             //Assert
             Assert.Equal(expected, viewModel.SearchResult.Count);
-
         }
+
+
         public List<Business> CreateMockBusiness()
         {
             List<Business> businessLists = new List<Business>();
-
-            Business businessList = new Business("TestBusiness1", 1);
-            businessList.BusinessID = 1;
-            Address address = new Address("Beechurst Ave", "Morgantown", "WV", "26505", "USA");
+            Address address = new Address("1 Beechurst Ave", "Morgantown", "WV", "26505", "USA");
+            Business businessList = new Business("TestBusiness1", "123-123-1234", BusinessType.Restaurant, CuisineType.Italian, address.AID);
             businessList.Address = address;
+            businessList.BusinessID = 1;
             businessLists.Add(businessList);
 
-            businessList = new Business("TestBusiness2", 2);
-            businessList.BusinessID = 2;
-            address = new Address("Chestnut St", "Pittsburgh", "PA", "15106", "USA");
+            address = new Address("1 High St", "Morgantown", "WV", "26505", "USA");
+            businessList = new Business("TestBusiness2", "123-123-1234", BusinessType.Bar, CuisineType.American, address.AID);
             businessList.Address = address;
+            businessList.BusinessID = 2;
             businessLists.Add(businessList);
 
             return businessLists;
         }
 
+
         [Fact]
         public void ShouldDeleteBusiness()
         {
             //Arrange
-            int businessID = 1;
-            Business business = new Business("TestBusiness1", 2);
+
+            //int businessID = 1;
+            Address address = new Address("1 Beechurst Ave", "Morgantown", "WV", "26505", "USA");
+            Business business = new Business("TestBusiness", "123-123-1234", BusinessType.Restaurant, CuisineType.Italian, address.AID);
             business.BusinessID = 1;
             this.mockBusinessRepo.Setup(m => m.FindBusiness(business.BusinessID)).Returns(business);
+
             //Act
             this.controller.DeleteBusiness(business.BusinessID);
 
-
             //Assert
-            this.mockBusinessRepo.Verify(m=> m.DeleteBusiness(business), Times.Once); 
+            this.mockBusinessRepo.Verify(m => m.DeleteBusiness(business), Times.Once);
         }
+
 
         [Fact]
         public void ShouldAddBusiness()
@@ -122,6 +125,7 @@ namespace SP24TestGroup01
             //Assert
             this.mockBusinessRepo.Verify(m => m.AddBusiness(It.IsAny<Business>()), Times.Once);
         }
+
 
         [Fact]
         public void ShouldNotAddEditBusiness()
@@ -149,24 +153,30 @@ namespace SP24TestGroup01
             Assert.Equal(expectedError, result[0].ErrorMessage);
         }
 
+
         [Fact]
         public void ShouldEditBusiness()
         {
             //Arrange
             BusinessViewModel viewModel = new BusinessViewModel();
             viewModel.BusinessID = 1;
-            viewModel.BusinessName = "Test";
+            viewModel.BusinessName = "Test1";
             viewModel.AID = 1;
-            viewModel.Street = "Test";
-            viewModel.City = "Test";
-            viewModel.State = "Test";
-            viewModel.Zip = "Test";
-            viewModel.Country = "Test";
+            viewModel.Street = "1 Beechurst Ave";
+            viewModel.City = "Morgantown";
+            viewModel.State = "WV";
+            viewModel.Zip = "26505";
+            viewModel.Country = "USA";
+            viewModel.PhoneNumber = "123-123-1234";
+            viewModel.BusinessType = BusinessType.Restaurant;
+            viewModel.CuisineType = CuisineType.American;
             this.mockBusinessRepo.Setup(b => b.ListAllBusiness()).Returns(CreateMockBusiness());
 
-            Business oldBusiness = new Business("TestBusiness1", 1);
+            Address address = new Address("1 Beechurst Ave", "Morgantown", "WV", "26505", "USA");
+            Business oldBusiness = new Business("Test", "123-123-1234", BusinessType.Restaurant, CuisineType.Italian, address.AID);
+            oldBusiness.AID = 1;
             oldBusiness.BusinessID = 1;
-            oldBusiness.Address = new Address("Old", "Old", "Old", "Old", "Old");
+            oldBusiness.Address = address;
 
             this.mockBusinessRepo.Setup(b => b.FindBusiness(oldBusiness.BusinessID)).Returns(oldBusiness);
 

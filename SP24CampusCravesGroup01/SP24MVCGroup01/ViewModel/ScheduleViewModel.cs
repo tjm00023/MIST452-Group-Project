@@ -2,9 +2,9 @@
 
 namespace SP24MVCGroup01.ViewModel
 {
-    public class BusinessScheduleViewModel
+    public class ScheduleViewModel
     {
-        public int? BSID { get; set; }
+        public int? ScheduleID { get; set; }
         [Required]
         public DayOfWeek DayOfWeek { get; set; }
         [Required]
@@ -13,9 +13,9 @@ namespace SP24MVCGroup01.ViewModel
         public TimeSpan? CloseTime { get; set; }
         [Required]
         public bool IsClosed { get; set; }
-        [Required]
-        public int BusinessID { get; set; }
+        public int? BusinessID { get; set; }
         public string? BusinessName { get; set; }
-
+        public int? EventID { get; set; }
+        public string? EventName { get; set; }
     }
 }

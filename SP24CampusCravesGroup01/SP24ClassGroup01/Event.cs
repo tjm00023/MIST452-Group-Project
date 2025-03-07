@@ -16,33 +16,28 @@ namespace SP24ClassGroup01
         [Required]
         public string EventName { get; set; }
         [Required]
-        public DateTime StartDate { get; set; }
-        [Required]
-        public DateTime EndDate { get; set; }
-        
-        public string? LocationDetails { get; set; }
-        
-        public string? EventDetails { get; set; }
+        public string EventDetails { get; set; }
 
-        //Lists
-        public List<Business> Businesses { get; set; } = new List<Business>();
+        public int? BusinessID { get; set; }
+        [ForeignKey(nameof(BusinessID))]
+        public Business Business { get; set; }
 
-        public List<EventSchedule> EventSchedules { get; set; } = new List<EventSchedule>();
-
-        //College Foreign Key
-        [Required]
-        public int CollegeID { get; set; }
+        // College Foreign Key
+        public int? CollegeID { get; set; }
         [ForeignKey(nameof(CollegeID))]
         public College College { get; set; }
 
-        public Event(string eventName, DateTime startDate, DateTime endDate, int collegeID)
+        public int? AID { get; set; }
+        [ForeignKey(nameof(AID))]
+        public Address Address { get; set; }
+
+        public List<Schedule> Schedules { get; set; } = new List<Schedule>();
+        public List<Review> Reviews { get; set; } = new List<Review>();
+
+        public Event(string eventName, string eventDetails)
         {
-            //this.EventID = eventID;
             this.EventName = eventName;
-            this.StartDate = startDate;
-            this.EndDate = endDate;
-            this.Businesses = new List<Business>();
-            this.CollegeID = collegeID;
+            this.EventDetails = eventDetails;
         }
 
         public Event()

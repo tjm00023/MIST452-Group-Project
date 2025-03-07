@@ -22,12 +22,18 @@ namespace SP24MVCGroup01.Models
 
         public Business FindBusiness(int businessID)
         {
-            return this.database.Business.Include(b => b.Address).Include(b => b.BusinessAdmins).Include(b => b.BusinessSchedules).Include(b => b.Menus).Where(b => b.BusinessID == businessID).FirstOrDefault();
+            return this.database.Business.Include(
+                b => b.Address).Include(
+                b => b.BusinessAdmins).Include(
+                b => b.Schedules).Include(
+                b => b.MenuItems).Where(
+                b => b.BusinessID == businessID).FirstOrDefault();
         }
 
         public List<Business> ListAllBusiness()
         {
-            return this.database.Business.Include(b => b.Address).ToList();
+            return this.database.Business.Include(
+                b => b.Address).ToList();
         }
 
         public int AddBusiness(Business business)
