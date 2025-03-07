@@ -49,7 +49,7 @@ namespace SP24MVCGroup01.Data.Migrations
                         principalColumn: "AID",
                         onDelete: ReferentialAction.Cascade);
                 });
-
+            // Check on Cascade onDelete for DeletePromotion
             migrationBuilder.CreateTable(
                 name: "Promotion",
                 columns: table => new

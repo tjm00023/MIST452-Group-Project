@@ -13,28 +13,46 @@ namespace SP24ClassGroup01
         [Key]
         public int ReviewID { get; set; }
         [Required]
-        public string Rating { get; set; }
+        public ReviewRating ReviewRating { get; set; }
         [Required]
         public string ReviewMessage { get; set; }
         [Required]
         public DateTime ReviewDateTime { get; set; }
 
         //Event Foreign Key
-        [Required]
-        public int EventID { get; set; }
+        public int? EventID { get; set; }
         [ForeignKey(nameof(EventID))]
         public Event Event { get; set; }
 
-        public Review(string rating, string reviewMessage, DateTime reviewDateTime)
+        //Business Foreign key
+        public int? BusinessID { get; set; }
+        [ForeignKey(nameof(BusinessID))]
+        public Business Business { get; set; }
+        //Student Foreign key
+        [Required]
+        public string Id { get; set; }
+        [ForeignKey(nameof(Id))]
+        public CollegeStudent CollegeStudent { get; set; }
+
+        public Review(ReviewRating rating, string reviewMessage, DateTime reviewDateTime, string id)
         {
-            this.Rating = rating;
+            this.ReviewRating = rating;
             this.ReviewMessage = reviewMessage;
             this.ReviewDateTime = reviewDateTime;
+            this.Id = id;
         }
 
         public Review()
         {
             
         }
+    }
+    public enum ReviewRating
+    {
+        Five = 5,
+        Four = 4,
+        Three = 3,
+        Two = 2,
+        One = 1
     }
 }
