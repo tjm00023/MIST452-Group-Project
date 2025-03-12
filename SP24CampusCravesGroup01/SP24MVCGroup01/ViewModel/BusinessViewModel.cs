@@ -1,4 +1,5 @@
-﻿using SP24ClassGroup01;
+﻿using Microsoft.AspNetCore.Mvc.Rendering;
+using SP24ClassGroup01;
 using System.ComponentModel.DataAnnotations;
 
 namespace SP24MVCGroup01.ViewModel
@@ -31,8 +32,10 @@ namespace SP24MVCGroup01.ViewModel
         
         public string? PhoneNumber { get; set; }
 
-        public BusinessType BusinessType { get; set; }
-        public CuisineType CuisineType { get; set; }
+        //Storing BusinessType and CuisineType in lists in order to select multiple. Currently not working until DB is updated.
+        public List<BusinessType> BusinessTypes { get; set; } = new List<BusinessType>();
+
+        public List<CuisineType> CuisineTypes { get; set; } = new List<CuisineType>();
     }
 }
 
