@@ -30,6 +30,9 @@ namespace SP24MVCGroup01.ViewModel
         public string? AddressName { get; }
         
         public string? PhoneNumber { get; set; }
+
+        public BusinessType BusinessType { get; set; }
+        public CuisineType CuisineType { get; set; }
     }
 }
 

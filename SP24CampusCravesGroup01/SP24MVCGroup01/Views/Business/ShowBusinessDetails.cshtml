@@ -1,62 +1,11 @@
 ﻿@model Business
 @{
     ViewData["Title"] = "Show Business Details";
-    // Group schedules by DayOfWeek
-    // Create a list to hold the schedules grouped by day.
-    List<BusinessScheduleViewModel> daySchedules = new List<BusinessScheduleViewModel>();
-
-    // Define an array of all days of the week.
-    DayOfWeek[] daysOfWeek = new DayOfWeek[]
-    {
-        DayOfWeek.Sunday,
-        DayOfWeek.Monday,
-        DayOfWeek.Tuesday,
-        DayOfWeek.Wednesday,
-        DayOfWeek.Thursday,
-        DayOfWeek.Friday,
-        DayOfWeek.Saturday
-    };
-
-    // Iterating through each day in the week
-    foreach (DayOfWeek dayOfWeek in daysOfWeek)
-    {
-        // Filter schedules for the current day using a manual loop.
-        List<BusinessSchedule> schedulesForDay = new List<BusinessSchedule>();
-        foreach (BusinessSchedule schedule in Model.BusinessSchedules)
-        {
-            if (schedule.DayOfWeek == dayOfWeek)
-            {
-                schedulesForDay.Add(schedule);
-            }
-        }
-
-        // If there are any schedules for this day, create a view model for it.
-        if (schedulesForDay.Count > 0)
-        {
-            BusinessScheduleViewModel schedules = new BusinessScheduleViewModel();
-            schedules.DayOfWeek = dayOfWeek;
-            schedules.BusinessID = Model.BusinessID;
-            schedules.BusinessName = Model.BusinessName;
-            schedules.Shifts = new List<ShiftViewModel>();
-
-            // Populate the list of shifts for this day.
-            foreach (BusinessSchedule schedule in schedulesForDay)
-            {
-                ShiftViewModel shift = new ShiftViewModel();
-                shift.BSID = schedule.BSID;
-                shift.OpenTime = schedule.OpenTime;
-                shift.CloseTime = schedule.CloseTime;
-                shift.IsClosed = schedule.IsClosed;
-                schedules.Shifts.Add(shift);
-            }
-            daySchedules.Add(schedules);
-        }
-    }
 }
 
 <h1>Business Details: @Model.BusinessName</h1>
 
-<br />
+<br/>
 
 <div class="row">
     <div class="col-md-6">
@@ -75,47 +24,29 @@
                 </tr>
             </thead>
             <tbody>
-                @foreach (BusinessScheduleViewModel daySchedule in daySchedules)
+                @foreach (Schedule schedule in Model.Schedules)
                 {
-                    int shiftCount = daySchedule.Shifts.Count;
-                    bool isFirstShift = true;
-                    foreach (ShiftViewModel shift in daySchedule.Shifts.OrderBy(s => s.OpenTime))
-                    {
-                        <tr>
-                            @if (isFirstShift)
-                            {
-                                <td rowspan="@shiftCount">@daySchedule.DayOfWeek</td>
-                            }
-                            <td>
-                                @DateTime.Today.Add(shift.OpenTime.Value).ToString("h:mm tt")
-                            </td>
-                            <td>
-                                @DateTime.Today.Add(shift.CloseTime.Value).ToString("h:mm tt")
-                            </td>
-                            <td>
-                                @(shift.IsClosed ? "Closed" : "Open")
-                            </td>
-                            @if (User.IsInRole("Administrator"))
-                            {
-                                @if (isFirstShift)
-                                {
-                                    <td rowspan="@shiftCount" class="text-center">
-                                        <a class="btn btn-warning"
-                                           asp-controller="BusinessSchedule"
-                                           asp-action="EditBusinessSchedule"
-                                           asp-route-businessId="@Model.BusinessID"
-                                           asp-route-day="@( (int)daySchedule.DayOfWeek)">
-                                            <i class="bi bi-pencil-square"></i>
-                                        </a>
-                                    </td>
-                                }
-                            }
-                        </tr>
-                        if (isFirstShift)
+                    <tr>
+                        <td>@schedule.DayOfWeek</td>
+                        <td>@schedule.OpenTime</td>
+                        <td>@schedule.CloseTime</td>
+                        @if (schedule.IsClosed == true)
                         {
-                            isFirstShift = false;
+                            <td>Closed</td>
                         }
-                    }
+                        else
+                        {
+                            <td>Open</td>
+                        }
+                        @if (User.IsInRole("Administrator"))
+                        {
+                            <td>
+                                <a class="btn btn-warning" asp-controller="Schedule" asp-action="EditSchedule" asp-route-businessScheduleID="@schedule.ScheduleID">
+                                    <i class="bi bi-pencil-square"></i>
+                                </a>
+                            </td>
+                        }
+                    </tr>
                 }
             </tbody>
         </table>
@@ -151,6 +82,7 @@
         </div>
         <div id="map" style="height: 300px;"></div>
     </div>
+
 </div>
 
 <br />
@@ -166,7 +98,7 @@
             </a>
             <br />
         }
-        @if (Model.Menus == null || !Model.Menus.Any())
+        @if (Model.MenuItems == null || !Model.MenuItems.Any())
         {
             <p>No Menus Have Been Added Yet</p>
         }
@@ -174,14 +106,14 @@
         {
             <div id="menuCarousel" class="carousel slide" data-bs-ride="carousel">
                 <div class="carousel-inner">
-                    @for (int i = 0; i < Model.Menus.Count; i++)
+                    @for (int i = 0; i < Model.MenuItems.Count; i++)
                     {
-                        var menu = Model.Menus[i];
+                        var menu = Model.MenuItems[i];
                         <div class="carousel-item @(i == 0 ? "active" : "")">
-                            <h4>@menu.MenuName</h4>
-                            @if (menu.MenuBase64 != null)
+                            <h4>@menu.MenuItemName</h4>
+                            @if (menu.MenuItemBase64 != null)
                             {
-                                <img src="@menu.MenuBase64" class="d-block w-100" style="height: 500px; object-fit: cover;" alt="@menu.MenuName" />
+                                <img src="@menu.MenuItemBase64" class="d-block w-100" style="height: 500px; object-fit: cover;" alt="@menu.MenuItemName" />
                             }
                             @if (User.IsInRole("Administrator"))
                             {
@@ -189,7 +121,7 @@
                                     <a class="btn btn-danger"
                                        asp-controller="Menu"
                                        asp-action="ConfirmDeleteMenu"
-                                       asp-route-menuID="@menu.MenuID">
+                                       asp-route-menuID="@menu.MenuItemID">
                                         <i class="bi bi-trash"></i> Delete
                                     </a>
                                 </div>
@@ -199,10 +131,10 @@
                 </div>
 
                 <div class="menu-pagination text-center mt-2">
-                    <span id="menuCount">1 / @Model.Menus.Count</span>
+                    <span id="menuCount">1 / @Model.MenuItems.Count</span>
                 </div>
 
-                @if (Model.Menus.Count > 1)
+                @if (Model.MenuItems.Count > 1)
                 {
                     <button class="carousel-control-prev" type="button" data-bs-target="#menuCarousel" data-bs-slide="prev">
                         <span class="carousel-control-prev-icon" aria-hidden="true"></span>
@@ -217,10 +149,11 @@
         }
     </div>
 
+
     <div class="col-md-6">
         <h4>Account Owner(s) Details</h4>
         <ul>
-            @foreach (BusinessAdmin admin in Model.BusinessAdmins)
+            @foreach (var admin in Model.BusinessAdmins)
             {
                 <li>
                     Name: @admin.FullName<br />
@@ -231,6 +164,8 @@
         </ul>
     </div>
 </div>
+
+
 
 <link rel="stylesheet" href="https://atlas.microsoft.com/sdk/css/atlas.min.css?api-version=2.0" />
 <script src="https://atlas.microsoft.com/sdk/js/atlas.min.js?api-version=2.0"></script>
@@ -251,12 +186,12 @@
         datasource = new atlas.source.DataSource();
         map.sources.add(datasource);
 
-
+        
         var marker = new atlas.HtmlMarker({
             position: [businessMapMarker.Longitude, businessMapMarker.Latitude],
             htmlContent: `<div style="padding: 5px; background-color: ${businessMapMarker.Color}; border-radius: 5px; max-width: 150px; text-align: center; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">
-                            <span style="color: white; font-size: 14px;">${businessMapMarker.Label}</span>
-                          </div>`
+                        <span style="color: white; font-size: 14px;">${businessMapMarker.Label}</span>
+                      </div>`
         })
         map.markers.add(marker);
     })
@@ -287,7 +222,7 @@
         if (carousel) {
             carousel.addEventListener('slid.bs.carousel', function (event) {
                 const activeIndex = event.to + 1; // Bootstrap event gives zero-based index
-                const totalMenus = @Model.Menus.Count;
+                const totalMenus = @Model.MenuItems.Count;
                 menuCountElement.textContent = `${activeIndex} / ${totalMenus}`;
             });
         }

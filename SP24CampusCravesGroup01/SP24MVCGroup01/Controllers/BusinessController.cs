@@ -14,10 +14,10 @@ namespace SP24MVCGroup01.Controllers
     {
         private IBusinessRepo iBusinessRepo;
         private IAddressRepo iAddressRepo;
-        private IBusinessScheduleRepo iBusinessScheduleRepo;
+        private IScheduleRepo iBusinessScheduleRepo;
         private IAppUserRepo iAppUserRepo;
 
-        public BusinessController(IBusinessRepo businessRepo, IAddressRepo addressRepo, IBusinessScheduleRepo businessScheduleRepo, IAppUserRepo appUserRepo)
+        public BusinessController(IBusinessRepo businessRepo, IAddressRepo addressRepo, IScheduleRepo businessScheduleRepo, IAppUserRepo appUserRepo)
         {
             this.iBusinessRepo = businessRepo;
             this.iAddressRepo = addressRepo;
@@ -72,8 +72,8 @@ namespace SP24MVCGroup01.Controllers
             CreateDropDownLists();
             viewModel.BusinessID = business.BusinessID;
             viewModel.BusinessName = business.BusinessName;
-            viewModel.Menus = business.Menus;
-            viewModel.BusinessSchedules = business.BusinessSchedules;
+            viewModel.MenuItems = business.MenuItems;
+            viewModel.Schedules = business.Schedules;
             viewModel.BusinessAdmins = business.BusinessAdmins;
             viewModel.AddressName = business.Address.AddressName;
             return View(viewModel);
@@ -113,14 +113,14 @@ namespace SP24MVCGroup01.Controllers
                 //Create new object
                 Address address = new Address(viewModel.Street, viewModel.City, viewModel.State, viewModel.Zip, viewModel.Country);
                 this.iAddressRepo.AddAddress(address);
-                Business business = new Business(viewModel.BusinessName, /*viewModel.PhoneNumber,*/ address.AID);
+                Business business = new Business(viewModel.BusinessName, viewModel.PhoneNumber, viewModel.BusinessType, viewModel.CuisineType, address.AID);
 
                 //Save in the database
                 int businessID = this.iBusinessRepo.AddBusiness(business);
 
                 foreach (DayOfWeek dayOfWeek in Enum.GetValues(typeof(DayOfWeek)))
                 {
-                    BusinessSchedule schedule = new BusinessSchedule
+                    Schedule schedule = new Schedule
                     {
                         BusinessID = businessID,
                         DayOfWeek = dayOfWeek,
@@ -128,7 +128,7 @@ namespace SP24MVCGroup01.Controllers
                         CloseTime = new TimeSpan(0,0,0),
                         IsClosed = true
                     };
-                    this.iBusinessScheduleRepo.AddBusinessSchedule(schedule);
+                    this.iBusinessScheduleRepo.AddSchedule(schedule);
                 }
 
                

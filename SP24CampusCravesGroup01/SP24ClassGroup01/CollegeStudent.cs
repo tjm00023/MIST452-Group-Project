@@ -23,6 +23,12 @@ namespace SP24ClassGroup01
         [ForeignKey(nameof(CollegeID))]
         public College College { get; set; }
 
+        public List<PromoRedemption> PromoRedemptions { get; set; } = new List<PromoRedemption>();
+
+        public List<Review> Reviews { get; set; } = new List<Review>();
+
+        public List<Order> Orders { get; set; } = new List<Order>();
+
         public CollegeStudent(DateOnly dob,int aID, string firstName, string lastName, string phoneNumber, string emailAddress, string password, int collegeID) :
             base(firstName, lastName, phoneNumber, emailAddress, password)
         {
