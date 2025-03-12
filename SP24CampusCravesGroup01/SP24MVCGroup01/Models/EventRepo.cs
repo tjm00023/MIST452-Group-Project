@@ -31,29 +31,31 @@ namespace SP24MVCGroup01.Models
         public Event FindEvent(int eventID)
         {
             return this.database.Event
+                .Include(e => e.Address)
+                .Include(e => e.Schedules)
+                .Include(e => e.Business)
+                .Include(e => e.College)
+                .Include(e => e.Reviews)
                 .Where(e => e.EventID == eventID)
-                .Select(e => new Event
-                {
-                    EventID = e.EventID,
-                    EventName = e.EventName,
-                    StartDate = e.StartDate,
-                    EndDate = e.EndDate,
-                    CollegeID = e.CollegeID,
-                    LocationDetails = e.LocationDetails // Ensure this is included
-                })
                 .FirstOrDefault();
         }
-
-
-
 
         public List<Event> ListAllEvents()
         {
             return this.database.Event
-            .Include(e => e.College)
-            .Include(e => e.Businesses) // Include related Business entity
-             .ToList();
-
+                .Include(e => e.Address)
+                .Include(e => e.College)
+                .Include(e => e.Business)
+                .Select(e => new Event
+                {
+                    EventID = e.EventID,
+                    EventName = e.EventName,
+                    CollegeID = e.CollegeID,
+                    Address = e.Address,
+                    College = e.College,
+                    Business = e.Business
+                })
+                .ToList();
         }
 
         public void EditEvent(Event eventObj)
@@ -63,3 +65,4 @@ namespace SP24MVCGroup01.Models
         }
     }
 }
+

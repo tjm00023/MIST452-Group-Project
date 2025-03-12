@@ -7,7 +7,7 @@ namespace SP24MVCGroup01.ViewModel
         // Event Identifiers
         public int? EventID { get; set; }
         public string? EventName { get; set; } // Used for filtering by name
-        public string? LocationDetails { get; set; } // Used for filtering by location
+      
 
         // Event Date Filters (Default to today)
         public DateTime? StartDate { get; set; } = DateTime.Today;
@@ -21,5 +21,8 @@ namespace SP24MVCGroup01.ViewModel
 
         // List of associated businesses
         public List<Business> Businesses { get; set; } = new List<Business>();
+        public string? EventDetails { get; set; }
+        public string? AddressName { get;  set; }
+        public List<ScheduleViewModel>? Schedules { get; set; } = new List<ScheduleViewModel>();
     }
 }

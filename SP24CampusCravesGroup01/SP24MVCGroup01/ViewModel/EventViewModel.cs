@@ -1,4 +1,5 @@
 ﻿using SP24ClassGroup01;
+using SP24MVCGroup01.ViewModel;
 using System.ComponentModel.DataAnnotations;
 
 
@@ -6,13 +7,8 @@ using System.ComponentModel.DataAnnotations;
     {
         public class EventViewModel
         {
-            // Constructor: Sets default StartDate to today and EndDate to tomorrow
-            public EventViewModel()
-            {
-                StartDate = DateTime.Now;
-                EndDate = DateTime.Now.AddDays(1);
-            }
-
+       
+            
             // Event Identifiers
             public int? EventID { get; set; }
 
@@ -20,35 +16,37 @@ using System.ComponentModel.DataAnnotations;
             [Required]
             public string EventName { get; set; }
 
-            [Required]
-            public DateTime StartDate { get; set; }
-
-            [Required]
-            public DateTime EndDate { get; set; }
-
-            public string? LocationDetails { get; set; }
             public string? EventDetails { get; set; }
 
             // College Information
             
-            public int CollegeID { get; set; }
+            public int? CollegeID { get; set; }
 
-            public string? CollegeName { get; set; } // Used for displaying college info
+            public string? CollegeName { get; set; } 
 
             // Business Information
             public List<Business> Businesses { get; set; } = new List<Business>();
-            public string? BusinessName { get; set; } // Used for displaying business name
+            public string? BusinessName { get; set; }
         
-            public int BusinessID { get; set }
+            public int BusinessID { get; set; }
 
-            // Event Schedule Details
-            public List<EventSchedule> EventSchedules { get; set; } = new List<EventSchedule>();
+        // Event Schedule Details
+        public List<ScheduleViewModel> Schedules { get; set; } = new List<ScheduleViewModel>();
 
-            // Address Details
-            public string? Street { get; set; }
-            public string? City { get; set; }
-            public string? State { get; set; }
-            public string? Zip { get; set; }
-            public string? Country { get; set; }
-        }
+
+
+        public TimeSpan? StartDate { get; set; }
+        public TimeSpan? EndDate { get; set; }
+
+        //// Address Details
+        public string? Street { get; set; }
+        public string? City { get; set; }
+        public string? State { get; set; }
+        public string? Zip { get; set; }
+        public string? Country { get; set; }
+
+        public string? AddressName => $"{Street}, {City}, {State} {Zip} {Country}";
+        public string? Address { get; set; }
+       
+    }
     }

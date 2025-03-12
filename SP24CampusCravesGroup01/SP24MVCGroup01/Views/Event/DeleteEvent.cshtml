@@ -22,9 +22,10 @@
             <input class="form-control" asp-for="EventName" readonly />
         </div>
 
+        @* Display location details (you can expand this if needed) *@
         <div class="form-group">
-            <label asp-for="LocationDetails" class="font-weight-bold">Location</label>
-            <input class="form-control" asp-for="LocationDetails" readonly />
+            <label asp-for="AddressName" class="font-weight-bold">Location</label>
+            <input class="form-control" asp-for="AddressName" readonly />
         </div>
 
         @* Display event start and end dates (read-only) *@
@@ -51,4 +52,3 @@
 
     </form>
 </div>
-

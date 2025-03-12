@@ -28,6 +28,16 @@
         </div>
     </div>
 
+    <div class="row">
+        <div class="col-md-4">
+            <div class="form-group">
+                @* Input field for address (AddressName) *@
+                <label class="control-label">Location</label>
+                <input class="form-control" asp-for="AddressName" />
+            </div>
+        </div>
+    </div>
+
     <br />
 
     @* Submit button for searching events *@
@@ -51,9 +61,8 @@
                 <tr>
                     <th>Event ID</th>
                     <th>Event Name</th>
-                    <th>Start Date</th>
-                    <th>End Date</th>
                     <th>College ID</th>
+                    <th>Location</th>
 
                     @* Show actions only for administrators *@
                     @if (User.IsInRole("Administrator"))
@@ -68,11 +77,9 @@
                     <tr>
                         <td>@eventObj.EventID</td>
                         <td>@eventObj.EventName</td>
-                        <td>@eventObj.StartDate.ToShortDateString()</td>
-                        <td>@eventObj.EndDate.ToShortDateString()</td>
                         <td>@eventObj.CollegeID</td>
-
-                        @* Show edit/delete buttons only for administrators *@
+                        <td>@(eventObj.Address != null ? eventObj.Address.AddressName : "No Address Available")</td>
+                                        @* Show edit/delete buttons only for administrators *@
                         @if (User.IsInRole("Administrator"))
                         {
                             <td>
@@ -104,5 +111,7 @@
         <p>The search returned no results!</p>
     }
 }
+
+
 
 

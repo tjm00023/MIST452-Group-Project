@@ -6,5 +6,6 @@ namespace SP24MVCGroup01.Models
     {
         public List<Address> ListAllAddress();
         public int AddAddress(Address address);
+        Address FindAddress(int addressID);
     }
 }

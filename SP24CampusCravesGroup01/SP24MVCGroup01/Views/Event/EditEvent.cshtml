@@ -1,4 +1,4 @@
-﻿@using SP24MVCGroup01.ViewModel.SP24ClassGroup01.ViewModel
+﻿@using SP24ClassGroup01.ViewModel
 @model EventViewModel
 
 @{
@@ -47,10 +47,26 @@
             <input class="form-control" asp-for="CollegeID" />
             <span asp-validation-for="CollegeID" class="text-danger"></span>
 
-            @* Location Details Input *@
-            <label class="control-label">Location Details</label>
-            <input class="form-control" asp-for="LocationDetails" />
-            <span asp-validation-for="LocationDetails" class="text-danger"></span>
+            @* Address Fields *@
+            <label class="control-label">Street</label>
+            <input class="form-control" asp-for="Street" />
+            <span asp-validation-for="Street" class="text-danger"></span>
+
+            <label class="control-label mt-2">City</label>
+            <input class="form-control" asp-for="City" />
+            <span asp-validation-for="City" class="text-danger"></span>
+
+            <label class="control-label mt-2">State</label>
+            <input class="form-control" asp-for="State" />
+            <span asp-validation-for="State" class="text-danger"></span>
+
+            <label class="control-label mt-2">Zip Code</label>
+            <input class="form-control" asp-for="Zip" />
+            <span asp-validation-for="Zip" class="text-danger"></span>
+
+            <label class="control-label mt-2">Country</label>
+            <input class="form-control" asp-for="Country" />
+            <span asp-validation-for="Country" class="text-danger"></span>
 
         </div>
     </div>
@@ -63,4 +79,6 @@
     </div>
 
 </form>
+
+
 
