@@ -168,7 +168,13 @@ namespace SP24MVCGroup01.Controllers
             viewModel.State = business.Address.State;
             viewModel.Zip = business.Address.Zip;
             viewModel.Country = business.Address.Country;
-            //viewModel.PhoneNumber = business.PhoneNumber;
+            viewModel.PhoneNumber = business.BusinessPhoneNumber;
+
+            viewModel.BusinessTypes = new List<BusinessType> { business.BusinessType };
+            viewModel.CuisineTypes = new List<CuisineType> { business.CuisineType };
+
+            ViewData["BusinessType"] = new SelectList(Enum.GetValues(typeof(BusinessType)));
+            ViewData["CuisineType"] = new SelectList(Enum.GetValues(typeof(CuisineType)));
 
             return View(viewModel);
         }
@@ -191,7 +197,10 @@ namespace SP24MVCGroup01.Controllers
                 business.Address.State = viewModel.State;
                 business.Address.Zip = viewModel.Zip;
                 business.Address.Country = viewModel.Country;
-                //viewModel.PhoneNumber = business.PhoneNumber;
+                business.BusinessPhoneNumber = viewModel.PhoneNumber;
+
+                business.BusinessType = viewModel.BusinessTypes.FirstOrDefault();
+                business.CuisineType = viewModel.CuisineTypes.FirstOrDefault(); 
 
                 //Save Changes
                 this.iBusinessRepo.EditBusiness(business);
