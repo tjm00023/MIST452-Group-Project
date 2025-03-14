@@ -22,7 +22,7 @@
 
         </div>
 
-    <div class="form-group col-md-6" style="padding-bottom: 15px;">
+    <div class="form-group col-md-6" style="padding: 15px;">
         <h5 style="color: red">NOTE: You cannot select multiple Business or Cuisine Types yet, please only select one.</h5>
         <label class="control-label">Business Type: </label>
         <button type="button" class="btn btn-primary" id="toggleBusinessTypes">Select Business Types</button>
@@ -40,7 +40,7 @@
         <span asp-validation-for="BusinessTypes" class="text-danger"></span>
     </div>
 
-    <div class="form-group col-md-6" style="padding-bottom: 15px;">
+    <div class="form-group col-md-6" style="padding: 15px;">
         <h5 style="color: red">NOTE: You cannot select multiple Business or Cuisine Types yet, please only select one.</h5>
         <label class="control-label">Cuisine Type: </label>
         <button type="button" class="btn btn-primary" id="toggleCuisineTypes">Select Cuisine Types</button>
@@ -96,13 +96,12 @@
 
 @section Scripts {
     <script>
-        // Toggle business type checkboxes visibility
+        //For the dropdown of business type and cuisine type
         document.getElementById("toggleBusinessTypes").addEventListener("click", function () {
             var dropdown = document.getElementById("businessTypesDropdown");
             dropdown.style.display = (dropdown.style.display === "none" || dropdown.style.display === "") ? "block" : "none";
         });
 
-        // Toggle cuisine type checkboxes visibility
         document.getElementById("toggleCuisineTypes").addEventListener("click", function () {
             var dropdown = document.getElementById("cuisineTypesDropdown");
             dropdown.style.display = (dropdown.style.display === "none" || dropdown.style.display === "") ? "block" : "none";

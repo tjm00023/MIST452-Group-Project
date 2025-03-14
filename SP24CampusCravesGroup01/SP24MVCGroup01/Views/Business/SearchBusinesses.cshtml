@@ -40,7 +40,10 @@
                 <tr>
                     <th>Business ID</th>
                     <th>Business Name</th>
+                    <th>Phone Number</th>
                     <th>Address</th>
+                    <th>Business Type</th>
+                    <th>Cuisine Type</th>
                     <th>Details</th>
                     @if (User.IsInRole("Administrator"))
                     {
@@ -54,7 +57,10 @@
                     <tr>
                         <td>@business.BusinessID</td>
                         <td>@business.BusinessName</td>
+                        <td>@business.BusinessPhoneNumber</td>
                         <td>@business.Address.AddressName</td>
+                        <td>@string.Join(", ", business.BusinessType)</td>
+                        <td>@string.Join(", ", business.CuisineType)</td>
                         <td>
                             <a class="btn btn-primary" asp-controller="Business" asp-action="ShowBusinessDetails" asp-route-businessID="@business.BusinessID">
                                 <i class="bi bi-three-dots"></i>
