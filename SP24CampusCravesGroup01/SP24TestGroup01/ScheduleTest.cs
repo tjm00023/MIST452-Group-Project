@@ -37,7 +37,7 @@ namespace SP24TestGroup01
             Schedule oldSchedule = new Schedule(DayOfWeek.Sunday, new TimeSpan(9, 0, 0), new TimeSpan(5, 0, 0), Schedule.ScheduleType.Business);
             oldSchedule.ScheduleID = 1;
             oldSchedule.BusinessID = 1;
-            this.mockScheduleRepo.Setup(b => b.FindSchedule(oldSchedule.ScheduleID)).Returns(oldSchedule);
+            this.mockScheduleRepo.Setup(m => m.FindSchedule(oldSchedule.ScheduleID)).Returns(oldSchedule);
 
             //Act
             this.controller.EditSchedule(viewModel);
@@ -66,14 +66,14 @@ namespace SP24TestGroup01
             mockSchedule.OpenTime = new TimeSpan(10, 0, 0);
             mockSchedule.CloseTime = new TimeSpan(18, 0, 0);
             mockSchedule.Type = Schedule.ScheduleType.Business;
-            this.mockScheduleRepo.Setup(repo => repo.FindSchedule(viewModel.ScheduleID.Value)).Returns(mockSchedule); 
+            this.mockScheduleRepo.Setup(m => m.FindSchedule(viewModel.ScheduleID.Value)).Returns(mockSchedule); 
 
             // Act
             this.controller.EditSchedule(viewModel);
 
             // Assert
             Assert.False(controller.ModelState.IsValid);
-            Assert.True(controller.ModelState.ContainsKey("OpenTime"));
+            // .equal uses string expected and string actual, and reads the error message from the controller
             Assert.Contains("Open Time must be earlier than Close Time.", controller.ModelState["OpenTime"].Errors[0].ErrorMessage);
         }
 
@@ -94,13 +94,14 @@ namespace SP24TestGroup01
             mockSchedule.OpenTime = new TimeSpan(10, 0, 0);
             mockSchedule.CloseTime = new TimeSpan(18, 0, 0);
             mockSchedule.Type = Schedule.ScheduleType.Business;
-            this.mockScheduleRepo.Setup(repo => repo.FindSchedule(viewModel.ScheduleID.Value)).Returns(mockSchedule);
+            this.mockScheduleRepo.Setup(m => m.FindSchedule(viewModel.ScheduleID.Value)).Returns(mockSchedule);
 
             // Act
             this.controller.EditSchedule(viewModel);
 
             // Assert
             Assert.False(controller.ModelState.IsValid);
+            // .equal uses string expected and string actual, and reads the error message from the controller
             Assert.Contains("A schedule must belong to either a Business or an Event.", controller.ModelState[""].Errors[0].ErrorMessage);
         }
 
@@ -121,7 +122,7 @@ namespace SP24TestGroup01
             mockSchedule.OpenTime = new TimeSpan(10, 0, 0);
             mockSchedule.CloseTime = new TimeSpan(18, 0, 0);
             mockSchedule.Type = Schedule.ScheduleType.Business;
-            this.mockScheduleRepo.Setup(repo => repo.FindSchedule(viewModel.ScheduleID.Value)).Returns(mockSchedule);
+            this.mockScheduleRepo.Setup(m => m.FindSchedule(viewModel.ScheduleID.Value)).Returns(mockSchedule);
 
             // Act
             this.controller.EditSchedule(viewModel);
