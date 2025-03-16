@@ -63,17 +63,16 @@ namespace SP24TestGroup01
         public List<College> CreateMockCollege()
         {
             List<College> collegeLists = new List<College>();
-
-            College collegeList = new College("TestCollege1", "Blue and Gold", 1);
-            collegeList.CollegeID = 1;
-            Address address = new Address("Beechurst Ave", "Morgantown", "WV", "26505", "USA");
+            Address address = new Address("1 Beechurst Ave", "Morgantown", "WV", "26505", "USA");
+            College collegeList = new College("TestCollege1", "Blue", "Gold", 1);
             collegeList.Address = address;
+            collegeList.CollegeID = 1;
             collegeLists.Add(collegeList);
 
-            collegeList = new College("TestCollege2", "Blue and Gold", 2);
-            collegeList.CollegeID = 2;
             address = new Address("Chestnut St", "Pittsburgh", "PA", "15106", "USA");
+            collegeList = new College("TestCollege2", "Blue", "Gold", 2);
             collegeList.Address = address;
+            collegeList.CollegeID = 2;
             collegeLists.Add(collegeList);
 
             return collegeLists;
