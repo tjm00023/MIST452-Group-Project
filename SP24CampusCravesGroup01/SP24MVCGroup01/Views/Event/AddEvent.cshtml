@@ -1,0 +1,105 @@
+﻿@using SP24ClassGroup01.ViewModel
+@using SP24MVCGroup01.ViewModel
+@model EventViewModel
+@{
+    ViewData["Title"] = "Add Event";
+}
+
+<h1>Add Event</h1>
+
+@* Display validation errors *@
+<div asp-validation-summary="All" class="text-danger"></div>
+
+<form asp-controller="Event" asp-action="AddEvent" method="post">
+
+    @* Event Name *@
+    <div class="row">
+        <div class="form-group col-md-6">
+            <label class="control-label">Event Name</label>
+            <input class="form-control" asp-for="EventName" />
+            <span asp-validation-for="EventName" class="text-danger"></span>
+        </div>
+    </div>
+
+    <br />
+
+    @* Event Details *@
+    <div class="row">
+        <div class="form-group col-md-6">
+            <label class="control-label">Event Details</label>
+            <textarea class="form-control" asp-for="EventDetails"></textarea> 
+            <span asp-validation-for="EventDetails" class="text-danger"></span>
+        </div>
+    </div>
+
+    <br />
+
+    @* TimeSpan Fields for Start Date and End Date *@
+    <div class="row">
+        <div class="form-group col-md-6">
+            <label class="control-label">Start Time</label>
+            <input type="time" class="form-control" asp-for="StartDate" />
+            <span asp-validation-for="StartDate" class="text-danger"></span>
+
+            <label class="control-label mt-2">End Time</label>
+            <input type="time" class="form-control" asp-for="EndDate" />
+            <span asp-validation-for="EndDate" class="text-danger"></span>
+
+            <label class="control-label mt-2">College ID</label>
+            <input class="form-control" asp-for="CollegeID" />
+            <span asp-validation-for="CollegeID" class="text-danger"></span>
+        </div>
+    </div>
+
+    <br />
+
+    @* Address Fields *@
+    <h4>Location Details</h4>
+    <div class="row">
+        <div class="form-group col-md-6">
+            <label class="control-label">Street</label>
+            <input class="form-control" asp-for="Street" />
+            <span asp-validation-for="Street" class="text-danger"></span>
+        </div>
+    </div>
+
+    <div class="row">
+        <div class="form-group col-md-6">
+            <label class="control-label">City</label>
+            <input class="form-control" asp-for="City" />
+            <span asp-validation-for="City" class="text-danger"></span>
+        </div>
+    </div>
+
+    <div class="row">
+        <div class="form-group col-md-6">
+            <label class="control-label">State</label>
+            <input class="form-control" asp-for="State" />
+            <span asp-validation-for="State" class="text-danger"></span>
+        </div>
+    </div>
+
+    <div class="row">
+        <div class="form-group col-md-6">
+            <label class="control-label">Zip</label>
+            <input class="form-control" asp-for="Zip" />
+            <span asp-validation-for="Zip" class="text-danger"></span>
+        </div>
+    </div>
+
+    <div class="row">
+        <div class="form-group col-md-6">
+            <label class="control-label">Country</label>
+            <input class="form-control" asp-for="Country" />
+            <span asp-validation-for="Country" class="text-danger"></span>
+        </div>
+    </div>
+
+    <br />
+
+    @* Submit Button *@
+    <div>
+        <button type="submit" class="btn btn-success">Add Event</button>
+    </div>
+
+</form>

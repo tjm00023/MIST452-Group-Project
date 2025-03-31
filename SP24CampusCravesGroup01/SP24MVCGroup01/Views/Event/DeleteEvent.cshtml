@@ -1,0 +1,54 @@
+﻿@model SearchEventViewModel
+
+@{
+    ViewData["Title"] = "Delete Event";
+}
+
+<h1 class="text-center">Delete Event</h1>
+
+<div class="container mt-4">
+    @* Warning message for event deletion *@
+    <h3 class="text-danger text-center">Are you sure you want to delete this event?</h3>
+
+    @* Form to confirm deletion *@
+    <form asp-controller="Event" asp-action="DeleteEvent" method="post">
+
+        @* Hidden field to store EventID *@
+        <input asp-for="EventID" type="hidden" />
+
+        @* Display event details (read-only) *@
+        <div class="form-group">
+            <label asp-for="EventName" class="font-weight-bold">Event Name</label>
+            <input class="form-control" asp-for="EventName" readonly />
+        </div>
+
+        @* Display location details (you can expand this if needed) *@
+        <div class="form-group">
+            <label asp-for="AddressName" class="font-weight-bold">Location</label>
+            <input class="form-control" asp-for="AddressName" readonly />
+        </div>
+
+        @* Display event start and end dates (read-only) *@
+        <div class="row">
+            <div class="col-md-6">
+                <div class="form-group">
+                    <label asp-for="StartDate" class="font-weight-bold">Start Date</label>
+                    <input class="form-control" asp-for="StartDate" readonly />
+                </div>
+            </div>
+            <div class="col-md-6">
+                <div class="form-group">
+                    <label asp-for="EndDate" class="font-weight-bold">End Date</label>
+                    <input class="form-control" asp-for="EndDate" readonly />
+                </div>
+            </div>
+        </div>
+
+        @* Action buttons *@
+        <div class="text-center mt-4">
+            <button type="submit" class="btn btn-danger btn-lg">Delete Event</button>
+            <a asp-controller="Event" asp-action="SearchEvent" class="btn btn-secondary btn-lg">Cancel</a>
+        </div>
+
+    </form>
+</div>

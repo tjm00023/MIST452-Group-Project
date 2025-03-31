@@ -15,6 +15,7 @@ namespace SP24MVCGroup01.Data
         public DbSet<CollegeAdmin> CollegeAdmin { get; set; }
         public DbSet<CollegeStudent> CollegeStudent { get; set; }
         public DbSet<Event> Event { get; set; }
+        
         public DbSet<Maintenance> Maintenance { get; set; }
         public DbSet<MenuItem> MenuItem { get; set; }
         public DbSet<Order> Order { get; set; }
