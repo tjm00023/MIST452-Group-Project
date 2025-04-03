@@ -94,6 +94,11 @@ namespace SP24MVCGroup01.Controllers
         public IActionResult AddBusiness()
         {
             BusinessViewModel viewModel = new BusinessViewModel();
+
+            //Creates drop-downs for BusinessType and CuisineType
+            ViewData["BusinessType"] = new SelectList(Enum.GetValues(typeof(BusinessType)));
+            ViewData["CuisineType"] = new SelectList(Enum.GetValues(typeof(CuisineType)));
+
             return View(viewModel);
         }
 
@@ -109,11 +114,15 @@ namespace SP24MVCGroup01.Controllers
 
             if (ModelState.IsValid)
             {
+                //Handles the multi-selected BusinessType and CuisineType
+                List<BusinessType> selectedBusinessTypes = viewModel.BusinessTypes.ToList();
+                List<CuisineType> selectedCuisineTypes = viewModel.CuisineTypes.ToList();
+
                 //ADD
                 //Create new object
                 Address address = new Address(viewModel.Street, viewModel.City, viewModel.State, viewModel.Zip, viewModel.Country);
                 this.iAddressRepo.AddAddress(address);
-                Business business = new Business(viewModel.BusinessName, viewModel.PhoneNumber, viewModel.BusinessType, viewModel.CuisineType, address.AID);
+                Business business = new Business(viewModel.BusinessName, viewModel.PhoneNumber, viewModel.BusinessTypes.FirstOrDefault(), viewModel.CuisineTypes.FirstOrDefault(), address.AID);
 
                 //Save in the database
                 int businessID = this.iBusinessRepo.AddBusiness(business);
@@ -159,7 +168,13 @@ namespace SP24MVCGroup01.Controllers
             viewModel.State = business.Address.State;
             viewModel.Zip = business.Address.Zip;
             viewModel.Country = business.Address.Country;
-            //viewModel.PhoneNumber = business.PhoneNumber;
+            viewModel.PhoneNumber = business.BusinessPhoneNumber;
+
+            viewModel.BusinessTypes = new List<BusinessType> { business.BusinessType };
+            viewModel.CuisineTypes = new List<CuisineType> { business.CuisineType };
+
+            ViewData["BusinessType"] = new SelectList(Enum.GetValues(typeof(BusinessType)));
+            ViewData["CuisineType"] = new SelectList(Enum.GetValues(typeof(CuisineType)));
 
             return View(viewModel);
         }
@@ -182,7 +197,10 @@ namespace SP24MVCGroup01.Controllers
                 business.Address.State = viewModel.State;
                 business.Address.Zip = viewModel.Zip;
                 business.Address.Country = viewModel.Country;
-                //viewModel.PhoneNumber = business.PhoneNumber;
+                business.BusinessPhoneNumber = viewModel.PhoneNumber;
+
+                business.BusinessType = viewModel.BusinessTypes.FirstOrDefault();
+                business.CuisineType = viewModel.CuisineTypes.FirstOrDefault(); 
 
                 //Save Changes
                 this.iBusinessRepo.EditBusiness(business);

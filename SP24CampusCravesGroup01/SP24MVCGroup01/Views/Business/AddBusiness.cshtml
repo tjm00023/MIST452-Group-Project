@@ -1,65 +1,111 @@
 ﻿@model BusinessViewModel
 @{
-    ViewData["Title"] = "AddBusiness";
+    ViewData["Title"] = "Add Business";
 }
 
-<h1>Add Business</h1>
+<div class="container mt-5 p-4 border rounded shadow-sm bg-body">
+    <h1 class="text-center">Add Business</h1>
 
-<div asp-validation-summary="All" class="text-danger"></div>
+    <div asp-validation-summary="All" class="text-danger"></div>
 
-<form asp-controller="Business" asp-action="AddBusiness" method="post">
-    <div class="row">
-        <div class="form-group col-md-6">
-            <label class="control-label">Business Name</label>
-            <input class="form-control" asp-for="BusinessName"/>
-            <span asp-validation-for="BusinessName" class="text-danger"></span>
+    <form asp-controller="Business" asp-action="AddBusiness" method="post">
+        <div class="row">
+            <div class="form-group col-md-6 mb-3">
+                <label class="control-label">Business Name</label>
+                <input class="form-control" asp-for="BusinessName" placeholder="Enter Business Name" />
+                <span asp-validation-for="BusinessName" class="text-danger"></span>
+            </div>
+
+            <div class="form-group col-md-6 mb-3">
+                <label class="control-label">Phone Number</label>
+                <input class="form-control" asp-for="PhoneNumber" placeholder="Enter Phone Number" />
+                <span asp-validation-for="PhoneNumber" class="text-danger"></span>
+            </div>
+
+            <div class="form-group col-md-6 mb-3">
+                <h5 class="text-warning">NOTE: You cannot select multiple Business or Cuisine Types yet, please only select one.</h5>
+                <label class="control-label">Business Type: </label>
+                <button type="button" class="btn btn-outline-primary" id="toggleBusinessTypes">Select Business Types</button>
+                <div id="businessTypesDropdown" class="mt-2 p-2 border rounded" style="display: none;">
+                    @foreach (var type in Enum.GetValues(typeof(BusinessType)).Cast<BusinessType>())
+                    {
+                        <div class="form-check">
+                            <input class="form-check-input" type="checkbox" name="BusinessTypes" value="@type" id="businessType_@type">
+                            <label class="form-check-label" for="businessType_@type">@type</label>
+                        </div>
+                    }
+                </div>
+                <span asp-validation-for="BusinessTypes" class="text-danger"></span>
+            </div>
+
+            <div class="form-group col-md-6 mb-3">
+                <h5 class="text-warning">NOTE: You cannot select multiple Business or Cuisine Types yet, please only select one.</h5>
+                <label class="control-label">Cuisine Type: </label>
+                <button type="button" class="btn btn-outline-primary" id="toggleCuisineTypes">Select Cuisine Types</button>
+                <div id="cuisineTypesDropdown" class="mt-2 p-2 border rounded" style="display: none;">
+                    @foreach (var cuisine in Enum.GetValues(typeof(CuisineType)).Cast<CuisineType>())
+                    {
+                        <div class="form-check">
+                            <input class="form-check-input" type="checkbox" name="CuisineTypes" value="@cuisine" id="cuisineType_@cuisine">
+                            <label class="form-check-label" for="cuisineType_@cuisine">@cuisine</label>
+                        </div>
+                    }
+                </div>
+                <span asp-validation-for="CuisineTypes" class="text-danger"></span>
+            </div>
         </div>
-    </div>
 
-    <br/>
+        <h2 style="text-align: center; padding: 25px">Business Address:</h2>
 
-    <h3>Please enter your business address below:</h3>
+        <div class="row">
+            <div class="form-group col-md-6 mb-3">
+                <label class="control-label">Street</label>
+                <input class="form-control" asp-for="Street" placeholder="Enter Street" />
+                <span asp-validation-for="Street" class="text-danger"></span>
+            </div>
 
-    <div class="row">
-        <div class="form-group col-md-6">
-            <label class="control-label">Street</label>
-            <input class="form-control" asp-for="Street" />
-            <span asp-validation-for="Street" class="text-danger"></span>
+            <div class="form-group col-md-6 mb-3">
+                <label class="control-label">City</label>
+                <input class="form-control" asp-for="City" placeholder="Enter City" />
+                <span asp-validation-for="City" class="text-danger"></span>
+            </div>
 
-            <label class="control-label">City</label>
-            <input class="form-control" asp-for="City" />
-            <span asp-validation-for="City" class="text-danger"></span>
+            <div class="form-group col-md-6 mb-3">
+                <label class="control-label">State</label>
+                <input class="form-control" asp-for="State" placeholder="Enter State" />
+                <span asp-validation-for="State" class="text-danger"></span>
+            </div>
 
-            <label class="control-label">State</label>
-            <input class="form-control" asp-for="State" />
-            <span asp-validation-for="State" class="text-danger"></span>
+            <div class="form-group col-md-6 mb-3">
+                <label class="control-label">Zip</label>
+                <input class="form-control" asp-for="Zip" placeholder="Enter Zip Code" />
+                <span asp-validation-for="Zip" class="text-danger"></span>
+            </div>
 
-            <label class="control-label">Zip</label>
-            <input class="form-control" asp-for="Zip" />
-            <span asp-validation-for="Zip" class="text-danger"></span>
-
-            <label class="control-label">Country</label>
-            <input class="form-control" asp-for="Country" />
-            <span asp-validation-for="Country" class="text-danger"></span>
-
+            <div class="form-group col-md-6 mx-auto mb-3">
+                <label class="control-label">Country</label>
+                <input class="form-control" asp-for="Country" placeholder="Enter Country" />
+                <span asp-validation-for="Country" class="text-danger"></span>
+            </div>
         </div>
-    </div>
 
-    <br/>
-
-    @* <h3>Please enter your business phone number below:</h3>
-
-    <div class="row">
-        <div class ="form-group col-md-6">
-            <label class="control-label">Phone Number</label>
-            <input class="form-control" asp-for="PhoneNumber" />
-            <span asp-validation-for="PhoneNumber" class="text-danger"></span>
+        <div class="d-flex justify-content-center">
+            <button type="submit" class="btn btn-success w-25">Add Business</button>
         </div>
-    </div> *@
-    
-    <br/>
+    </form>
+</div>
 
-    <div>
-        <button type="submit" class="btn btn-success">Add Business</button>
-    </div>
-</form>
+@section Scripts {
+    <script>
+        //For the dropdown of business type and cuisine type
+        document.getElementById("toggleBusinessTypes").addEventListener("click", function () {
+            var dropdown = document.getElementById("businessTypesDropdown");
+            dropdown.style.display = (dropdown.style.display === "none" || dropdown.style.display === "") ? "block" : "none";
+        });
+
+        document.getElementById("toggleCuisineTypes").addEventListener("click", function () {
+            var dropdown = document.getElementById("cuisineTypesDropdown");
+            dropdown.style.display = (dropdown.style.display === "none" || dropdown.style.display === "") ? "block" : "none";
+        });
+    </script>
+}
