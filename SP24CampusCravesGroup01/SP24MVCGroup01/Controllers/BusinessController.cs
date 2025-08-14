@@ -217,8 +217,8 @@ namespace SP24MVCGroup01.Controllers
         {
             Business business = this.iBusinessRepo.FindBusiness(businessID);
 
-            var locationService = new GoogleLocationService("REDACTED_GOOGLE_KEY");
-            
+            var locationService = ServiceLocator.Get<GoogleLocationService>();
+
             var location = locationService.GetLatLongFromAddress(business.Address.AddressName);
 
             double latitude = location.Latitude;

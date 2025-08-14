@@ -1,3 +1,4 @@
+using GoogleMaps.LocationServices;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
 using SP24ClassGroup01;
@@ -27,9 +28,19 @@ builder.Services.AddTransient<IScheduleRepo, ScheduleRepo>();
 builder.Services.AddTransient<IAppUserRepo, AppUserRepo>();
 builder.Services.AddTransient<IEventRepo, EventRepo>();
 
+// GoogleLocationService from User Secrets / env vars
+builder.Services.AddSingleton<GoogleLocationService>(sp =>
+{
+    var cfg = sp.GetRequiredService<IConfiguration>();
+    var apiKey = cfg["GoogleApiKey"]
+                 ?? throw new InvalidOperationException("GoogleApiKey not configured.");
+    return new GoogleLocationService(apiKey);
+});
 
 
 var app = builder.Build();
+
+ServiceLocator.Init(app.Services);
 
 using (var scope = app.Services.CreateScope())
 {
