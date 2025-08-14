@@ -168,8 +168,8 @@ namespace SP24TestGroup01
             viewModel.Zip = "26505";
             viewModel.Country = "USA";
             viewModel.PhoneNumber = "123-123-1234";
-            viewModel.BusinessType = BusinessType.Restaurant;
-            viewModel.CuisineType = CuisineType.American;
+            //viewModel.BusinessType = BusinessType.Restaurant;
+            //viewModel.CuisineType = CuisineType.American;
             this.mockBusinessRepo.Setup(b => b.ListAllBusiness()).Returns(CreateMockBusiness());
 
             Address address = new Address("1 Beechurst Ave", "Morgantown", "WV", "26505", "USA");
