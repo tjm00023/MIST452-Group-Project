@@ -1,4 +1,7 @@
 ﻿@model Business
+@using SP24MVCGroup01.Models;
+@using Microsoft.Extensions.Options
+@inject IOptions<AzureMapsOptions> AzureMaps
 @{
     ViewData["Title"] = "Show Business Details";
 }
@@ -190,7 +193,7 @@
         view: 'Auto',
         authOptions: {
             authType: 'subscriptionKey',
-            subscriptionKey: 'REDACTED_AZURE_MAPS'
+            subscriptionKey: '@AzureMaps.Value.SubscriptionKey'
         }
     });
     map.events.add('ready', function () {

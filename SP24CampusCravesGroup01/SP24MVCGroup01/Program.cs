@@ -36,7 +36,8 @@ builder.Services.AddSingleton<GoogleLocationService>(sp =>
                  ?? throw new InvalidOperationException("GoogleApiKey not configured.");
     return new GoogleLocationService(apiKey);
 });
-
+builder.Services.Configure<AzureMapsOptions>(
+    builder.Configuration.GetSection("AzureMaps"));
 
 var app = builder.Build();
 
